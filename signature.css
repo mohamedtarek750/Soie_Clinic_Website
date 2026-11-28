@@ -300,3 +300,8 @@ html:not([dir="rtl"]) .sig-hero-text { position: absolute; width: 1px; height: 1
 }
 html:not([dir="rtl"]) body, html:not([dir="rtl"]) body *:not(svg):not(path) { font-family: Georgia, 'Times New Roman', serif; }
 h1 em, h2 em, h3 em, h4 em, .page-hero__title em, .section__title em, .sig-hero h1 em { font-style: normal; color: inherit; }
+
+/* No decorative dash or dot before small labels */
+.eyebrow__dot, .eyebrow::before, .eyebrow::after { display: none !important; }
+.eyebrow { gap: 0 !important; padding-inline-start: 0 !important; }
+.sig-hero-note::before, .gallery .container > p.section__sub::before { display: none !important; }

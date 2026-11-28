@@ -971,7 +971,7 @@
     // post has already failed to leave this device, the online route is not
     // working for this visitor, so the form falls back to WhatsApp for the
     // rest of the visit rather than swallowing a second booking.
-    function useSystem() { return !postFailed && !!branchEndpoint(); }
+    function useSystem() { return false; }   // every branch books through WhatsApp
 
     /* ── What is missing, and how we say so ───────────────────────────────
        One validator per field. Each returns '' when the field is fine, or
@@ -1127,7 +1127,7 @@
 
       // Online booking needs a phone so reception can call back; the WhatsApp
       // fallback keeps phone optional, since the chat carries the number.
-      if (submitLabel) submitLabel.textContent = t(online ? 'Send booking request' : 'Confirm via WhatsApp');
+      if (submitLabel) submitLabel.textContent = t(online ? 'Send booking request' : 'Book via WhatsApp');
       if (waIcon) waIcon.style.display = online ? 'none' : '';   // no WhatsApp logo on 'Send booking request'
       if (note) note.textContent = sending ? t('Sending your request...') : postFailed ? failureMessage() : online
         ? t('Your request goes to our {branch} reception. They will contact you to confirm availability. There is no online payment.', { branch: t(branch) })
@@ -1147,13 +1147,14 @@
       if (ready && !online) {
         // WhatsApp handoff (New Cairo, or Mohandseen before the sheet is wired)
         var wa = branchEl ? branchEl.getAttribute('data-wa') : '201000033766';
-        var msg = t('Hello Soie Clinic! I would like to book an appointment.') + '\n'
+        var msg = t('Hello Soie Clinic, I would like to book this appointment:') + '\n'
                 + '• ' + t('Branch') + ': ' + t(branch) + '\n'
                 + (name  ? '• ' + t('Name') + ': ' + name + '\n' : '')
                 + (phone ? '• ' + t('Phone') + ': ' + phone + '\n' : '')
                 + '• ' + t('Treatment') + ': ' + t(service) + '\n'
                 + '• ' + t('Date') + ': ' + prettyDate(dateVal) + '\n'
-                + '• ' + t('Time') + ': ' + displayTime(selectedTime);
+                + '• ' + t('Time') + ': ' + displayTime(selectedTime) + '\n\n'
+                + t('Is this time available?');
         submit.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
         submit.setAttribute('target', '_blank');
         // a real link again: the browser gives it focus and Enter for free
