@@ -15,7 +15,7 @@ Source pattern: https://images.unsplash.com/photo-<id>
   services-*        photo-1784306749274-3f025c2539e5   white orchids
   products-*        photo-1748543669178-efd3de4e64e0   skincare serums on glass plates
   before-after-*    photo-1619043518800-7f14be467dca   ivory silk folds
-  faq-*             photo-1728931710220-45fa008628a9   tea and a notebook
+  faq-*            Soie team in conversation under the Unleash Your Beauty wall (real clinic photo)
   botox-*           photo-1746017090180-ebb14a589639   gloved hand holding a syringe
   dermal-filler-*   photo-1599817878414-43ef36677cf0   neck and collarbone
   dentistry-*       photo-1728342057908-7f6c4a3262f8   dental unit
