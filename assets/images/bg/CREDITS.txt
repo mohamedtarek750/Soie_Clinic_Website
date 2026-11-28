@@ -31,7 +31,7 @@ To replace one, export a 1920x1080 and a 960x540 version as .avif, .webp and .jp
 with the same file names. Nothing else needs to change.
 
 REAL CLINIC VIDEO STILLS (owner's Drive, approved by the owner)
-  about-*          treatment room under the lit Soie sign      (IMG_0526)
+  about-*          practitioner with the INDIBA device           (IMG_9944)
   book-*           Soie reception sign                          (IMG_8583)
   visit-*          corridor to the treatment rooms              (IMG_8583)
   facial-*         facial treatment under a ring light          (IMG_0527)
