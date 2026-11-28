@@ -151,6 +151,7 @@ window.SoieArabic = {
   "Hydrating facial before and after at Soie Clinic, glowing hydrated skin": "جلسة ترطيب البشرة قبل وبعد في عيادة سواي، بشرة نضرة ومرطبة",
   "Exosome hair treatment before and after at Soie Clinic, denser hair along the parting": "علاج الشعر بالإكسوسومات قبل وبعد في عيادة سواي، كثافة أكبر على طول الفرق",
   "Exosome hair treatment before and after at Soie Clinic, thicker hair at the crown": "علاج الشعر بالإكسوسومات قبل وبعد في عيادة سواي، شعر أكثف عند قمة الرأس",
+  "Five-star Google review of Soie Clinic": "تقييم خمس نجوم لعيادة سواي على جوجل",
   "Veneers smile result at Soie Clinic": "نتيجة ابتسامة الفينير في عيادة سواي",
   "Result": "النتيجة",
   "Veneers": "الفينير",
