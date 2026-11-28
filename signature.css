@@ -288,3 +288,15 @@ html[dir="rtl"] #modalTitle { font-size: 30px; line-height: 1.4; }
 .sig-hero-wordmark { display: none; }
 html:not([dir="rtl"]) .sig-hero-wordmark { display: block; width: 100%; max-width: 620px; height: auto; }
 html:not([dir="rtl"]) .sig-hero-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* One font and one text colour across the whole site */
+:root {
+  --f-body: Georgia, 'Times New Roman', serif;
+  --f-display: Georgia, 'Times New Roman', serif;
+  --gold: #292621;
+  --gold-deep: #000000;
+  --char-soft: #292621;
+  --grad-gold-soft: #292621;
+}
+html:not([dir="rtl"]) body, html:not([dir="rtl"]) body *:not(svg):not(path) { font-family: Georgia, 'Times New Roman', serif; }
+h1 em, h2 em, h3 em, h4 em, .page-hero__title em, .section__title em, .sig-hero h1 em { font-style: normal; color: inherit; }
