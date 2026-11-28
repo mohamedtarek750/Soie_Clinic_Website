@@ -12,7 +12,7 @@ REAL CLINIC MEDIA (from the clinic's own Drive, used with consent, colour, no re
 
 FREE STOCK PHOTOGRAPHS (Unsplash License: free for commercial use, no attribution required)
 Source pattern: https://images.unsplash.com/photo-<id>
-  services-*        photo-1784306749274-3f025c2539e5   white orchids
+  services-*   preparing a skin booster syringe (real clinic media, IMG_5601 frame)
   products-*        photo-1748543669178-efd3de4e64e0   skincare serums on glass plates
   before-after-*    photo-1619043518800-7f14be467dca   ivory silk folds
   faq-*            Soie team in conversation under the Unleash Your Beauty wall (real clinic photo)
