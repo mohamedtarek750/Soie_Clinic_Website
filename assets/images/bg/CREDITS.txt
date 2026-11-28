@@ -29,3 +29,15 @@ Stock images show no identifiable person and are decorative only.
 They are never presented as Soie patients or as treatment results.
 To replace one, export a 1920x1080 and a 960x540 version as .avif, .webp and .jpg
 with the same file names. Nothing else needs to change.
+
+REAL CLINIC VIDEO STILLS (owner's Drive, approved by the owner)
+  about-*          treatment room under the lit Soie sign      (IMG_0526)
+  book-*           Soie reception sign                          (IMG_8583)
+  visit-*          corridor to the treatment rooms              (IMG_8583)
+  services-*       practitioner with a facial device            (IMG_9944)
+  facial-*         facial treatment under a ring light          (IMG_0527)
+  skin-boosters-*  microneedling pen treatment                  (IMG_1228)
+  exosomes-*       pen treatment, Soie headband                 (IMG_1227)
+  laser-*          laser handpiece near the brow                (IMG_9534)
+  botox-*          syringe and vial in front of the Soie sign   (IMG_5748)
+  ../finexel-card  FineXel CO2 touchscreen                      (IMG_1616)
