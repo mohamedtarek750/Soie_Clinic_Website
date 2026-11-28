@@ -284,10 +284,11 @@ html[dir="rtl"] #modalTitle { font-size: 30px; line-height: 1.4; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 
-/* Home hero: the clinic's own "Unleash your beauty" wall lettering, in black */
-.sig-hero-wordmark { display: none; }
-html:not([dir="rtl"]) .sig-hero-wordmark { display: block; width: 100%; max-width: 620px; height: auto; }
-html:not([dir="rtl"]) .sig-hero-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Home hero headline: hand-lettered, one straight line, solid black */
+html:not([dir="rtl"]) .sig-hero h1 { font-family: 'Patrick Hand SC', Georgia, serif !important; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1; color: #1a1816; font-size: clamp(34px, 8.6vw, 76px); white-space: nowrap; -webkit-text-stroke: .025em currentColor; }
+html:not([dir="rtl"]) .sig-hero h1 br { display: none; }
+html:not([dir="rtl"]) .sig-hero h1 em, html:not([dir="rtl"]) .sig-hero h1 span { font: inherit !important; color: inherit; letter-spacing: inherit; }
+html:not([dir="rtl"]) .sig-hero h1 em::before { content: " "; }
 
 /* One font and one text colour across the whole site */
 :root {
@@ -298,10 +299,11 @@ html:not([dir="rtl"]) .sig-hero-text { position: absolute; width: 1px; height: 1
   --char-soft: #292621;
   --grad-gold-soft: #292621;
 }
-html:not([dir="rtl"]) body, html:not([dir="rtl"]) body *:not(svg):not(path) { font-family: Georgia, 'Times New Roman', serif; }
+html:not([dir="rtl"]) body, html:not([dir="rtl"]) body *:not(svg):not(path):not(#hero-title):not(#hero-title *) { font-family: Georgia, 'Times New Roman', serif; }
 h1 em, h2 em, h3 em, h4 em, .page-hero__title em, .section__title em, .sig-hero h1 em { font-style: normal; color: inherit; }
 
 /* No decorative dash or dot before small labels */
 .eyebrow__dot, .eyebrow::before, .eyebrow::after { display: none !important; }
 .eyebrow { gap: 0 !important; padding-inline-start: 0 !important; }
 .sig-hero-note::before, .gallery .container > p.section__sub::before { display: none !important; }
+@media (min-width: 900px){ html:not([dir="rtl"]) .sig-hero h1 { font-size: clamp(40px, 5.2vw, 76px); } }
