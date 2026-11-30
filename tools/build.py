@@ -937,6 +937,9 @@ def finalize(url, info, src_html, lang):
 def build_dictionary_file():
     for c in CONTENT.values():
         pair(c["en"]["procedureName"], c["ar"]["procedureName"])
+    for en_, ar_ in [("30 to 60 minutes", "من 30 إلى 60 دقيقة"), ("by concern and device", "حسب الحالة والجهاز"),
+                     ("3 to 5 sessions", "من 3 إلى 5 جلسات")]:
+        pair(en_, ar_)
     pair("Corridor leading to the treatment rooms at Soie Clinics", "ممر يؤدي إلى غرف العلاج في عيادات سواي")
     # pairs for the visible English rules (brand/address spellings) so old keys keep working
     for k, v in list(BASE_DICT.items()):
