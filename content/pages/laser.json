@@ -1,0 +1,203 @@
+{
+  "slug": "laser",
+  "kind": "service",
+  "procedureType": "TherapeuticProcedure",
+  "en": {
+    "title": "Skin Laser in New Cairo & Mohandessin | Soie Clinics",
+    "description": "Laser skin treatments at Soie Clinics in New Cairo and Mohandessin for pigmentation, texture and scars, including fractional CO2 resurfacing after assessment.",
+    "h1": "Laser Skin Treatment in New Cairo & Mohandessin",
+    "tagline": "Laser treatments for selected skin concerns such as pigmentation and texture, planned after assessment.",
+    "answer": "Laser skin treatment uses focused light to target concerns such as uneven pigmentation, rough texture, acne scars and fine lines, including fractional CO2 resurfacing with the FineXel laser. It may suit adults with these concerns once skin type and history have been assessed. Sessions usually take 30 to 60 minutes, a course is often three to five sessions a month or more apart, and the plan is confirmed after assessment.",
+    "procedureName": "Laser skin treatment",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "Laser devices deliver light energy that is absorbed by specific targets in the skin, such as pigment or water. Depending on the device and settings, this can break up excess pigment or create controlled heat that prompts the skin to renew itself.",
+          "Fractional CO2 lasers, such as the FineXel at Soie, treat tiny columns of skin while leaving the surrounding skin intact, which supports healing and collagen renewal. If you are looking for hair reduction, please see our laser hair removal page."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "Adults with uneven pigmentation, such as sun spots or some types of dark patches",
+          "Adults with rough or uneven skin texture",
+          "Adults with some acne scars or enlarged pores",
+          "Adults with fine lines who are suitable for resurfacing after assessment"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "People who are pregnant or breastfeeding",
+          "Anyone with recent tanning, sunburn or an active skin infection in the area",
+          "People who have recently taken isotretinoin or use medicines that increase light sensitivity",
+          "People prone to keloid scarring or with some pigment conditions, where risks may outweigh benefits"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "A session usually takes 30 to 60 minutes, including numbing cream when needed. The number of sessions depends on the concern and the device: pigmentation and texture often need three to five sessions spaced four to six weeks apart, while deeper resurfacing may need fewer sessions with longer recovery. We review your response before each step."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Avoid sun exposure and tanning for at least two to four weeks before treatment",
+          "Tell us about all medicines, supplements and previous laser or peel treatments",
+          "Pause retinoids and exfoliating products for the time we advise",
+          "Mention any history of cold sores, as preventive treatment may be needed"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Use a broad spectrum sunscreen daily and avoid direct sun",
+          "Keep the skin clean and moisturised with the products we recommend",
+          "Do not pick or scratch crusting or flaking skin",
+          "Delay active skincare, makeup and other facial treatments until we advise"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "Redness, warmth, swelling and sensitivity are common after laser treatment. After resurfacing, crusting and flaking can last several days. Possible risks include temporary darkening or lightening of the skin, infection, cold sore flare ups and, rarely, burns or scarring. Risks of pigment change are higher with darker skin tones and recent sun exposure, which is why assessment comes first."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is laser safe for darker skin tones?",
+        "a": "Some laser devices and settings can suit darker skin tones, but assessment is essential. We will consider your skin type, tanning and the risks of burns or pigment changes before recommending treatment."
+      },
+      {
+        "q": "Does laser skin treatment hurt?",
+        "a": "You may feel heat or a prickling sensation. Numbing cream is often used for resurfacing, and comfort varies by area and person. Tell the team how it feels throughout."
+      },
+      {
+        "q": "What is fractional CO2 laser?",
+        "a": "It is a resurfacing laser that treats tiny columns of skin, leaving untreated skin in between to help healing. At Soie we use the FineXel fractional CO2 laser for suitable texture, scar and fine line concerns."
+      },
+      {
+        "q": "How much downtime should I expect?",
+        "a": "It depends on the device and settings. Gentle treatments may cause redness for a day or two, while fractional CO2 resurfacing often involves several days of redness, swelling and flaking."
+      },
+      {
+        "q": "Why do I need multiple sessions?",
+        "a": "Skin renews gradually, and lower energy treatments spaced over time are often safer than one strong session. The number and spacing depend on your concern and your skin's response."
+      },
+      {
+        "q": "Can laser treat melasma?",
+        "a": "Melasma is complex and can worsen with heat or light treatments. It needs careful assessment, and we may suggest other approaches first or alongside."
+      },
+      {
+        "q": "Do you offer laser hair removal?",
+        "a": "Yes. Laser hair removal has its own page with details on the device, sessions and preparation."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Prices depend on the area and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "علاج البشرة بالليزر في القاهرة الجديدة والمهندسين | عيادات سواي",
+    "description": "علاجات البشرة بالليزر في عيادات سواي بالقاهرة الجديدة والمهندسين للتصبغات وملمس البشرة والندبات، ومنها التقشير بليزر ثاني أكسيد الكربون الجزئي بعد التقييم.",
+    "h1": "علاج البشرة بالليزر في القاهرة الجديدة والمهندسين",
+    "tagline": "علاجات بالليزر لبعض مشكلات البشرة مثل التصبغات والملمس، بعد تقييم حالتك.",
+    "answer": "يستخدم علاج البشرة بالليزر ضوءًا مركزًا لاستهداف مشكلات مثل التصبغات غير المتساوية وخشونة الملمس وندبات حب الشباب والخطوط الدقيقة، ومنها التقشير بليزر ثاني أكسيد الكربون الجزئي بجهاز FineXel. قد يناسب البالغين الذين لديهم هذه المشكلات بعد تقييم نوع البشرة والتاريخ الطبي. تستغرق الجلسة عادة من 30 إلى 60 دقيقة، وغالبًا ما يتكون البرنامج من ثلاث إلى خمس جلسات بفاصل شهر أو أكثر، وتحدد الخطة بعد التقييم.",
+    "procedureName": "علاج البشرة بالليزر",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "توجه أجهزة الليزر طاقة ضوئية تمتصها أهداف محددة في الجلد، مثل الصبغة أو الماء. وحسب الجهاز والإعدادات، قد يفتت ذلك الصبغة الزائدة أو يولد حرارة مضبوطة تحفز الجلد على التجدد.",
+          "يعالج ليزر ثاني أكسيد الكربون الجزئي، مثل جهاز FineXel في سواي، أعمدة دقيقة من الجلد ويترك الجلد المحيط بها سليمًا، مما يساعد على الالتئام وتجدد الكولاجين. وإن كنت تبحث عن تقليل الشعر، فراجع صفحة إزالة الشعر بالليزر."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "البالغون الذين يعانون من تصبغات غير متساوية، مثل بقع الشمس أو بعض أنواع البقع الداكنة",
+          "البالغون الذين يعانون من خشونة الجلد أو عدم انتظام ملمسه",
+          "البالغون الذين لديهم بعض ندبات حب الشباب أو مسام واسعة",
+          "البالغون الذين لديهم خطوط دقيقة ويناسبهم التقشير بالليزر بعد التقييم"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "الحوامل والمرضعات",
+          "من تعرض حديثًا للتسمير أو حروق الشمس أو لديه عدوى جلدية نشطة في المنطقة",
+          "من تناول الإيزوتريتينوين مؤخرًا أو يستخدم أدوية تزيد الحساسية للضوء",
+          "من لديه قابلية للندبات الجدرية أو بعض اضطرابات الصبغة، حين تفوق المخاطر الفائدة"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "تستغرق الجلسة عادة من 30 إلى 60 دقيقة، شاملة الكريم المخدر عند الحاجة. يعتمد عدد الجلسات على المشكلة والجهاز، فالتصبغات والملمس تحتاج غالبًا من ثلاث إلى خمس جلسات بفاصل أربعة إلى ستة أسابيع، بينما قد يحتاج التقشير الأعمق جلسات أقل مع فترة تعاف أطول. نراجع استجابتك قبل كل خطوة."
+        ]
+      },
+      {
+        "h2": "الاستعداد للجلسة",
+        "list": [
+          "تجنب التعرض للشمس والتسمير لمدة أسبوعين إلى أربعة أسابيع على الأقل قبل العلاج",
+          "أخبرنا بكل الأدوية والمكملات وأي علاجات ليزر أو تقشير سابقة",
+          "أوقف الريتينويدات ومنتجات التقشير للمدة التي ننصحك بها",
+          "اذكر إن كانت تصيبك قرح البرد، فقد تحتاج إلى علاج وقائي"
+        ]
+      },
+      {
+        "h2": "العناية بعد الجلسة",
+        "list": [
+          "استخدم واقيًا من الشمس واسع الطيف يوميًا وتجنب الشمس المباشرة",
+          "حافظ على نظافة البشرة وترطيبها بالمنتجات التي نوصي بها",
+          "لا تنزع القشور ولا تحك الجلد المتقشر",
+          "أجل منتجات العناية النشطة والمكياج وعلاجات الوجه الأخرى حتى ننصحك بذلك"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "الاحمرار والسخونة والتورم والحساسية شائعة بعد العلاج بالليزر، وبعد التقشير بالليزر قد تستمر القشور والتقشر عدة أيام. من المخاطر المحتملة زيادة دكانة الجلد أو فتح لونه مؤقتًا، والعدوى، وتنشط قرح البرد، ونادرًا الحروق أو الندبات. تزداد مخاطر تغير الصبغة مع البشرة الداكنة والتعرض الحديث للشمس، ولذلك يأتي التقييم أولًا."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "هل الليزر آمن للبشرة الداكنة؟",
+        "a": "قد تناسب بعض أجهزة الليزر وإعداداتها البشرة الداكنة، لكن التقييم ضروري. نراعي نوع البشرة والتسمير واحتمال الحروق أو تغير الصبغة قبل التوصية بالعلاج."
+      },
+      {
+        "q": "هل علاج البشرة بالليزر مؤلم؟",
+        "a": "قد تشعر بحرارة أو وخز. يستخدم الكريم المخدر غالبًا في التقشير بالليزر، ويختلف الإحساس حسب المنطقة والشخص. أخبر الفريق بما تشعر به طوال الجلسة."
+      },
+      {
+        "q": "ما هو ليزر ثاني أكسيد الكربون الجزئي؟",
+        "a": "هو ليزر للتقشير يعالج أعمدة دقيقة من الجلد ويترك بينها جلدًا سليمًا يساعد على الالتئام. نستخدم في سواي جهاز FineXel لحالات الملمس والندبات والخطوط الدقيقة المناسبة."
+      },
+      {
+        "q": "ما فترة التعافي المتوقعة؟",
+        "a": "تعتمد على الجهاز والإعدادات. قد تسبب العلاجات اللطيفة احمرارًا ليوم أو يومين، بينما يصاحب التقشير بليزر ثاني أكسيد الكربون الجزئي غالبًا احمرار وتورم وتقشر لعدة أيام."
+      },
+      {
+        "q": "لماذا أحتاج إلى عدة جلسات؟",
+        "a": "يتجدد الجلد تدريجيًا، وغالبًا ما تكون الجلسات الأخف الموزعة على فترات أكثر أمانًا من جلسة واحدة قوية. يعتمد عدد الجلسات والفاصل بينها على حالتك واستجابة بشرتك."
+      },
+      {
+        "q": "هل يعالج الليزر الكلف؟",
+        "a": "الكلف حالة معقدة وقد يزداد سوءًا مع العلاجات الحرارية أو الضوئية. يحتاج إلى تقييم دقيق، وقد نقترح طرقًا أخرى أولًا أو بالتوازي."
+      },
+      {
+        "q": "هل تقدمون إزالة الشعر بالليزر؟",
+        "a": "نعم، لإزالة الشعر بالليزر صفحة خاصة بها تشرح الجهاز وعدد الجلسات والاستعداد."
+      },
+      {
+        "q": "كم تبلغ التكلفة؟",
+        "a": "تعتمد الأسعار على المنطقة والخطة العلاجية، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

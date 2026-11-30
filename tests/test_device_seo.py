@@ -48,13 +48,13 @@ class Document(HTMLParser):
         if tag == "details":
             self.in_details = True
             self.faqs.append({"name": "", "text": ""})
-        if self.in_details and tag in ("summary", "p"):
+        if self.in_details and (tag in ("summary", "p") or (tag == "div" and "acc__a" in dict(attrs).get("class", ""))):
             self.field = "name" if tag == "summary" else "text"
 
     def handle_endtag(self, tag):
         if tag == "details":
             self.in_details = False
-        if tag in ("summary", "p", "details"):
+        if tag in ("summary", "p", "details", "div"):
             self.field = None
 
     def handle_data(self, data):

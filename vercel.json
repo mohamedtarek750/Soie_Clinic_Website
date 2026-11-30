@@ -1,7 +1,151 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "soie-clinc.vercel.app"
+        }
+      ],
+      "destination": "https://www.soie-clinics.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "soie-clinic.vercel.app"
+        }
+      ],
+      "destination": "https://www.soie-clinics.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "soie-clinics.com"
+        }
+      ],
+      "destination": "https://www.soie-clinics.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/service-botox.html",
+      "destination": "/services/botox",
+      "permanent": true
+    },
+    {
+      "source": "/service-botox",
+      "destination": "/services/botox",
+      "permanent": true
+    },
+    {
+      "source": "/service-dermal-filler.html",
+      "destination": "/services/dermal-filler",
+      "permanent": true
+    },
+    {
+      "source": "/service-dermal-filler",
+      "destination": "/services/dermal-filler",
+      "permanent": true
+    },
+    {
+      "source": "/service-dentistry.html",
+      "destination": "/services/dentistry",
+      "permanent": true
+    },
+    {
+      "source": "/service-dentistry",
+      "destination": "/services/dentistry",
+      "permanent": true
+    },
+    {
+      "source": "/service-laser.html",
+      "destination": "/services/laser",
+      "permanent": true
+    },
+    {
+      "source": "/service-laser",
+      "destination": "/services/laser",
+      "permanent": true
+    },
+    {
+      "source": "/service-facial.html",
+      "destination": "/services/facial",
+      "permanent": true
+    },
+    {
+      "source": "/service-facial",
+      "destination": "/services/facial",
+      "permanent": true
+    },
+    {
+      "source": "/service-hydrafacial.html",
+      "destination": "/services/hydrafacial",
+      "permanent": true
+    },
+    {
+      "source": "/service-hydrafacial",
+      "destination": "/services/hydrafacial",
+      "permanent": true
+    },
+    {
+      "source": "/service-skin-boosters.html",
+      "destination": "/services/skin-boosters",
+      "permanent": true
+    },
+    {
+      "source": "/service-skin-boosters",
+      "destination": "/services/skin-boosters",
+      "permanent": true
+    },
+    {
+      "source": "/service-peeling.html",
+      "destination": "/services/peeling",
+      "permanent": true
+    },
+    {
+      "source": "/service-peeling",
+      "destination": "/services/peeling",
+      "permanent": true
+    },
+    {
+      "source": "/service-exosomes.html",
+      "destination": "/services/exosomes",
+      "permanent": true
+    },
+    {
+      "source": "/service-exosomes",
+      "destination": "/services/exosomes",
+      "permanent": true
+    },
+    {
+      "source": "/service-body-contouring.html",
+      "destination": "/services/body-contouring",
+      "permanent": true
+    },
+    {
+      "source": "/service-body-contouring",
+      "destination": "/services/body-contouring",
+      "permanent": true
+    },
+    {
+      "source": "/service-veneers.html",
+      "destination": "/services/veneers",
+      "permanent": true
+    },
+    {
+      "source": "/service-veneers",
+      "destination": "/services/veneers",
+      "permanent": true
+    },
     {
       "source": "/devices.html",
       "destination": "/devices",
@@ -23,23 +167,53 @@
       "permanent": true
     },
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/index.html",
+      "destination": "/ar",
+      "permanent": true
+    },
+    {
       "source": "/devices/index.html",
       "destination": "/devices",
       "permanent": true
     },
     {
-      "source": "/devices/indiba-deep-care/index.html",
-      "destination": "/devices/indiba-deep-care",
+      "source": "/devices/:slug/index.html",
+      "destination": "/devices/:slug",
       "permanent": true
     },
     {
-      "source": "/devices/cutera-excel-hr/index.html",
-      "destination": "/devices/cutera-excel-hr",
+      "source": "/blog/index.html",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/devices/finexel-fractional-co2/index.html",
-      "destination": "/devices/finexel-fractional-co2",
+      "source": "/blog/:slug/index.html",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/ar/devices/index.html",
+      "destination": "/ar/devices",
+      "permanent": true
+    },
+    {
+      "source": "/ar/devices/:slug/index.html",
+      "destination": "/ar/devices/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/index.html",
+      "destination": "/ar/blog",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/:slug/index.html",
+      "destination": "/ar/blog/:slug",
       "permanent": true
     }
   ],
@@ -49,16 +223,28 @@
       "destination": "/devices/index.html"
     },
     {
-      "source": "/devices/indiba-deep-care",
-      "destination": "/devices/indiba-deep-care/index.html"
+      "source": "/blog",
+      "destination": "/blog/index.html"
     },
     {
-      "source": "/devices/cutera-excel-hr",
-      "destination": "/devices/cutera-excel-hr/index.html"
+      "source": "/devices/:slug",
+      "destination": "/devices/:slug/index.html"
     },
     {
-      "source": "/devices/finexel-fractional-co2",
-      "destination": "/devices/finexel-fractional-co2/index.html"
+      "source": "/ar/devices",
+      "destination": "/ar/devices/index.html"
+    },
+    {
+      "source": "/ar/blog",
+      "destination": "/ar/blog/index.html"
+    },
+    {
+      "source": "/ar/devices/:slug",
+      "destination": "/ar/devices/:slug/index.html"
+    },
+    {
+      "source": "/ar",
+      "destination": "/ar/index.html"
     }
   ]
 }

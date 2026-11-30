@@ -1,4 +1,4 @@
-# Soie Clinic — Website
+# Soie Clinics — Website
 
 Luxury aesthetic clinic in New Cairo & Mohandseen. A fully static,
 dependency-free site: hand-crafted HTML + CSS + vanilla JavaScript.
@@ -143,10 +143,25 @@ names are included in the public assets.
 - Design tokens (palette, type, shadows, easing) live at the top of
   `style.css`; all pages inherit them. Load `signature.css` after the base,
   device and language styles so the shared design stays consistent.
-- Keep the website focused on Soie Clinic, its services, devices and branches.
+- Keep the website focused on Soie Clinics, its services, devices and branches.
   Do not publish individual practitioner names, personal profiles or social links
   in copy, metadata, image text, captions, alt text or booking options. Check
   review screenshots and result images before adding them to public assets.
 - Inner pages were scaffolded from a shared template, so nav / footer /
   modal markup is identical across files — if you change one, mirror the
   change in the others (or ask your developer to regenerate).
+
+## Build (SEO, Arabic, schema)
+
+Edit content, then run `python3 tools/build.py` and `python3 tools/check.py`.
+
+- `site-data.json`: brand, branches, hours. Unknown facts are `null` and listed under `TODO`.
+- `content/pages/*.json`: service and device copy (EN + AR, identical structure).
+- `content/blog/*.json`: articles (marked pending medical review).
+- `content/reviews.json`, `content/before-after.json`: review transcriptions and caption data.
+- `i18n-ar.js`: Arabic for the hand-written pages. `i18n-ar-content.js` is generated.
+
+The build rewrites the `<!--SEO:...-->` and `<!--GEN:...-->` regions of the English pages,
+creates the new pages, writes every Arabic page under `/ar/` (static HTML, no JS needed),
+`sitemap.xml` and `llms.txt`. `content/missing-translations.txt` must stay empty.
+`tools/migrate.py` was a one-time step and does not need to run again.

@@ -1,0 +1,140 @@
+{
+  "/": {
+    "en": {
+      "title": "Soie Clinic | Aesthetic Care in New Cairo & Mohandseen",
+      "description": "Visit Soie Clinic in New Cairo and Mohandseen for skin, laser, injectable and body treatments. Explore our services and devices, or book a consultation."
+    }
+  },
+  "/about": {
+    "en": {
+      "title": "About Soie Clinic | Our Care & Cairo Branches",
+      "description": "Get to know Soie Clinic, our approach to aesthetic care and our branches in New Cairo and Mohandseen."
+    }
+  },
+  "/services": {
+    "en": {
+      "title": "Services & Treatments | Soie Clinic",
+      "description": "Explore treatments at Soie Clinic, from Botox and fillers to laser, facials, body contouring and dental care. Find out what each treatment involves."
+    }
+  },
+  "/before-after": {
+    "en": {
+      "title": "Before & After | Soie Clinic Treatment Results",
+      "description": "See before and after photos from Soie Clinic, including Botox, lip filler, treatment under the eyes and dental veneers. Results vary by person."
+    }
+  },
+  "/faq": {
+    "en": {
+      "title": "FAQ | Soie Clinic Appointments, Treatments & Prices",
+      "description": "Find answers about booking at Soie Clinic, treatment suitability, recovery, prices and our Cairo branches."
+    }
+  },
+  "/contact": {
+    "en": {
+      "title": "Contact Soie Clinic | New Cairo & Mohandseen",
+      "description": "Visit Soie Clinic at UMC 216, New Cairo or 41st Lebanon St, Mohandseen. Open seven days a week. Book via WhatsApp or find us on Google Maps."
+    }
+  },
+  "/book": {
+    "en": {
+      "title": "Book an Appointment | Soie Clinic · New Cairo & Mohandseen",
+      "description": "Request an appointment at Soie Clinic in New Cairo or Mohandseen. Choose your treatment, date and time, and our reception team will confirm availability."
+    }
+  },
+  "/products": {
+    "en": {
+      "title": "Skincare Products | Soie Clinic",
+      "description": "Ask Soie Clinic about cleansers, moisturisers, sunscreen and care after treatment. Our team can help you choose a routine and check current availability."
+    }
+  },
+  "/services/botox": {
+    "en": {
+      "title": "Botox in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Botox at Soie Clinic in New Cairo and Mohandseen. Learn about treatment for expression lines, when results appear and what to expect after your appointment."
+    }
+  },
+  "/services/dermal-filler": {
+    "en": {
+      "title": "Dermal Filler in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Dermal fillers at Soie Clinic in New Cairo and Mohandseen. Learn about volume, facial contours, recovery and what to discuss before treatment."
+    }
+  },
+  "/services/dentistry": {
+    "en": {
+      "title": "Dentistry in Mohandseen | Soie Clinic",
+      "description": "Dental care at Soie Clinic in Mohandseen, including cleaning, whitening, bonding and veneers. Learn about the options and arrange a dental assessment."
+    }
+  },
+  "/services/laser": {
+    "en": {
+      "title": "Laser in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Laser treatments at Soie Clinic in New Cairo and Mohandseen. Ask about hair reduction and skin concerns, session planning, preparation and aftercare."
+    }
+  },
+  "/services/facial": {
+    "en": {
+      "title": "Medical Facials in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Medical facials at Soie Clinic in New Cairo and Mohandseen. Explore cleansing, exfoliation and hydration, with a facial chosen for your skin&#x27;s needs."
+    }
+  },
+  "/services/hydrafacial": {
+    "en": {
+      "title": "Hydrafacial in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Hydrafacial at Soie Clinic in New Cairo and Mohandseen. Learn about cleansing, extraction and hydration, how a session feels and what to expect afterwards."
+    }
+  },
+  "/services/skin-boosters": {
+    "en": {
+      "title": "Skin Boosters in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Skin boosters at Soie Clinic in New Cairo and Mohandseen. Learn about injectable hydration, possible recovery and treatment plans for skin quality."
+    }
+  },
+  "/services/peeling": {
+    "en": {
+      "title": "Chemical Peeling in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Chemical peels at Soie Clinic in New Cairo and Mohandseen. Learn about treatment for tone and texture, peeling, recovery and choosing the right depth."
+    }
+  },
+  "/services/exosomes": {
+    "en": {
+      "title": "Exosomes in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Ask about exosome treatments at Soie Clinic in Cairo. Learn what they involve, the limits of current evidence and what to discuss before deciding."
+    }
+  },
+  "/services/body-contouring": {
+    "en": {
+      "title": "Body Contouring in New Cairo & Mohandseen | Soie Clinic",
+      "description": "Ask about INDIBA body contouring at Soie Clinic in Cairo. Learn how sessions work, what results may be possible and how your treatment plan is chosen."
+    }
+  },
+  "/services/veneers": {
+    "en": {
+      "title": "Veneers in Mohandseen | Soie Clinic",
+      "description": "Porcelain veneers at Soie Clinic in Mohandseen. Learn about smile design, tooth preparation, fitting and care before arranging a dental consultation."
+    }
+  },
+  "/devices": {
+    "en": {
+      "title": "Aesthetic Devices in Cairo | Soie Clinic",
+      "description": "Explore INDIBA Deep Care, Cutera excel HR and FineXel fractional CO2 laser at Soie Clinic in Cairo. Open each device page for treatment details, videos and booking."
+    }
+  },
+  "/devices/cutera-excel-hr": {
+    "en": {
+      "title": "Cutera excel HR Laser Hair Removal in Cairo | Soie Clinic",
+      "description": "Discover Cutera excel HR laser hair removal at Soie Clinic in Cairo. Watch the clinic videos and learn about wavelengths, sessions, costs and booking."
+    }
+  },
+  "/devices/finexel-fractional-co2": {
+    "en": {
+      "title": "FineXel Fractional CO2 Laser in Cairo | Soie Clinic",
+      "description": "Explore FineXel fractional CO2 laser at Soie Clinic in Cairo. Watch a clinic session and learn about acne scars, skin texture, recovery, costs and booking."
+    }
+  },
+  "/devices/indiba-deep-care": {
+    "en": {
+      "title": "INDIBA Deep Care Sessions in Cairo | Soie Clinic",
+      "description": "Explore INDIBA Deep Care sessions at Soie Clinic in Cairo. Learn about 448 kHz radiofrequency, face and body care, session costs and booking."
+    }
+  }
+}

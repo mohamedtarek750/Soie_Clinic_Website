@@ -1,0 +1,365 @@
+{
+  "_note": "Before/after caption data. sessions and time_between_photos are unknown (TODO). tools can render them under each photo once filled.",
+  "items": [
+    {
+      "image": "/assets/images/ba-dental-veneers.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Hollywood Smile",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-dental-smile.jpg",
+      "category": "dental",
+      "label": "Result",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-card.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-front.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-closeup.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-smile.jpg",
+      "category": "dental",
+      "label": "Result",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-touch.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-designed.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-veneers-makeover.jpg",
+      "category": "dental",
+      "label": "Before & After",
+      "treatment": "Veneers",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox-forehead.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Botox",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Botox",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox-forehead-2.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Botox",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox-gummy-smile.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Gummy Smile Correction",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox-forehead-3.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Botox",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox-forehead-4.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Botox",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-botox-forehead-5.jpg",
+      "category": "botox",
+      "label": "Before & After",
+      "treatment": "Botox",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-nose-filler.jpg",
+      "category": "contour",
+      "label": "Before & After",
+      "treatment": "Nose Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-jawline-filler.jpg",
+      "category": "contour",
+      "label": "Before & After",
+      "treatment": "Jawline Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-2.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-nasolabial-folds.jpg",
+      "category": "contour",
+      "label": "Before & After",
+      "treatment": "Nasolabial Folds",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-hair-facial.jpg",
+      "category": "hair",
+      "label": "Before & After",
+      "treatment": "Hair Facial",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-exosomes-hair.jpg",
+      "category": "hair",
+      "label": "Before & After",
+      "treatment": "Exosomes",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-exosomes-hair-2.jpg",
+      "category": "hair",
+      "label": "Before & After",
+      "treatment": "Exosomes",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-jawline-enhancement.jpg",
+      "category": "contour",
+      "label": "Before & After",
+      "treatment": "Jawline Enhancement",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-body-contouring.jpg",
+      "category": "contour",
+      "label": "Before & After",
+      "treatment": "Body Contouring",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-3.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-4.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-5.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-6.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-7.jpg",
+      "category": "lips",
+      "label": "Result",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-8.jpg",
+      "category": "lips",
+      "label": "Result",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-lip-filler-9.jpg",
+      "category": "lips",
+      "label": "Before & After",
+      "treatment": "Lip Filler",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-glass-skin.jpg",
+      "category": "facial",
+      "label": "Before & After",
+      "treatment": "Glass Skin Facial",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-glass-skin-2.jpg",
+      "category": "facial",
+      "label": "Before & After",
+      "treatment": "Glass Skin Facial",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-peeling.jpg",
+      "category": "facial",
+      "label": "Before & After",
+      "treatment": "Peeling",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-facial-hydration.jpg",
+      "category": "facial",
+      "label": "Before & After",
+      "treatment": "Facial",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-facial-hydration-2.jpg",
+      "category": "facial",
+      "label": "Before & After",
+      "treatment": "Facial",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-undereye-filler-2.jpg",
+      "category": "eyes",
+      "label": "Before & After",
+      "treatment": "Filler Under the Eyes",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    },
+    {
+      "image": "/assets/images/ba-undereye-treatment.jpg",
+      "category": "eyes",
+      "label": "Before & After",
+      "treatment": "Treatment Under the Eyes",
+      "sessions": null,
+      "time_between_photos": null,
+      "todo": "Confirm number of sessions and time between photos with the clinic."
+    }
+  ]
+}

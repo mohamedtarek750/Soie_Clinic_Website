@@ -1,0 +1,1025 @@
+#!/usr/bin/env python3
+"""Build Soie Clinics pages.
+
+  python3 tools/build.py          # regenerate everything (EN + /ar/ + sitemap + llms.txt)
+
+Sources of truth
+  site-data.json          brand, branches, hours (unknown facts are null + TODO)
+  content/meta.json       title/description of hand-written pages (captured by migrate.py)
+  content/pages/*.json    service and device copy, EN + AR with identical structure
+  content/blog/*.json     articles, EN + AR
+  content/reviews.json    transcribed review screenshots
+  i18n-ar.js              hand-written Arabic for the existing page chrome and copy
+
+English pages are edited in place between <!--GEN:x--> markers; new pages are
+created from the shell of services/laser.html. Every Arabic page under /ar/ is
+generated from its English page: text nodes and a few attributes are translated
+with the dictionary (i18n-ar.js + the generated i18n-ar-content.js), so the two
+languages cannot drift apart. Missing translations are listed at the end.
+"""
+import html as H
+import json
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = json.loads((ROOT / "site-data.json").read_text())
+BRAND = SITE["brand"]
+ORIGIN = BRAND["url"]
+TODAY = "2026-11-30"
+TODAY_EN = "30 November 2026"
+TODAY_AR = "30 نوفمبر 2026"
+ORG_ID = ORIGIN + "/#organization"
+
+# ---------------------------------------------------------------- dictionary
+def load_dictionary():
+    src = (ROOT / "i18n-ar.js").read_text(encoding="utf-8")
+    body = src[src.index("{"): src.rindex("}") + 1]
+    body = re.sub(r",\s*}", "}", body)
+    return json.loads(body)
+
+
+BASE_DICT = load_dictionary()
+PAIRS = {}          # generated English -> Arabic pairs (written to i18n-ar-content.js)
+MISSING = {}        # untranslated English text seen while building Arabic pages
+
+
+def pair(en, ar):
+    if en and ar and en != ar:
+        PAIRS[norm(en)] = ar
+    return en
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def dictionary():
+    d = dict(BASE_DICT)
+    d.update(PAIRS)
+    return d
+
+
+# ---------------------------------------------------------------- text rules
+def en_text_rules(s):
+    """One spelling for the brand and for each address, applied to visible English text."""
+    s = re.sub(r"Soie Clinic(?!s)", "Soie Clinics", s)
+    s = s.replace("41st Lebanon St", "41 Lebanon Street")
+    s = re.sub(r"(?<!Mohandessin \()Mohandseen(?!\))", "Mohandessin (Mohandseen)", s)
+    return s
+
+
+def e(s):
+    return H.escape(s, quote=True)
+
+
+# ---------------------------------------------------------------- page registry
+def url_ar(url):
+    return "/ar" if url == "/" else "/ar" + url
+
+
+def abs_url(url):
+    return ORIGIN + url
+
+
+def out_path(url, lang):
+    """File that serves a URL (cleanUrls: /x -> x.html, dir pages -> x/index.html)."""
+    base = ROOT / "ar" if lang == "ar" else ROOT
+    if url == "/":
+        return base / "index.html"
+    p = url.strip("/")
+    if p in ("devices", "blog") or p.startswith("devices/"):
+        return base / p / "index.html"
+    return base / (p + ".html")
+
+
+SERVICE_DEVICE = {
+    "laser-hair-removal": "cutera-excel-hr",
+    "laser": "finexel-fractional-co2",
+    "body-contouring": "indiba-deep-care",
+    "cellulite-treatment": "indiba-deep-care",
+}
+DEVICE_SERVICES = {
+    "cutera-excel-hr": ["laser-hair-removal"],
+    "finexel-fractional-co2": ["laser"],
+    "indiba-deep-care": ["body-contouring", "cellulite-treatment"],
+}
+NEW_SERVICE_HERO = {
+    "laser-hair-removal": "/assets/videos/posters/cutera-excel-hr.jpg",
+    "nutrition": "/assets/images/cat-nutrition-900.jpg",
+    "lymphatic-drainage": "/assets/videos/posters/bg-body-contouring.jpg",
+    "cellulite-treatment": "/assets/images/indiba-deep-care.webp",
+    "dental-implants": "/assets/images/bg/dentistry-1920.jpg",
+    "orthodontics": "/assets/images/bg/veneers-1920.jpg",
+    "plastic-surgery": "/assets/images/cat-plastic-surgery-900.jpg",
+}
+
+CONTENT = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "content" / "pages").glob("*.json"))}
+BLOG = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "content" / "blog").glob("*.json"))}
+META = json.loads((ROOT / "content" / "meta.json").read_text())
+
+
+def service_name(slug, lang="en"):
+    c = CONTENT.get(slug)
+    return c[lang]["procedureName"] if c else slug
+
+
+# ---------------------------------------------------------------- html helpers
+def tick_list(items):
+    return '<ul class="ticks">' + "".join(
+        f'<li data-reveal><span class="tick" aria-hidden="true"></span> <span>{e(i)}</span></li>' for i in items) + "</ul>"
+
+
+def reviewed_line():
+    pair("Reviewed by the Soie Clinics medical team", "راجعه الفريق الطبي في عيادات سواي")
+    pair("Last updated", "آخر تحديث")
+    pair(TODAY_EN, TODAY_AR)
+    return (f'<p class="reviewed"><span>Reviewed by the Soie Clinics medical team</span> '
+            f'<span aria-hidden="true">·</span> <span>Last updated</span> <time datetime="{TODAY}">{TODAY_EN}</time></p>')
+
+
+def faq_block(en_faqs, ar_faqs, title="Frequently asked questions"):
+    pair("Frequently asked questions", "الأسئلة الشائعة")
+    out = [f"<h2>{e(title)}</h2>", '<div class="acc">']
+    for q, qa in zip(en_faqs, ar_faqs):
+        pair(q["q"], qa["q"]); pair(q["a"], qa["a"])
+        out.append(f'<details data-reveal><summary>{e(q["q"])}</summary><div class="acc__a">{e(q["a"])}</div></details>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def sections_html(en, ar):
+    out = []
+    for s, sa in zip(en["sections"], ar["sections"]):
+        pair(s["h2"], sa["h2"])
+        out.append(f'<h2>{e(s["h2"])}</h2>')
+        for p, pa in zip(s.get("paras", []), sa.get("paras", [])):
+            pair(p, pa)
+            out.append(f"<p data-reveal>{e(p)}</p>")
+        if s.get("list"):
+            for i, ia in zip(s["list"], sa["list"]):
+                pair(i, ia)
+            out.append(tick_list(s["list"]))
+    return "\n".join(out)
+
+
+def link_arrow(href, text):
+    return (f'<a class="text-link" href="{href}">{e(text)} <svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3" '
+            'stroke-linecap="round" stroke-linejoin="round"/></svg></a>')
+
+
+def related_links(slug, kind):
+    pair("Related pages", "صفحات ذات صلة")
+    links = []
+    if kind == "service":
+        dev = SERVICE_DEVICE.get(slug)
+        if dev:
+            name = CONTENT[dev]["en"]["procedureName"]
+            pair(f"The device we use: {name}", f"الجهاز المستخدم: {CONTENT[dev]['ar']['procedureName']}")
+            links.append(link_arrow(f"/devices/{dev}", f"The device we use: {name}"))
+        if slug == "laser":
+            links.append(link_arrow("/services/laser-hair-removal", "Laser hair removal"))
+            pair("Laser hair removal", CONTENT["laser-hair-removal"]["ar"]["procedureName"])
+        if slug == "laser-hair-removal":
+            links.append(link_arrow("/services/laser", "Laser treatments for skin"))
+            pair("Laser treatments for skin", "علاجات الليزر للبشرة")
+        for b in BLOG.values():
+            if b["relatedService"] in (f"/services/{slug}",):
+                pair(b["en"]["title"], b["ar"]["title"])
+                links.append(link_arrow(f"/blog/{b['slug']}", b["en"]["title"]))
+    else:
+        for s in DEVICE_SERVICES.get(slug, []):
+            name = CONTENT[s]["en"]["procedureName"]
+            pair(name, CONTENT[s]["ar"]["procedureName"])
+            links.append(link_arrow(f"/services/{s}", name))
+        for b in BLOG.values():
+            if b["relatedService"] == f"/devices/{slug}":
+                pair(b["en"]["title"], b["ar"]["title"])
+                links.append(link_arrow(f"/blog/{b['slug']}", b["en"]["title"]))
+    for br in SITE["branches"]:
+        if kind == "device" or slug in br["services"]:
+            label = f"Soie Clinics {br.get('name_short_en', br['name_en'])} branch"
+            pair(label, f"فرع {br['name_ar']}")
+            links.append(link_arrow(f"/branches/{br['id']}", label))
+    return '<h2>Related pages</h2><div class="device-related__links">' + "".join(links) + "</div>"
+
+
+def content_body(slug):
+    c = CONTENT[slug]
+    en, ar = c["en"], c["ar"]
+    pair(en["answer"], ar["answer"])
+    return "\n".join([
+        f'<p class="svc__answer" data-reveal>{e(en["answer"])}</p>',
+        reviewed_line(),
+        sections_html(en, ar),
+        related_links(slug, c["kind"]),
+        faq_block(en["faqs"], ar["faqs"]),
+    ])
+
+
+def hero_html(slug, device=False):
+    c = CONTENT[slug]
+    en, ar = c["en"], c["ar"]
+    pair(en["h1"], ar["h1"]); pair(en["tagline"], ar["tagline"])
+    cls = "page-hero__title page-hero__title--long"
+    attrs = '' if device else ' data-reveal data-reveal-delay="1"'
+    lede = '' if device else ' data-reveal data-reveal-delay="2"'
+    return (f'<h1 class="{cls}"{attrs}>{e(en["h1"])}</h1>\n'
+            f'        <p class="page-hero__lede"{lede}>{e(en["tagline"])}</p>')
+
+
+def replace_region(html, name, inner):
+    pat = re.compile(rf"<!--GEN:{name}-->.*?<!--/GEN:{name}-->", re.S)
+    if not pat.search(html):
+        raise SystemExit(f"marker GEN:{name} missing")
+    return pat.sub(lambda m: f"<!--GEN:{name}-->{inner}<!--/GEN:{name}-->", html, count=1)
+
+
+# ---------------------------------------------------------------- shared chrome
+def footer_branches():
+    pair("Branches", "الفروع")
+    pair("Call", "اتصال")
+    out = ["<h4>Branches</h4>"]
+    for b in SITE["branches"]:
+        name = b.get("name_short_en", b["name_en"])
+        pair(b["name_en"], b["name_ar"]); pair(name, b["name_ar"]); pair(b["street_en"], b["street_ar"])
+        out.append(f'<p><a href="/branches/{b["id"]}"><strong>{e(b["name_en"])}</strong></a><br />{e(b["street_en"])}<br />'
+                   f'<a href="tel:{b["phone"]}">Call</a> · '
+                   f'<a href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer">WhatsApp →</a></p>')
+    return "".join(out)
+
+
+def shell():
+    """Header/footer of an existing page, used for generated pages."""
+    src = (ROOT / "services" / "laser.html").read_text(encoding="utf-8")
+    head, rest = src.split('<main id="main">', 1)
+    _, tail = rest.split("</main>", 1)
+    head = head.replace(' is-active"', '"').replace(' aria-current="page"', "")
+    return head, tail
+
+
+def page_hero(crumbs, eyebrow, h1, lede, image):
+    pair(eyebrow, eyebrow_ar(eyebrow))
+    crumb = '<a href="/">Home</a>'
+    for href, label in crumbs[:-1]:
+        crumb += f' <span class="crumbs__sep">·</span> <a href="{href}">{e(label)}</a>'
+    crumb += f' <span class="crumbs__sep">·</span> <span>{e(crumbs[-1][1])}</span>'
+    img = ""
+    if image:
+        img = (f'<div class="page-hero__art" aria-hidden="true"><img class="hero-bg__media" src="{image}" alt="" '
+               f'width="1200" height="750" decoding="async" fetchpriority="high" /></div>')
+    return f'''<section class="page-hero">
+      {img}
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb" data-reveal>{crumb}</nav>
+        <p class="eyebrow" data-reveal style="margin-top:1.6rem"><span class="eyebrow__dot"></span> {e(eyebrow)}</p>
+        <h1 class="page-hero__title page-hero__title--long" data-reveal data-reveal-delay="1">{e(h1)}</h1>
+        <p class="page-hero__lede" data-reveal data-reveal-delay="2">{e(lede)}</p>
+      </div>
+    </section>'''
+
+
+EYEBROWS = {"Treatment": "العلاج", "Branch": "الفرع", "Soie Clinics journal": "مدونة عيادات سواي",
+            "Article": "مقال", "Pending medical review": "بانتظار المراجعة الطبية"}
+
+
+def eyebrow_ar(s):
+    return EYEBROWS.get(s, s)
+
+
+def cta_band(title, sub):
+    pair("Book your appointment", "احجز موعدك")
+    return f'''<section class="section cta-band">
+      <div class="container">
+        <h2 class="cta-band__title" data-reveal>{e(title)}</h2>
+        <p class="cta-band__sub" data-reveal>{e(sub)}</p>
+        <div class="cta-band__actions" data-reveal>
+          <a href="/book" class="btn btn--gold btn--lg">Book your appointment</a>
+        </div>
+      </div>
+    </section>'''
+
+
+def write_page(url, main_html):
+    head, tail = shell()
+    html = head + '<main id="main">\n    ' + main_html + "\n  </main>" + tail
+    p = out_path(url, "en")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(html, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- generated EN pages
+def build_new_service(slug):
+    c = CONTENT[slug]
+    en, ar = c["en"], c["ar"]
+    pair(en["h1"], ar["h1"]); pair(en["tagline"], ar["tagline"]); pair(en["procedureName"], ar["procedureName"])
+    pair("Services", "الخدمات")
+    pair(f"Book {en['procedureName']}", f"احجز {ar['procedureName']}")
+    pair("Book a consultation", "احجز استشارة")
+    pair("A consultation gives you time to ask questions before deciding on treatment.",
+         BASE_DICT.get("A consultation gives you time to ask questions before deciding on treatment."))
+    title = f"Considering {en['procedureName'].lower()}?"
+    pair(title, f"تفكر في {ar['procedureName']}؟")
+    sub = "Talk to our team about your concerns. We will assess the options and explain what treatment involves so you can decide."
+    main = page_hero([("/services", "Services"), (None, en["procedureName"])], "Treatment", en["h1"], en["tagline"],
+                     NEW_SERVICE_HERO.get(slug))
+    main += f'''
+    <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
+      <div class="container svc">
+        <div class="svc__body"><!--GEN:body-->{content_body(slug)}<!--/GEN:body--></div>
+        <aside class="svc__aside">
+          <div class="info-card" data-reveal style="text-align:center">
+            <p class="info-card__text" style="margin:0 0 1rem">A consultation gives you time to ask questions before deciding on treatment.</p>
+            <a href="/book" class="btn btn--gold" style="width:100%">Book a consultation</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    {cta_band(title, sub)}'''
+    write_page(f"/services/{slug}", main)
+
+
+def build_branch(b):
+    name = b.get("name_short_en", b["name_en"])
+    h1 = f"Soie Clinics {b['name_en']}"
+    pair(h1, f"عيادات سواي {b['name_ar']}")
+    lede = f"Our {name} branch. Find the address, opening hours, directions and the treatments available."
+    pair(lede, f"فرعنا في {b['name_ar']}. ستجد هنا العنوان ومواعيد العمل والاتجاهات والعلاجات المتاحة.")
+    for k, v in {"Address": "العنوان", "Phone": "الهاتف", "WhatsApp": "واتساب", "Opening hours": "مواعيد العمل",
+                 "Directions": "الاتجاهات", "Treatments at this branch": "العلاجات المتاحة في هذا الفرع",
+                 "Map": "الخريطة", "Open in Google Maps": "افتح في خرائط جوجل", "Message the branch": "راسل الفرع",
+                 "Book at this branch": "احجز في هذا الفرع", "Branches": "الفروع",
+                 "Every day": "يوميًا"}.items():
+        pair(k, v)
+    pair(b["street_en"], b["street_ar"]); pair(b["locality_en"], b["locality_ar"])
+    pair(b["directions_en"], b["directions_ar"]); pair(SITE["hours"]["summary_en"], SITE["hours"]["summary_ar"])
+    addr = f"{b['street_en']}, {b['locality_en']}"
+    q = b["maps_url"] or f"https://www.google.com/maps/search/?api=1&query={H.escape(addr.replace(' ', '+'))}+Egypt"
+    embed_q = (f"{b['lat']},{b['lng']}" if b["lat"] else f"{addr}, Egypt").replace(" ", "+")
+    services = "".join(
+        f'<li data-reveal><span class="tick" aria-hidden="true"></span> <a href="/services/{s}">{e(service_name(s))}</a></li>'
+        for s in b["services"] if s in CONTENT)
+    for s in b["services"]:
+        if s in CONTENT:
+            pair(service_name(s), service_name(s, "ar"))
+    pair(f"Book at Soie Clinics {name}", f"احجز في فرع {b['name_ar']}")
+    title = f"Visit Soie Clinics {name}"
+    pair(title, f"زوروا عيادات سواي في {b['name_ar']}")
+    sub = "Message the branch on WhatsApp or choose a time on the booking page."
+    pair(sub, "راسل الفرع على واتساب أو اختر موعدًا من صفحة الحجز.")
+    main = page_hero([("/contact", "Branches"), (None, name)], "Branch", h1, lede, None)
+    main += f'''
+    <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
+      <div class="container svc">
+        <div class="svc__body">
+          <h2>Address</h2>
+          <p data-reveal>{e(b["street_en"])}</p>
+          <p data-reveal>{e(b["locality_en"])}</p>
+          <h2>Phone</h2>
+          <p data-reveal><a href="tel:{b["phone"]}" dir="ltr">{e(b["phone"])}</a></p>
+          <h2>Opening hours</h2>
+          <p data-reveal>{e(SITE["hours"]["summary_en"])}</p>
+          <h2>Directions</h2>
+          <p data-reveal>{e(b["directions_en"])}</p>
+          <p data-reveal><a class="text-link" href="{q}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>
+          <h2>Map</h2>
+          <div class="branch-map" data-reveal><iframe title="Map" src="https://www.google.com/maps?q={embed_q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <h2>Treatments at this branch</h2>
+          <ul class="ticks">{services}</ul>
+        </div>
+        <aside class="svc__aside">
+          <div class="info-card" data-reveal style="text-align:center">
+            <a href="/book" class="btn btn--gold" style="width:100%">Book at Soie Clinics {e(name)}</a>
+            <p class="info-card__text" style="margin:1rem 0 0"><a href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer">Message the branch</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    {cta_band(title, sub)}'''
+    write_page(f"/branches/{b['id']}", main)
+
+
+def build_blog():
+    pair("Soie Clinics journal", "مدونة عيادات سواي")
+    pair("Blog", "المدونة")
+    intro = "Plain answers to common questions about treatments at Soie Clinics. Articles are general information, not a diagnosis. Book an assessment for advice about your own skin, body or smile."
+    pair(intro, "إجابات واضحة عن الأسئلة الشائعة حول العلاجات في عيادات سواي. المقالات معلومات عامة وليست تشخيصًا، فاحجز تقييمًا للحصول على نصيحة تخص بشرتك أو جسمك أو ابتسامتك.")
+    pair("Pending medical review", "بانتظار المراجعة الطبية")
+    pair("Read the article", "اقرأ المقال")
+    cards = []
+    for b in BLOG.values():
+        en, ar = b["en"], b["ar"]
+        pair(en["title"], ar["title"]); pair(en["description"], ar["description"])
+        cards.append(f'<article class="blog-card" data-reveal><h2><a href="/blog/{b["slug"]}">{e(en["title"])}</a></h2>'
+                     f'<p>{e(en["description"])}</p><p class="reviewed"><span>Pending medical review</span> '
+                     f'<span aria-hidden="true">·</span> <time datetime="{b["date"]}">{TODAY_EN}</time></p></article>')
+    main = page_hero([(None, "Blog")], "Soie Clinics journal", "Soie Clinics journal", intro, None)
+    main += f'''
+    <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
+      <div class="container blog-list">{"".join(cards)}</div>
+    </section>'''
+    write_page("/blog", main)
+    for b in BLOG.values():
+        en, ar = b["en"], b["ar"]
+        pair(en["h1"], ar["h1"]); pair(en["intro"], ar["intro"])
+        pair("This article is general information and is pending review by the Soie Clinics medical team. It is not a diagnosis or a treatment plan.",
+             "هذا المقال معلومات عامة، وهو بانتظار مراجعة الفريق الطبي في عيادات سواي، وليس تشخيصًا أو خطة علاج.")
+        pair("Book an assessment", "احجز تقييمًا")
+        rel = b["relatedService"]
+        relname = CONTENT[rel.rsplit("/", 1)[1]]["en"]["procedureName"] if rel.rsplit("/", 1)[1] in CONTENT else "Related treatment"
+        body = [f'<p class="svc__answer" data-reveal>{e(en["intro"])}</p>',
+                f'<p class="reviewed"><span>Pending medical review</span> <span aria-hidden="true">·</span> '
+                f'<span>Last updated</span> <time datetime="{b["date"]}">{TODAY_EN}</time></p>',
+                sections_html(en, ar),
+                '<h2>Related pages</h2><div class="device-related__links">' + link_arrow(rel, relname) + link_arrow("/blog", "Blog") + "</div>",
+                faq_block(en["faqs"], ar["faqs"]),
+                '<p class="article-note" data-reveal>This article is general information and is pending review by the Soie Clinics medical team. It is not a diagnosis or a treatment plan.</p>']
+        pair("Related pages", "صفحات ذات صلة")
+        main = page_hero([("/blog", "Blog"), (None, en["h1"])], "Article", en["h1"], en["description"], None)
+        pair(en["description"], ar["description"])
+        main += f'''
+    <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
+      <div class="container svc">
+        <div class="svc__body article">{"".join(body)}</div>
+        <aside class="svc__aside">
+          <div class="info-card" data-reveal style="text-align:center"><a href="/book" class="btn btn--gold" style="width:100%">Book an assessment</a></div>
+        </aside>
+      </div>
+    </section>'''
+        write_page(f"/blog/{b['slug']}", main)
+
+
+# ---------------------------------------------------------------- edits to existing EN pages
+def edit_existing():
+    for slug in CONTENT:
+        p = ROOT / "services" / f"{slug}.html"
+        c = CONTENT[slug]
+        if c["kind"] == "service" and p.exists() and "<!--GEN:hero-->" in p.read_text():
+            html = p.read_text(encoding="utf-8")
+            html = replace_region(html, "hero", hero_html(slug))
+            html = replace_region(html, "body", content_body(slug))
+            p.write_text(html, encoding="utf-8")
+        if c["kind"] == "device":
+            p = ROOT / "devices" / slug / "index.html"
+            html = p.read_text(encoding="utf-8")
+            html = replace_region(html, "hero", hero_html(slug, device=True))
+            block = (f'<section class="device-faq device-guide" id="device-faq"><div class="svc__body">'
+                     f'{content_body(slug)}</div></section>')
+            html = replace_region(html, "device", block)
+            p.write_text(html, encoding="utf-8")
+    services_page()
+    about_trust()
+    home_reviews()
+
+
+def services_page():
+    p = ROOT / "services.html"
+    html = p.read_text(encoding="utf-8")
+    chips = {
+        "Weight Management": "/services/nutrition", "Nutrition Plans": "/services/nutrition",
+        "Lymphatic Drainage": "/services/lymphatic-drainage", "Cellulite Treatment": "/services/cellulite-treatment",
+    }
+    for label, href in chips.items():
+        html = html.replace(f'<span class="cat-chip">{label}</span>', f'<a class="cat-chip" href="{href}">{label}</a>')
+    html = re.sub(r'<span class="cat-chip">([^<]+)</span>', r'<a class="cat-chip" href="/services/plastic-surgery">\1</a>', html)
+    if "/services/laser-hair-removal" not in html:
+        html = html.replace('<a class="cat-chip" href="/services/laser">Laser</a>',
+                            '<a class="cat-chip" href="/services/laser">Laser</a>\n                <a class="cat-chip" href="/services/laser-hair-removal">Laser Hair Removal</a>')
+    if "/services/dental-implants" not in html:
+        html = html.replace('<a class="cat-chip" href="/services/veneers">Veneers</a>',
+                            '<a class="cat-chip" href="/services/veneers">Veneers</a>\n                <a class="cat-chip" href="/services/dental-implants">Dental Implants</a>\n                <a class="cat-chip" href="/services/orthodontics">Orthodontics</a>')
+    pair("Laser Hair Removal", "إزالة الشعر بالليزر")
+    pair("Dental Implants", "زراعة الأسنان")
+    pair("Orthodontics", "تقويم الأسنان")
+    p.write_text(html, encoding="utf-8")
+
+
+def about_trust():
+    p = ROOT / "about.html"
+    html = p.read_text(encoding="utf-8")
+    if "<!--GEN:trust-->" not in html:
+        html = html.replace('<section class="section cta-band">',
+                            '<!--GEN:trust--><!--/GEN:trust-->\n    <section class="section cta-band">', 1)
+    items = []
+    pair("Our team and standards", "فريقنا ومعاييرنا")
+    pair("Specialties in our team", "التخصصات في فريقنا")
+    pair("Safety standards", "معايير السلامة")
+    if BRAND["founding_year"]:
+        pair(f"Founded in {BRAND['founding_year']}", f"تأسست في {BRAND['founding_year']}")
+        items.append(f"<p data-reveal>Founded in {BRAND['founding_year']}</p>")
+    if BRAND["licence_number"]:
+        items.append(f'<p data-reveal>Licence {e(BRAND["licence_number"])}</p>')
+    for t in BRAND["team_specialties"]:
+        pair(t["en"], t["ar"])
+    safety = [
+        ("A medical assessment and medical history review before treatment", "تقييم طبي ومراجعة للتاريخ الصحي قبل العلاج"),
+        ("Hygiene and preparation protocols followed for every procedure", "اتباع بروتوكولات النظافة والتحضير في كل إجراء"),
+        ("Options, likely results, side effects and cost explained before you decide", "شرح الخيارات والنتائج المتوقعة والآثار الجانبية والتكلفة قبل اتخاذ القرار"),
+        ("Aftercare instructions and follow up after treatment", "تعليمات العناية والمتابعة بعد العلاج"),
+    ]
+    for en_, ar_ in safety:
+        pair(en_, ar_)
+    block = f'''<section class="section" id="standards">
+      <div class="container svc"><div class="svc__body">
+        <h2>Our team and standards</h2>
+        {"".join(items)}
+        <h3>Specialties in our team</h3>
+        {tick_list([t["en"] for t in BRAND["team_specialties"]])}
+        <h3>Safety standards</h3>
+        {tick_list([s[0] for s in safety])}
+        {reviewed_line()}
+      </div></div>
+    </section>'''
+    p.write_text(replace_region(html, "trust", block), encoding="utf-8")
+
+
+def home_reviews():
+    p = ROOT / "index.html"
+    html = p.read_text(encoding="utf-8")
+    reviews = json.loads((ROOT / "content" / "reviews.json").read_text())
+    pair("Google review", "تقييم على جوجل")
+    pair("WhatsApp message", "رسالة على واتساب")
+    by_img = {}
+    for r in reviews:
+        by_img.setdefault(r["image"], []).append(r)
+    figs = []
+    old = dict(re.findall(r'<img src="(/assets/images/reviews/[^"]+)" alt="([^"]*)"', html))
+    for img, rs in by_img.items():
+        src = "/" + img.lstrip("/")
+        alt = old.get(src, "Client review of Soie Clinics")
+        quotes = "".join(
+            f'<blockquote lang="{r["lang"]}" data-i18n-ignore><p>{e(r["text"])}</p></blockquote>' for r in rs if r["text"])
+        label = "Google review" if rs[0]["source"] == "Google" else "WhatsApp message"
+        figs.append(f'<figure class="rv-shot"><img src="{src}" alt="{e(alt)}" loading="lazy" decoding="async" />'
+                    f'<figcaption class="rv-text">{quotes}<cite>{label}</cite></figcaption></figure>')
+    inner = "\n".join(figs)
+    if "<!--GEN:reviews-->" not in html:
+        html = re.sub(r'(<div class="rv__strip"[^>]*>).*?(</div>\s*<div class="tst__nav">)',
+                      r'\1<!--GEN:reviews--><!--/GEN:reviews-->\2', html, count=1, flags=re.S)
+    p.write_text(replace_region(html, "reviews", inner), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- page list
+def all_pages():
+    pages = {}
+    for url, m in META.items():
+        pages[url] = {"type": "page"}
+    for slug, c in CONTENT.items():
+        pages[f"/services/{slug}" if c["kind"] == "service" else f"/devices/{slug}"] = {"type": c["kind"], "slug": slug}
+    for b in SITE["branches"]:
+        pages[f"/branches/{b['id']}"] = {"type": "branch", "branch": b}
+    pages["/blog"] = {"type": "blog-index"}
+    for slug in BLOG:
+        pages[f"/blog/{slug}"] = {"type": "article", "slug": slug}
+    return pages
+
+
+def page_meta(url, info):
+    t = info["type"]
+    if t in ("service", "device"):
+        c = CONTENT[info["slug"]]
+        return {l: {"title": c[l]["title"], "description": c[l]["description"]} for l in ("en", "ar")}
+    if t == "article":
+        b = BLOG[info["slug"]]
+        return {l: {"title": b[l]["title"] + (" | Soie Clinics" if l == "en" else " | عيادات سواي"),
+                    "description": b[l]["description"]} for l in ("en", "ar")}
+    if t == "branch":
+        b = info["branch"]
+        name = b.get("name_short_en", b["name_en"])
+        return {"en": {"title": f"Soie Clinics {b['name_en']} | Address, Hours & Map",
+                       "description": f"Soie Clinics {name} branch: {b['street_en']}, {b['locality_en']}. Opening hours, phone, WhatsApp, directions and treatments available."},
+                "ar": {"title": f"عيادات سواي {b['name_ar']} | العنوان والمواعيد والخريطة",
+                       "description": f"فرع عيادات سواي في {b['name_ar']}: {b['street_ar']}، {b['locality_ar']}. مواعيد العمل والهاتف وواتساب والاتجاهات والعلاجات المتاحة."}}
+    if t == "blog-index":
+        return {"en": {"title": "Blog | Soie Clinics", "description": "Articles from Soie Clinics on laser hair removal, Botox and fillers, fractional CO2, INDIBA and cosmetic dentistry, written to help you prepare for a consultation."},
+                "ar": {"title": "المدونة | عيادات سواي", "description": "مقالات من عيادات سواي عن إزالة الشعر بالليزر والبوتوكس والفيلر والليزر الجزئي وإنديبا وتجميل الأسنان، لتساعدك على الاستعداد للاستشارة."}}
+    en = {k: en_text_rules(v) for k, v in META[url]["en"].items()}
+    d = dictionary()
+    ar = {k: d.get(v, d.get(META[url]["en"][k], "")) for k, v in en.items()}
+    for k in ar:
+        if not ar[k]:
+            ar[k] = en[k]
+            MISSING.setdefault(en[k], set()).add(url + " <head>")
+    return {"en": en, "ar": ar}
+
+
+# ---------------------------------------------------------------- JSON-LD
+def opening_hours():
+    return [{"@type": "OpeningHoursSpecification", "dayOfWeek": s["days"], "opens": s["opens"], "closes": s["closes"]}
+            for s in SITE["hours"]["spec"]]
+
+
+def branch_node(b, lang):
+    url = f"/branches/{b['id']}"
+    u = abs_url(url_ar(url) if lang == "ar" else url)
+    node = {
+        "@type": "MedicalClinic", "@id": abs_url(url) + "#clinic",
+        "name": f"{BRAND['name']} {b['name_en']}" if lang == "en" else f"{BRAND['name_ar']} {b['name_ar']}",
+        "url": u, "telephone": b["phone"], "image": BRAND["image"],
+        "parentOrganization": {"@id": ORG_ID},
+        "address": {"@type": "PostalAddress",
+                    "streetAddress": b["street_en"] if lang == "en" else b["street_ar"],
+                    "addressLocality": b["locality_en"] if lang == "en" else b["locality_ar"],
+                    "addressRegion": b["region"], "addressCountry": b["country"]},
+        "openingHoursSpecification": opening_hours(),
+    }
+    if b.get("postal_code"):
+        node["address"]["postalCode"] = b["postal_code"]
+    if b.get("lat") and b.get("lng"):
+        node["geo"] = {"@type": "GeoCoordinates", "latitude": b["lat"], "longitude": b["lng"]}
+    if b.get("maps_url"):
+        node["hasMap"] = b["maps_url"]
+    if BRAND.get("email"):
+        node["email"] = BRAND["email"]
+    return node
+
+
+def org_node(lang):
+    node = {
+        "@type": "MedicalClinic", "@id": ORG_ID,
+        "name": BRAND["name"] if lang == "en" else BRAND["name_ar"],
+        "alternateName": BRAND["name_ar"] if lang == "en" else BRAND["name"],
+        "url": ORIGIN + ("/" if lang == "en" else "/ar"),
+        "logo": BRAND["logo"], "image": BRAND["image"],
+        "description": BRAND["tagline"] if lang == "en" else BRAND["tagline_ar"],
+        "telephone": SITE["branches"][0]["phone"],
+        "sameAs": [u for u in BRAND["social"].values() if u],
+        "department": [branch_node(b, lang) for b in SITE["branches"]],
+        "address": branch_node(SITE["branches"][0], lang)["address"],
+        "openingHoursSpecification": opening_hours(),
+    }
+    if BRAND.get("email"):
+        node["email"] = BRAND["email"]
+    if BRAND.get("founding_year"):
+        node["foundingDate"] = str(BRAND["founding_year"])
+    return node
+
+
+def text_of(fragment):
+    return norm(H.unescape(re.sub(r"<[^>]+>", " ", fragment)))
+
+
+def faq_from_body(body):
+    qs = re.findall(r"<summary>(.*?)</summary>\s*<div class=\"acc__a\">(.*?)</div>", body, re.S)
+    if not qs:
+        return None
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": text_of(q), "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}} for q, a in qs]}
+
+
+def breadcrumbs_from_body(body, lang):
+    m = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', body, re.S)
+    if not m:
+        return None
+    items = []
+    for href, label in re.findall(r'<a href="([^"]+)">(.*?)</a>', m.group(1)):
+        items.append((abs_url(href) if href.startswith("/") else href, text_of(label)))
+    last = re.findall(r"<span>([^<]+)</span>\s*$", m.group(1).strip())
+    if last:
+        items.append((None, text_of(last[0])))
+    out = []
+    for i, (u, n) in enumerate(items, 1):
+        node = {"@type": "ListItem", "position": i, "name": n}
+        if u:
+            node["item"] = u
+        out.append(node)
+    return {"@type": "BreadcrumbList", "itemListElement": out}
+
+
+def git_date(rel):
+    r = subprocess.run(["git", "log", "--diff-filter=A", "--format=%aI", "--", rel], cwd=ROOT, capture_output=True, text=True)
+    lines = r.stdout.strip().splitlines()
+    return lines[-1][:10] if lines else TODAY
+
+
+def schema_for(url, info, lang, body, meta):
+    page_url = abs_url(url_ar(url) if lang == "ar" else url)
+    nodes = []
+    t = info["type"]
+    if url == "/":
+        nodes.append(org_node(lang))
+        nodes.append({"@type": "WebSite", "@id": ORIGIN + "/#website", "url": ORIGIN + "/", "name": BRAND["name"],
+                      "inLanguage": ["en", "ar"], "publisher": {"@id": ORG_ID}})
+    else:
+        bc = breadcrumbs_from_body(body, lang)
+        if bc:
+            nodes.append(bc)
+    if url != "/":
+        wp = {"@type": "MedicalWebPage" if t in ("service", "device", "article") else "WebPage",
+              "@id": page_url + "#page", "url": page_url, "name": meta[lang]["title"],
+              "description": meta[lang]["description"], "inLanguage": lang,
+              "isPartOf": {"@id": ORIGIN + "/#website"}, "publisher": {"@id": ORG_ID}, "dateModified": TODAY}
+        if t in ("service", "device"):
+            wp["mainEntity"] = {"@id": page_url + "#procedure"}
+            wp["lastReviewed"] = TODAY
+            wp["reviewedBy"] = {"@id": ORG_ID}
+        nodes.insert(0, wp)
+    if t == "device":
+        c = CONTENT[info["slug"]]
+        nodes.append({"@type": "MedicalDevice", "@id": page_url + "#device",
+                      "name": c["en"]["procedureName"].split(" laser")[0] if False else re.split(r" (laser|radiofrequency|fractional)", c["en"]["h1"])[0],
+                      "description": c[lang]["sections"][0]["paras"][0]})
+    if t in ("service", "device"):
+        c = CONTENT[info["slug"]][lang]
+        nodes.append({"@type": "MedicalProcedure", "@id": page_url + "#procedure", "name": c["procedureName"], "description": c["answer"],
+                      "procedureType": "https://schema.org/" + CONTENT[info["slug"]].get("procedureType", "NoninvasiveProcedure"),
+                      "url": page_url, "provider": {"@id": ORG_ID}, "inLanguage": lang})
+    if t == "device":
+        for m in re.finditer(r'<video[^>]*poster="([^"]+)"[^>]*data-src="([^"]+)"[^>]*aria-label="([^"]+)"', body, re.S):
+            poster, src, label = m.groups()
+            nodes.append({"@type": "VideoObject", "name": label, "description": label,
+                          "thumbnailUrl": ORIGIN + poster, "contentUrl": ORIGIN + src,
+                          "uploadDate": git_date(src.lstrip("/")), "publisher": {"@id": ORG_ID}})
+    if t == "branch":
+        nodes.append(branch_node(info["branch"], lang))
+    if url == "/devices":
+        nodes.append({"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": CONTENT[s][lang]["procedureName"],
+             "url": abs_url(url_ar("/devices/" + s) if lang == "ar" else "/devices/" + s)}
+            for i, s in enumerate(DEVICE_SERVICES, 1)]})
+    if t == "article":
+        b = BLOG[info["slug"]][lang]
+        nodes.append({"@type": "Article", "headline": b["h1"], "description": b["description"],
+                      "datePublished": BLOG[info["slug"]]["date"], "dateModified": TODAY, "inLanguage": lang,
+                      "mainEntityOfPage": page_url, "image": abs_url(og_image(url, info)),
+                      "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
+    faq = faq_from_body(body)
+    if faq:
+        nodes.append(faq)
+    if not nodes:
+        return ""
+    data = {"@context": "https://schema.org", "@graph": nodes}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
+# ---------------------------------------------------------------- OG images
+def og_image(url, info):
+    key = {"/": "home", "/about": "about", "/contact": "contact", "/before-after": "before-after",
+           "/book": "book", "/faq": "faq", "/services": "services", "/devices": "devices", "/blog": "blog"}.get(url)
+    t = info["type"]
+    if not key:
+        key = {"service": "svc-" + info.get("slug", ""), "device": "dev-" + info.get("slug", ""),
+               "branch": "branch", "article": "blog"}.get(t, "default")
+    return f"/assets/images/og/{key}.jpg"
+
+
+def make_og(key, source):
+    from PIL import Image
+    dst = ROOT / "assets" / "images" / "og" / f"{key}.jpg"
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    src = ROOT / source.lstrip("/")
+    if not src.exists():
+        src = ROOT / "assets/images/bg/home-1920.jpg"
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    r = max(1200 / w, 630 / h)
+    im = im.resize((round(w * r), round(h * r)), Image.LANCZOS)
+    left, top = (im.width - 1200) // 2, (im.height - 630) // 2
+    im = im.crop((left, top, left + 1200, top + 630))
+    logo = Image.open(ROOT / "assets/images/logo-cream.png").convert("RGBA")
+    logo.thumbnail((150, 150))
+    band = Image.new("RGBA", (1200, 630), (0, 0, 0, 0))
+    from PIL import ImageDraw
+    ImageDraw.Draw(band).rectangle((0, 470, 1200, 630), fill=(41, 38, 33, 170))
+    im = Image.alpha_composite(im.convert("RGBA"), band)
+    im.alpha_composite(logo, (40, 630 - logo.height - 20))
+    im.convert("RGB").save(dst, quality=82, optimize=True, progressive=True)
+
+
+def hero_source(html):
+    m = re.search(r'class="hero-bg__media"[^>]*src="([^"]+)"', html) or re.search(r'poster="([^"]+)"', html) \
+        or re.search(r'<img class="hero-bg__media" src="([^"]+)"', html)
+    return m.group(1) if m else "/assets/images/bg/home-1920.jpg"
+
+
+# ---------------------------------------------------------------- head
+def head_block(url, info, lang, body, meta):
+    m = meta[lang]
+    en_u, ar_u = abs_url(url), abs_url(url_ar(url))
+    self_u = ar_u if lang == "ar" else en_u
+    img = ORIGIN + og_image(url, info)
+    og_type = "article" if info["type"] == "article" else "website"
+    loc, alt = ("ar_EG", "en_US") if lang == "ar" else ("en_US", "ar_EG")
+    tags = [
+        f"<title>{e(m['title'])}</title>",
+        f'<meta name="description" content="{e(m["description"])}" />',
+        f'<link rel="canonical" href="{self_u}" />',
+        f'<link rel="alternate" hreflang="en" href="{en_u}" />',
+        f'<link rel="alternate" hreflang="ar" href="{ar_u}" />',
+        f'<link rel="alternate" hreflang="x-default" href="{en_u}" />',
+        f'<meta property="og:type" content="{og_type}" />',
+        f'<meta property="og:site_name" content="{BRAND["name"] if lang == "en" else BRAND["name_ar"]}" />',
+        f'<meta property="og:locale" content="{loc}" />',
+        f'<meta property="og:locale:alternate" content="{alt}" />',
+        f'<meta property="og:title" content="{e(m["title"])}" />',
+        f'<meta property="og:description" content="{e(m["description"])}" />',
+        f'<meta property="og:url" content="{self_u}" />',
+        f'<meta property="og:image" content="{img}" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        '<meta name="twitter:card" content="summary_large_image" />',
+        f'<meta name="twitter:title" content="{e(m["title"])}" />',
+        f'<meta name="twitter:description" content="{e(m["description"])}" />',
+        f'<meta name="twitter:image" content="{img}" />',
+        schema_for(url, info, lang, body, meta),
+    ]
+    return "<!--SEO:start-->\n  " + "\n  ".join(t for t in tags if t) + "\n  <!--SEO:end-->"
+
+
+# ---------------------------------------------------------------- translation
+SKIP_TAGS = {"script", "style", "svg", "noscript"}
+SKIP_ATTRS = re.compile(r"\sdata-i18n-ignore|\sdata-i18n-live|\stranslate=\"no\"")
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+LATIN = re.compile(r"[A-Za-z]{2,}")
+
+
+def translate_text(raw, d, where):
+    text = H.unescape(raw)
+    key = norm(text)
+    if not key:
+        return raw
+    if key in d:
+        lead = text[: len(text) - len(text.lstrip())]
+        trail = text[len(text.rstrip()):]
+        return lead + e(d[key]).replace("&#x27;", "'") + trail
+    if LATIN.search(key) and not key.startswith(("+20", "http")) and key not in ("Soie Clinics", "WhatsApp →"):
+        MISSING.setdefault(key, set()).add(where)
+    return raw
+
+
+def translate_attrs(tag, d, where):
+    def rep(m):
+        name, val = m.group(1), m.group(2)
+        key = norm(H.unescape(val))
+        if key in d:
+            return f'{name}="{e(d[key])}"'
+        if LATIN.search(key):
+            MISSING.setdefault(key, set()).add(where + f" [{name}]")
+        return m.group(0)
+    return re.sub(r'\b(alt|aria-label|placeholder|title)="([^"]+)"', rep, tag)
+
+
+def localise_link(m):
+    attr, href = m.group(1), m.group(2)
+    if not href.startswith("/") or href.startswith(("/ar/", "/assets", "//")) or href == "/ar" \
+            or re.search(r"\.(css|js|png|jpe?g|webp|avif|svg|xml|txt|mp4|ico)(\?|$)", href):
+        return m.group(0)
+    return f'{attr}="{"/ar" if href == "/" else "/ar" + href}"'
+
+
+def to_arabic(html, d, where):
+    parts = re.split(r"(<!--.*?-->|<[^>]+>)", html, flags=re.S)
+    out, skip = [], []
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("<!--"):
+            out.append(part)
+            continue
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                closing, tag = m.group(1) == "/", m.group(2).lower()
+                if skip:
+                    if tag == skip[-1][0] and not part.endswith("/>") and tag not in VOID:
+                        skip[-1][1] += -1 if closing else 1
+                        if skip[-1][1] == 0:
+                            skip.pop()
+                    out.append(part)
+                    continue
+                if not closing and (tag in SKIP_TAGS or SKIP_ATTRS.search(part)) and tag not in VOID and not part.endswith("/>"):
+                    skip.append([tag, 1])
+                    out.append(part)
+                    continue
+                part = translate_attrs(part, d, where)
+                part = re.sub(r'\b(href)="([^"]*)"', localise_link, part)
+            out.append(part)
+            continue
+        out.append(part if skip else translate_text(part, d, where))
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- assemble
+def finalize(url, info, src_html, lang):
+    meta = page_meta(url, info)
+    d = dictionary()
+    if lang == "en":
+        html = src_html
+        if "<!--GEN:footer-branches-->" in html:
+            html = replace_region(html, "footer-branches", footer_branches())
+        # visible-text rules only (attribute values such as booking branch names stay)
+        html = re.sub(r">([^<]+)<", lambda m: ">" + en_text_rules(m.group(1)) + "<", html)
+        html = re.sub(r'\b(alt|aria-label|title|content)="([^"]*)"', lambda m: f'{m.group(1)}="{en_text_rules(m.group(2))}"', html)
+    else:
+        html = src_html
+    mb = re.search(r"<body[^>]*>", html)
+    head, rest = html[:mb.end()], html[mb.end():]
+    body = rest
+    if lang == "ar":
+        rest = to_arabic(rest, d, url_ar(url))
+        rest = rest.replace(
+            re.search(r'<a class="language-switch"[^>]*>[^<]*</a>', rest).group(0),
+            f'<a class="language-switch" data-lang-switch href="{url}" hreflang="en" lang="en">English</a>')
+        rest = rest.replace("<!--I18N-->", '<!--I18N--><script src="/i18n-ar.js"></script><script src="/i18n-ar-content.js"></script>')
+        head = head.replace('<html lang="en"', '<html lang="ar" dir="rtl"')
+        body = rest
+    else:
+        rest = re.sub(r'<a class="language-switch"[^>]*>[^<]*</a>',
+                      f'<a class="language-switch" data-lang-switch href="{url_ar(url)}" hreflang="ar" lang="ar">العربية</a>', rest)
+    head = re.sub(r"<!--SEO:start-->.*?<!--SEO:end-->", lambda _: head_block(url, info, lang, rest, meta), head, flags=re.S)
+    return head + rest
+
+
+def build_dictionary_file():
+    for c in CONTENT.values():
+        pair(c["en"]["procedureName"], c["ar"]["procedureName"])
+    pair("Corridor leading to the treatment rooms at Soie Clinics", "ممر يؤدي إلى غرف العلاج في عيادات سواي")
+    # pairs for the visible English rules (brand/address spellings) so old keys keep working
+    for k, v in list(BASE_DICT.items()):
+        k2 = en_text_rules(k)
+        if k2 != k and k2 not in BASE_DICT:
+            PAIRS[k2] = v
+    for b in SITE["branches"]:
+        pair(b["name_en"], b["name_ar"])
+    js = ("/* Generated by tools/build.py from content/*.json. Do not edit by hand. */\n"
+          "window.SoieArabic = Object.assign(window.SoieArabic || {}, "
+          + json.dumps(PAIRS, ensure_ascii=False, indent=0) + ");\n")
+    (ROOT / "i18n-ar-content.js").write_text(js, encoding="utf-8")
+
+
+def sitemap(pages):
+    rows = []
+    for url in sorted(pages):
+        for lang in ("en", "ar"):
+            u = abs_url(url if lang == "en" else url_ar(url))
+            rows.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod>"
+                        f'<xhtml:link rel="alternate" hreflang="en" href="{abs_url(url)}"/>'
+                        f'<xhtml:link rel="alternate" hreflang="ar" href="{abs_url(url_ar(url))}"/>'
+                        f'<xhtml:link rel="alternate" hreflang="x-default" href="{abs_url(url)}"/></url>')
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
+def llms(pages):
+    lines = [f"# {BRAND['name']}", "",
+             f"> {BRAND['name']} ({BRAND['name_ar']}) is an aesthetic, dental and wellness clinic in Cairo, Egypt, "
+             "with branches in New Cairo and Mohandessin (Mohandseen). Treatments are planned after a medical assessment; "
+             "results vary by person. Prices are not published: message a branch on WhatsApp for current prices.", "",
+             "## Branches"]
+    for b in SITE["branches"]:
+        lines.append(f"- [{BRAND['name']} {b['name_en']}]({abs_url('/branches/' + b['id'])}): {b['street_en']}, "
+                     f"{b['locality_en']}. Phone/WhatsApp {b['phone']}. {SITE['hours']['summary_en']}")
+    lines += ["", "## Key pages",
+              f"- [Services]({abs_url('/services')})", f"- [Devices]({abs_url('/devices')})",
+              f"- [Before and after]({abs_url('/before-after')})", f"- [FAQ]({abs_url('/faq')})",
+              f"- [Book an appointment]({abs_url('/book')}): choose a branch, treatment and time, then confirm on WhatsApp.",
+              f"- [About]({abs_url('/about')})", f"- [Blog]({abs_url('/blog')})", f"- [Arabic site]({abs_url('/ar')})",
+              "", "## Treatments"]
+    for slug, c in CONTENT.items():
+        u = f"/services/{slug}" if c["kind"] == "service" else f"/devices/{slug}"
+        lines.append(f"- [{c['en']['procedureName']}]({abs_url(u)}): {c['en']['answer']}")
+    lines += ["", "## Articles"]
+    for b in BLOG.values():
+        lines.append(f"- [{b['en']['title']}]({abs_url('/blog/' + b['slug'])}) (pending medical review)")
+    (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main():
+    build_dictionary_file()
+    for slug, c in CONTENT.items():
+        if slug in NEW_SERVICE_HERO:
+            build_new_service(slug)
+    for b in SITE["branches"]:
+        build_branch(b)
+    build_blog()
+    edit_existing()
+    pages = all_pages()
+    build_dictionary_file()
+    made = set()
+    for url, info in pages.items():
+        src = out_path(url, "en")
+        html = src.read_text(encoding="utf-8")
+        key = og_image(url, info).rsplit("/", 1)[1][:-4]
+        if key not in made:
+            make_og(key, hero_source(html))
+            made.add(key)
+        en_html = finalize(url, info, html, "en")
+        src.write_text(en_html, encoding="utf-8")
+        ar = out_path(url, "ar")
+        ar.parent.mkdir(parents=True, exist_ok=True)
+        ar.write_text(finalize(url, info, en_html, "ar"), encoding="utf-8")
+    build_dictionary_file()
+    sitemap(pages)
+    llms(pages)
+    report = ROOT / "content" / "missing-translations.txt"
+    report.write_text("\n".join(f"{k}\t{', '.join(sorted(v))}" for k, v in sorted(MISSING.items())) + "\n", encoding="utf-8")
+    print(f"pages: {len(pages)} x2, pairs: {len(PAIRS)}, missing translations: {len(MISSING)}")
+
+
+if __name__ == "__main__":
+    main()

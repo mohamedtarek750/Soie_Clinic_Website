@@ -1,0 +1,221 @@
+{
+  "slug": "plastic-surgery",
+  "kind": "service",
+  "procedureType": "SurgicalProcedure",
+  "en": {
+    "title": "Plastic Surgery in New Cairo & Mohandessin | Soie Clinics",
+    "description": "Plastic surgery consultations at Soie Clinics in New Cairo and Mohandessin: rhinoplasty, liposuction, tummy tuck, facelift, breast and eyelid surgery and more.",
+    "h1": "Plastic surgery in New Cairo & Mohandessin",
+    "tagline": "Surgical options explained clearly, starting with a careful consultation.",
+    "answer": "Plastic surgery changes the shape of the face or body through an operation, and includes procedures such as rhinoplasty, liposuction, tummy tuck and breast surgery. It may suit healthy adults with realistic goals after a surgical consultation and anaesthesia assessment. Most procedures are done in one operation lasting one to several hours, with recovery over several weeks, confirmed at consultation.",
+    "procedureName": "Plastic surgery",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "Every procedure starts with a surgical consultation to discuss your goals, examine the area and review your health. An anaesthesia assessment and tests usually follow before a date is set.",
+          "Rhinoplasty: reshapes the nose to change its size or shape, and can sometimes improve breathing.",
+          "Liposuction: removes stubborn fat from areas such as the abdomen, thighs or arms through small incisions.",
+          "Tummy tuck: removes loose skin and some fat from the abdomen and can tighten the underlying muscles.",
+          "Facelift: lifts and tightens sagging skin and tissues of the lower face and neck.",
+          "Breast augmentation: increases breast size or improves shape, usually with implants or sometimes with your own fat.",
+          "Breast reduction: removes breast tissue and skin to reduce size and weight and lift the breasts.",
+          "Gynecomastia surgery: reduces enlarged breast tissue in men with liposuction, tissue removal or both.",
+          "Brazilian butt lift: takes fat from one area with liposuction and transfers it to the buttocks to add shape.",
+          "Eyelid surgery: removes or repositions excess skin and fat from the upper or lower eyelids.",
+          "Fat transfer: moves your own fat from one area to another, such as the face or breasts, to add volume."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "Healthy adults with clear, realistic goals",
+          "Non-smokers, or people willing to stop smoking for the period the surgeon advises",
+          "People at a stable weight, especially for body procedures",
+          "Those able to take time off for recovery and attend follow up visits"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "People with uncontrolled medical conditions such as heart disease, diabetes or bleeding problems",
+          "Pregnancy or breastfeeding, for most body and breast procedures",
+          "Those with unrealistic expectations or under pressure from others",
+          "People not yet at a stable weight, for body contouring procedures"
+        ]
+      },
+      {
+        "h2": "Surgery time and recovery",
+        "paras": [
+          "Most procedures are done in a single operation lasting from about one hour to several hours, usually under general anaesthesia. Some people go home the same day, others stay a night or more. Many return to light activities within one to two weeks, while full recovery and the final result often take several weeks to months. Your surgeon confirms the plan at consultation."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Attend a full surgical consultation and an anaesthesia assessment",
+          "Share your full medical history, medicines and supplements",
+          "Stop smoking and avoid medicines that raise bleeding risk, as advised",
+          "Arrange for someone to take you home and help you for the first days"
+        ]
+      },
+      {
+        "h2": "Recovery and aftercare",
+        "list": [
+          "Follow your surgeon's instructions on wound care, medicines and dressings",
+          "Wear any compression garment as advised",
+          "Avoid heavy lifting and strenuous exercise for the period advised, often several weeks",
+          "Attend all follow up visits and report fever, increasing pain or unusual swelling"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "All surgery carries risks. These include bleeding, infection, poor wound healing, visible scarring, numbness, fluid collection, blood clots and reactions to anaesthesia. Results may be uneven or different from what you hoped, and some people need further surgery. Your surgeon explains the risks of your specific procedure before you agree to it."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which procedures are available?",
+        "a": "Rhinoplasty, liposuction, tummy tuck, facelift, breast augmentation, breast reduction, gynecomastia surgery, Brazilian butt lift, eyelid surgery and fat transfer. Suitability is decided at consultation."
+      },
+      {
+        "q": "What happens at the consultation?",
+        "a": "The surgeon discusses your goals, examines the area, reviews your health and explains the options, risks and recovery. Tests and an anaesthesia assessment usually follow."
+      },
+      {
+        "q": "How long is the recovery?",
+        "a": "It depends on the procedure. Many people return to light activities within one to two weeks, while full recovery often takes several weeks to months."
+      },
+      {
+        "q": "Will I have general anaesthesia?",
+        "a": "Most of these procedures are done under general anaesthesia, while some smaller ones may use local anaesthesia with sedation. This is decided after your anaesthesia assessment."
+      },
+      {
+        "q": "Will there be scars?",
+        "a": "Any surgery leaves scars. Surgeons usually place incisions where they are less visible, and scars tend to fade over months, though healing varies."
+      },
+      {
+        "q": "Are the results permanent?",
+        "a": "Many results are long lasting, but ageing, weight changes and pregnancy can change them over time. Some procedures, such as fat transfer, may lose some volume."
+      },
+      {
+        "q": "Do I need to stop smoking?",
+        "a": "Yes, smoking raises the risk of wound problems and other complications. Your surgeon will advise how long to stop before and after surgery."
+      },
+      {
+        "q": "How much does plastic surgery cost?",
+        "a": "Prices depend on the procedure and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "جراحة التجميل في القاهرة الجديدة والمهندسين | عيادات سواي",
+    "description": "استشارات جراحة التجميل في عيادات سواي بالقاهرة الجديدة والمهندسين: تجميل الأنف وشفط الدهون وشد البطن وشد الوجه وجراحات الثدي والجفون وغيرها.",
+    "h1": "جراحة التجميل في القاهرة الجديدة والمهندسين",
+    "tagline": "شرح واضح للخيارات الجراحية، يبدأ باستشارة دقيقة.",
+    "answer": "تغير جراحة التجميل شكل الوجه أو الجسم من خلال عملية جراحية، وتشمل إجراءات مثل تجميل الأنف وشفط الدهون وشد البطن وجراحات الثدي. قد تناسب البالغين الأصحاء ذوي الأهداف الواقعية بعد استشارة جراحية وتقييم للتخدير. تُجرى أغلب العمليات في جراحة واحدة تستغرق من ساعة إلى عدة ساعات، مع تعافٍ يمتد عدة أسابيع، ويُؤكد ذلك في الاستشارة.",
+    "procedureName": "جراحة التجميل",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "يبدأ كل إجراء باستشارة جراحية لمناقشة أهدافك وفحص المنطقة ومراجعة حالتك الصحية. ويلي ذلك عادة تقييم للتخدير وبعض التحاليل قبل تحديد موعد العملية.",
+          "تجميل الأنف: يعيد تشكيل الأنف لتغيير حجمه أو شكله، وقد يحسن التنفس أحيانا.",
+          "شفط الدهون: يزيل الدهون العنيدة من مناطق مثل البطن والفخذين والذراعين عبر فتحات صغيرة.",
+          "شد البطن: يزيل الجلد المترهل وبعض الدهون من البطن، ويمكن أن يشد العضلات تحته.",
+          "شد الوجه: يرفع ويشد الجلد والأنسجة المترهلة في الجزء السفلي من الوجه والرقبة.",
+          "تكبير الثدي: يزيد حجم الثدي أو يحسن شكله، غالبا بالحشوات وأحيانا بدهون الجسم نفسه.",
+          "تصغير الثدي: يزيل جزءا من نسيج الثدي والجلد لتقليل حجمه ووزنه ورفعه.",
+          "علاج التثدي: يقلل نسيج الثدي المتضخم لدى الرجال بشفط الدهون أو استئصال النسيج أو كليهما.",
+          "رفع المؤخرة البرازيلي: تُسحب الدهون من منطقة بالشفط ثم تُنقل إلى الأرداف لتحسين شكلها.",
+          "تجميل الجفون: يزيل الجلد والدهون الزائدة من الجفون العلوية أو السفلية أو يعيد توزيعها.",
+          "حقن الدهون: تُنقل دهونك من منطقة إلى أخرى، مثل الوجه أو الثدي، لإضافة الامتلاء."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "البالغون الأصحاء ذوو الأهداف الواضحة والواقعية",
+          "غير المدخنين، أو المستعدون للتوقف عن التدخين للمدة التي يحددها الجراح",
+          "من وزنهم مستقر، خاصة في عمليات الجسم",
+          "القادرون على أخذ إجازة للتعافي وحضور زيارات المتابعة"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "أصحاب الحالات الطبية غير المنضبطة مثل أمراض القلب أو السكري أو اضطرابات النزيف",
+          "الحمل أو الرضاعة، في أغلب عمليات الجسم والثدي",
+          "أصحاب التوقعات غير الواقعية أو من يتعرضون لضغط من الآخرين",
+          "من لم يستقر وزنهم بعد، في عمليات نحت الجسم"
+        ]
+      },
+      {
+        "h2": "مدة الجراحة والتعافي",
+        "paras": [
+          "تُجرى أغلب العمليات في جراحة واحدة تستغرق من ساعة تقريبا إلى عدة ساعات، وعادة تحت التخدير الكلي. يعود بعض المرضى إلى المنزل في اليوم نفسه، ويبقى آخرون ليلة أو أكثر. يعود كثيرون إلى الأنشطة الخفيفة خلال أسبوع إلى أسبوعين، بينما يستغرق التعافي الكامل وظهور النتيجة النهائية غالبا أسابيع إلى أشهر. يؤكد الجراح الخطة في الاستشارة."
+        ]
+      },
+      {
+        "h2": "كيف تستعد",
+        "list": [
+          "احضر استشارة جراحية كاملة وتقييما للتخدير",
+          "أخبرنا بتاريخك الطبي كاملا والأدوية والمكملات",
+          "توقف عن التدخين وتجنب الأدوية التي تزيد خطر النزيف حسب النصيحة",
+          "رتب لمن يوصلك إلى المنزل ويساعدك في الأيام الأولى"
+        ]
+      },
+      {
+        "h2": "التعافي والعناية بعد الجراحة",
+        "list": [
+          "اتبع تعليمات الجراح بشأن العناية بالجرح والأدوية والضمادات",
+          "ارتدِ المشد الضاغط حسب النصيحة",
+          "تجنب حمل الأشياء الثقيلة والتمارين الشاقة للمدة المحددة، وغالبا عدة أسابيع",
+          "احضر كل زيارات المتابعة وأبلغ عن الحمى أو زيادة الألم أو التورم غير المعتاد"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "كل جراحة تحمل مخاطر، منها النزيف والعدوى وضعف التئام الجرح والندبات الظاهرة والتنميل وتجمع السوائل والجلطات الدموية وردود الفعل تجاه التخدير. قد تكون النتائج غير متساوية أو مختلفة عما تمنيته، وقد يحتاج البعض إلى جراحة إضافية. يشرح لك الجراح مخاطر الإجراء الخاص بك قبل موافقتك عليه."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "ما الإجراءات المتاحة؟",
+        "a": "تجميل الأنف، وشفط الدهون، وشد البطن، وشد الوجه، وتكبير الثدي، وتصغير الثدي، وعلاج التثدي، ورفع المؤخرة البرازيلي، وتجميل الجفون، وحقن الدهون. تُحدد الملاءمة في الاستشارة."
+      },
+      {
+        "q": "ماذا يحدث في الاستشارة؟",
+        "a": "يناقش الجراح أهدافك ويفحص المنطقة ويراجع حالتك الصحية ويشرح الخيارات والمخاطر والتعافي. ويلي ذلك عادة تحاليل وتقييم للتخدير."
+      },
+      {
+        "q": "كم تستغرق فترة التعافي؟",
+        "a": "تعتمد على الإجراء. يعود كثيرون إلى الأنشطة الخفيفة خلال أسبوع إلى أسبوعين، بينما يستغرق التعافي الكامل غالبا أسابيع إلى أشهر."
+      },
+      {
+        "q": "هل سأخضع للتخدير الكلي؟",
+        "a": "تُجرى أغلب هذه العمليات تحت التخدير الكلي، وقد تُجرى بعض العمليات الصغيرة بتخدير موضعي مع مهدئ. يُحدد ذلك بعد تقييم التخدير."
+      },
+      {
+        "q": "هل ستبقى ندبات؟",
+        "a": "كل جراحة تترك ندبات. يضع الجراحون الشقوق عادة في أماكن أقل ظهورا، وتخف الندبات غالبا خلال أشهر، مع اختلاف الالتئام من شخص لآخر."
+      },
+      {
+        "q": "هل النتائج دائمة؟",
+        "a": "كثير من النتائج تدوم طويلا، لكن التقدم في العمر وتغير الوزن والحمل قد تغيرها مع الوقت. وقد تفقد بعض الإجراءات، مثل حقن الدهون، جزءا من الحجم."
+      },
+      {
+        "q": "هل يجب أن أتوقف عن التدخين؟",
+        "a": "نعم، فالتدخين يزيد خطر مشكلات الجروح والمضاعفات الأخرى. سينصحك الجراح بالمدة اللازمة للتوقف قبل الجراحة وبعدها."
+      },
+      {
+        "q": "كم تكلفة جراحة التجميل؟",
+        "a": "تعتمد الأسعار على الإجراء والخطة، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "slug": "facial",
+  "kind": "service",
+  "procedureType": "NoninvasiveProcedure",
+  "en": {
+    "title": "Medical Facials in New Cairo & Mohandessin | Soie Clinics",
+    "description": "Medical facials at Soie Clinics in New Cairo and Mohandessin: cleansing, exfoliation, extraction and hydration, with steps chosen after a skin assessment.",
+    "h1": "Medical Facials in New Cairo & Mohandessin",
+    "tagline": "Cleansing, exfoliation and hydration chosen for your skin on the day.",
+    "answer": "A medical facial is a skin treatment that starts with an assessment and may include cleansing, exfoliation, extraction, massage and selected products. It may suit people with dryness, congestion or dullness. A session usually takes 45 to 75 minutes and is often repeated every four to six weeks, with the plan confirmed after assessment.",
+    "procedureName": "Medical facial",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "A medical facial starts with a skin assessment. Depending on your needs, it may include cleansing, exfoliation, extraction, massage and selected skincare products.",
+          "We can also discuss options such as Dermapen microneedling or OxyGeneo, including whether they suit you and how recovery differs. These need a separate assessment."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "People with dry or dehydrated skin",
+          "People with congestion, blackheads or clogged pores",
+          "People with dull or uneven looking skin",
+          "People who want advice on a home skincare routine"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "Anyone with active infection, cold sores or broken skin on the face",
+          "People with a severe flare of rosacea, eczema or inflamed acne",
+          "People who have recently had a peel, laser or isotretinoin treatment",
+          "People with allergies to ingredients in the products, which we check first"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "A session usually takes 45 to 75 minutes, depending on the steps included. Skin may feel cleaner, softer and more hydrated after one visit. Many people repeat a facial every four to six weeks, adjusted to their skin's needs. Added procedures such as microneedling follow their own schedule."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Tell us about sensitivity, breakouts and the products you use at home",
+          "Pause retinoids and strong exfoliants for a few days beforehand, as advised",
+          "Avoid waxing or threading the face in the days before",
+          "Let us know about any event so we can plan the timing"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Use sunscreen daily and avoid strong sun for a few days",
+          "Avoid touching or picking at the skin, especially after extraction",
+          "Wait before applying makeup, as advised by the team",
+          "Restart active products only when we advise"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "A simple facial may cause temporary redness, sensitivity or a short breakout. Extraction can leave small marks that usually settle within a day or two. Rarely, irritation or an allergic reaction to a product can occur. Microneedling and other added procedures carry their own risks and recovery, which we explain separately."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How is this different from a spa facial?",
+        "a": "At Soie, the session starts with an assessment of your skin and medical history. The products and steps are chosen around that assessment, with advice on aftercare and your home routine."
+      },
+      {
+        "q": "Can I have a facial before a big event?",
+        "a": "Tell us your event date and whether you have had the treatment before. We can suggest timing that allows for possible redness or sensitivity, especially if the session includes extraction or microneedling."
+      },
+      {
+        "q": "What is OxyGeneo?",
+        "a": "OxyGeneo is a facial treatment that combines exfoliation with the application of skincare ingredients. Ask our team which option is available and whether it suits your skin."
+      },
+      {
+        "q": "What is Dermapen?",
+        "a": "Dermapen is a microneedling device that makes tiny channels in the skin to support renewal. It needs a separate assessment and usually involves more recovery than a simple facial."
+      },
+      {
+        "q": "How often should I have a facial?",
+        "a": "Many people return every four to six weeks, but the right gap depends on your skin and the steps included. We will advise after your first visit."
+      },
+      {
+        "q": "Is a medical facial suitable for acne?",
+        "a": "Mild congestion can often be treated, but inflamed or severe acne needs medical assessment first. We may suggest a different treatment or a review with a doctor."
+      },
+      {
+        "q": "Is there downtime after a facial?",
+        "a": "A simple facial may need little recovery time, though temporary redness can occur. Microneedling and other added procedures can need longer."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Prices depend on the area and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "جلسات العناية الطبية بالبشرة بالقاهرة الجديدة والمهندسين | عيادات سواي",
+    "description": "جلسات العناية الطبية بالبشرة في عيادات سواي بالقاهرة الجديدة والمهندسين: تنظيف وتقشير واستخراج للشوائب وترطيب، مع اختيار الخطوات بعد تقييم البشرة.",
+    "h1": "جلسات العناية الطبية بالبشرة في القاهرة الجديدة والمهندسين",
+    "tagline": "تنظيف وتقشير وترطيب يناسب حالة بشرتك يوم الجلسة.",
+    "answer": "جلسة العناية الطبية بالبشرة علاج يبدأ بتقييم البشرة وقد يشمل التنظيف والتقشير واستخراج الشوائب والتدليك ومنتجات مختارة. قد تناسب من يعانون من الجفاف أو احتقان المسام أو البهتان. تستغرق الجلسة عادة من 45 إلى 75 دقيقة، وغالبًا ما تكرر كل أربعة إلى ستة أسابيع، وتحدد الخطة بعد التقييم.",
+    "procedureName": "جلسة العناية الطبية بالبشرة",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "تبدأ جلسة العناية الطبية بتقييم بشرتك، وحسب احتياجاتك قد تشمل التنظيف والتقشير واستخراج الشوائب والتدليك ومنتجات عناية مختارة.",
+          "يمكننا أيضًا مناقشة خيارات مثل الوخز الدقيق بجهاز ديرمابن أو جلسة أوكسيجينيو، ومدى ملاءمتها لك واختلاف فترة التعافي. تحتاج هذه الخيارات إلى تقييم منفصل."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "أصحاب البشرة الجافة أو التي تفتقر إلى الترطيب",
+          "من يعانون من احتقان المسام أو الرؤوس السوداء",
+          "أصحاب البشرة الباهتة أو غير المتجانسة",
+          "من يرغب في نصائح حول روتين العناية المنزلي"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "من لديه عدوى نشطة أو قرح برد أو جروح في جلد الوجه",
+          "من يعاني من نوبة شديدة من الوردية أو الإكزيما أو حب الشباب الملتهب",
+          "من خضع مؤخرًا لتقشير أو ليزر أو علاج بالإيزوتريتينوين",
+          "من لديه حساسية من مكونات المنتجات، ونتحقق من ذلك أولًا"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "تستغرق الجلسة عادة من 45 إلى 75 دقيقة حسب الخطوات المختارة. قد تشعر ببشرة أنظف وأنعم وأكثر ترطيبًا بعد زيارة واحدة، ويكرر كثيرون الجلسة كل أربعة إلى ستة أسابيع بما يناسب احتياج بشرتهم. أما الإجراءات الإضافية مثل الوخز الدقيق فلها جدولها الخاص."
+        ]
+      },
+      {
+        "h2": "الاستعداد للجلسة",
+        "list": [
+          "أخبرنا عن الحساسية والحبوب والمنتجات التي تستخدمها في المنزل",
+          "أوقف الريتينويدات ومنتجات التقشير القوية لبضعة أيام قبل الجلسة حسب نصيحتنا",
+          "تجنب إزالة شعر الوجه بالشمع أو الخيط في الأيام السابقة للجلسة",
+          "أخبرنا بموعد أي مناسبة لنخطط التوقيت المناسب"
+        ]
+      },
+      {
+        "h2": "العناية بعد الجلسة",
+        "list": [
+          "استخدم واقي الشمس يوميًا وتجنب الشمس القوية لبضعة أيام",
+          "تجنب لمس البشرة أو العبث بها، خاصة بعد استخراج الشوائب",
+          "انتظر قبل وضع المكياج حسب نصيحة الفريق",
+          "لا تعد إلى المنتجات النشطة إلا عندما ننصحك بذلك"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "قد تسبب الجلسة البسيطة احمرارًا أو حساسية مؤقتة أو ظهور حبوب لفترة قصيرة. وقد يترك استخراج الشوائب علامات صغيرة تزول عادة خلال يوم أو يومين. ونادرًا ما يحدث تهيج أو حساسية من أحد المنتجات. أما الوخز الدقيق والإجراءات الإضافية فلها مخاطرها وفترة تعافيها، ونشرحها لك بشكل منفصل."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "ما الفرق بينها وبين جلسة الوجه في السبا؟",
+        "a": "في سواي تبدأ الجلسة بتقييم بشرتك وتاريخك الطبي، ونختار المنتجات والخطوات بناءً على هذا التقييم، مع نصائح للعناية بعد الجلسة وروتينك المنزلي."
+      },
+      {
+        "q": "هل يمكنني الخضوع للجلسة قبل مناسبة مهمة؟",
+        "a": "أخبرنا بموعد المناسبة وهل خضعت لهذا العلاج من قبل. يمكننا اقتراح توقيت يراعي احتمال الاحمرار أو الحساسية، خاصة إذا شملت الجلسة استخراج الشوائب أو الوخز الدقيق."
+      },
+      {
+        "q": "ما هي جلسة أوكسيجينيو؟",
+        "a": "أوكسيجينيو جلسة تجمع بين التقشير واستخدام مكونات للعناية بالبشرة. اسأل فريقنا عن الخيارات المتاحة ومدى ملاءمتها لك."
+      },
+      {
+        "q": "ما هو ديرمابن؟",
+        "a": "ديرمابن جهاز للوخز الدقيق يصنع قنوات صغيرة جدًا في الجلد لدعم تجدده. يحتاج إلى تقييم منفصل، وعادة ما تكون فترة التعافي بعده أطول من الجلسة البسيطة."
+      },
+      {
+        "q": "كم مرة يجب أن أخضع للجلسة؟",
+        "a": "يعود كثيرون كل أربعة إلى ستة أسابيع، لكن الفاصل المناسب يعتمد على بشرتك والخطوات المختارة، وننصحك بعد زيارتك الأولى."
+      },
+      {
+        "q": "هل تناسب الجلسة حب الشباب؟",
+        "a": "يمكن غالبًا علاج الاحتقان البسيط، لكن حب الشباب الملتهب أو الشديد يحتاج إلى تقييم طبي أولًا، وقد نقترح علاجًا مختلفًا أو مراجعة مع الطبيب."
+      },
+      {
+        "q": "هل توجد فترة تعاف بعد الجلسة؟",
+        "a": "قد لا تحتاج الجلسة البسيطة إلى وقت تعاف يذكر، مع احتمال احمرار مؤقت. أما الوخز الدقيق والإجراءات الإضافية فقد تحتاج وقتًا أطول."
+      },
+      {
+        "q": "كم تبلغ التكلفة؟",
+        "a": "تعتمد الأسعار على المنطقة والخطة العلاجية، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

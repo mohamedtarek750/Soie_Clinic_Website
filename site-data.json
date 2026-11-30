@@ -1,0 +1,94 @@
+{
+  "_note": "Single source of truth for brand and branch facts. Fields set to null with a TODO entry are unknown and must be confirmed by the clinic owner. tools/build.py reads this file; never hand-edit these facts inside pages.",
+  "brand": {
+    "name": "Soie Clinics",
+    "name_ar": "عيادات سواي",
+    "tagline": "Aesthetic, dental and wellness care in Cairo",
+    "tagline_ar": "رعاية تجميلية وأسنان وعافية في القاهرة",
+    "url": "https://www.soie-clinics.com",
+    "logo": "https://www.soie-clinics.com/assets/images/logo.png",
+    "image": "https://www.soie-clinics.com/assets/images/og/og-default.jpg",
+    "email": null,
+    "founding_year": null,
+    "licence_number": null,
+    "licence_authority": null,
+    "social": {
+      "instagram": "https://www.instagram.com/soieclinic",
+      "facebook": null
+    },
+    "team_specialties": [
+      {"en": "Dermatology and aesthetic medicine", "ar": "الجلدية والطب التجميلي"},
+      {"en": "Cosmetic and general dentistry", "ar": "طب الأسنان التجميلي والعام"},
+      {"en": "Clinical nutrition", "ar": "التغذية العلاجية"},
+      {"en": "Plastic surgery consultations", "ar": "استشارات الجراحة التجميلية"}
+    ],
+    "team_qualifications": null
+  },
+  "hours": {
+    "summary_en": "Open every day. Saturday to Thursday 10:00 AM to 11:00 PM, Friday 12:00 PM to 10:00 PM.",
+    "summary_ar": "مفتوح يوميًا. من السبت إلى الخميس من 10 صباحًا حتى 11 مساءً، والجمعة من 12 ظهرًا حتى 10 مساءً.",
+    "spec": [
+      {"days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Saturday", "Sunday"], "opens": "10:00", "closes": "23:00"},
+      {"days": ["Friday"], "opens": "12:00", "closes": "22:00"}
+    ]
+  },
+  "branches": [
+    {
+      "id": "new-cairo",
+      "name_en": "New Cairo",
+      "name_ar": "القاهرة الجديدة",
+      "street_en": "UMC 216, United Medical Center, Fifth Settlement",
+      "street_ar": "عيادة 216، المركز الطبي المتحد، التجمع الخامس",
+      "locality_en": "New Cairo",
+      "locality_ar": "القاهرة الجديدة",
+      "region": "Cairo Governorate",
+      "country": "EG",
+      "postal_code": null,
+      "phone": "+201000033766",
+      "whatsapp": "201000033766",
+      "maps_url": null,
+      "lat": null,
+      "lng": null,
+      "directions_en": "The branch is inside the United Medical Center (UMC) in the Fifth Settlement, clinic 216. Message the branch on WhatsApp for directions and parking details.",
+      "directions_ar": "يقع الفرع داخل المركز الطبي المتحد في التجمع الخامس، عيادة رقم 216. راسل الفرع على واتساب لمعرفة الاتجاهات وأماكن الانتظار.",
+      "services": ["botox", "dermal-filler", "laser", "laser-hair-removal", "hydrafacial", "facial", "skin-boosters", "peeling", "exosomes", "body-contouring", "lymphatic-drainage", "cellulite-treatment", "nutrition"]
+    },
+    {
+      "id": "mohandessin",
+      "name_en": "Mohandessin (Mohandseen)",
+      "name_short_en": "Mohandessin",
+      "name_ar": "المهندسين",
+      "street_en": "41 Lebanon Street",
+      "street_ar": "41 شارع لبنان",
+      "locality_en": "Mohandessin (Mohandseen), Giza",
+      "locality_ar": "المهندسين، الجيزة",
+      "region": "Giza Governorate",
+      "country": "EG",
+      "postal_code": null,
+      "phone": "+201000057669",
+      "whatsapp": "201000057669",
+      "maps_url": null,
+      "lat": null,
+      "lng": null,
+      "directions_en": "The branch is at 41 Lebanon Street in Mohandessin. Message the branch on WhatsApp for the building entrance and parking details.",
+      "directions_ar": "يقع الفرع في 41 شارع لبنان بالمهندسين. راسل الفرع على واتساب لمعرفة مدخل المبنى وأماكن الانتظار.",
+      "services": ["botox", "dermal-filler", "laser", "laser-hair-removal", "hydrafacial", "facial", "skin-boosters", "peeling", "exosomes", "body-contouring", "lymphatic-drainage", "cellulite-treatment", "nutrition", "dentistry", "veneers", "dental-implants", "orthodontics"]
+    }
+  ],
+  "TODO": [
+    "brand.email: clinic contact email (e.g. info@soie-clinics.com once the mailbox exists).",
+    "brand.founding_year: year the clinic opened.",
+    "brand.licence_number and brand.licence_authority: Ministry of Health licence details.",
+    "brand.team_qualifications: degrees/board certifications per specialty (no names).",
+    "brand.social.facebook: permanent Facebook page URL (the current link is a share link and is not used in schema).",
+    "Confirm Instagram handle https://www.instagram.com/soieclinic is the official profile.",
+    "branches[*].maps_url: one Google Maps place URL per branch (the site has one maps.app.goo.gl link but it is not known which branch it points to).",
+    "branches[*].lat / lng: coordinates of each branch.",
+    "branches[*].postal_code.",
+    "branches[*].phone: confirm the WhatsApp numbers are also the call numbers. A card image also shows 01000033998 for New Cairo.",
+    "branches[0].street_en: confirm the full New Cairo address wording (UMC 216, United Medical Center, Fifth Settlement).",
+    "branches[*].services: confirm which treatments each branch offers (dentistry currently assumed Mohandessin only, based on the booking form).",
+    "Confirm the clinic offers dental implants, orthodontics, nutrition, lymphatic drainage and cellulite treatment before promoting the new pages.",
+    "Confirm both branches keep the same opening hours."
+  ]
+}

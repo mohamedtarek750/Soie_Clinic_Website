@@ -1,0 +1,203 @@
+{
+  "slug": "botox",
+  "kind": "service",
+  "procedureType": "PercutaneousProcedure",
+  "en": {
+    "title": "Botox in New Cairo & Mohandessin | Soie Clinics",
+    "description": "Botox at Soie Clinics in New Cairo and Mohandessin to soften frown lines, forehead lines and crow's feet, with dose and placement chosen after assessment.",
+    "h1": "Botox in New Cairo & Mohandessin",
+    "tagline": "Botox can soften expression lines, with the dose and placement chosen for your facial movement.",
+    "answer": "Botox is an injectable treatment that temporarily relaxes the muscles behind expression lines such as frown lines, forehead lines and crow's feet. It may suit adults who want softer lines while keeping natural movement. A session usually takes 15 to 20 minutes, results often last three to five months, and your plan is confirmed after assessment.",
+    "procedureName": "Botox",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "Botox is a purified protein injected in small amounts into selected facial muscles. It reduces the nerve signals that make those muscles contract, so the lines formed by repeated movement soften over the following days.",
+          "Before treatment we watch how your face moves at rest and with expression. The dose and injection points are chosen for your muscles and your goals, and we review the result at around two weeks."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "Adults with frown lines between the eyebrows",
+          "Adults with horizontal forehead lines",
+          "Adults with crow's feet around the eyes",
+          "People who want a softer look while keeping natural expression"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "People who are pregnant or breastfeeding",
+          "People with certain neuromuscular conditions, such as myasthenia gravis",
+          "Anyone with an infection or active skin problem at the injection site",
+          "People taking some medicines, which we review at consultation"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "Most people need one session per treatment cycle, lasting about 15 to 20 minutes including mapping. Changes usually begin within a few days, with the full effect at around two weeks. Results often last three to five months, depending on dose, area and your response, and the timing of repeat treatment is agreed at review."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Tell us about your medical history, medicines and any previous injectable treatments",
+          "Avoid alcohol for about 24 hours before, as it may increase bruising",
+          "Ask us before stopping any medicine, including blood thinners or supplements",
+          "Arrive without makeup on the treatment area if possible"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Do not rub or massage the treated area for the rest of the day",
+          "Stay upright for about four hours after treatment",
+          "Avoid strenuous exercise, saunas and facial treatments for about 24 hours",
+          "Contact us if you notice drooping, changes in vision or difficulty swallowing"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "Common side effects include small marks, tenderness, mild swelling or bruising at the injection sites, and occasionally a headache. Less often, the effect can spread to nearby muscles, causing a heavy brow, drooping eyelid or uneven result, which usually settles as the effect wears off. We explain these risks and what to watch for before you decide."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Will I look frozen or unnatural?",
+        "a": "We aim to soften lines while keeping movement appropriate to your goals. Dose and placement matter, and responses vary. We will discuss the risk of unwanted weakness or asymmetry before treatment and review your result afterwards."
+      },
+      {
+        "q": "Does it hurt?",
+        "a": "Each injection takes a few seconds and may feel like a brief pinch. Tell us if you are sensitive to needles so we can discuss comfort options."
+      },
+      {
+        "q": "How soon before an event should I book?",
+        "a": "Allow at least two to three weeks for the effect to develop and any bruising to settle. If it is your first treatment, tell us the event date so we can advise on timing."
+      },
+      {
+        "q": "How long does Botox last?",
+        "a": "Results often last three to five months. The duration depends on the dose, the area treated, your muscle strength and how your body responds."
+      },
+      {
+        "q": "When will I see results?",
+        "a": "Changes usually begin within three to five days, and the full effect is typically seen at around two weeks. We review the result at that point."
+      },
+      {
+        "q": "Can I go back to work straight away?",
+        "a": "Most people return to their usual routine soon after treatment. Small marks may be visible for a short time, and we will tell you when you can exercise or have other facial treatments."
+      },
+      {
+        "q": "Can Botox be used for sweating or jaw tension?",
+        "a": "These uses need a separate assessment, as the dose and approach differ from treatment for expression lines. Ask our team and we will explain whether it may suit you."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Prices depend on the area and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "البوتوكس في القاهرة الجديدة والمهندسين | عيادات سواي",
+    "description": "البوتوكس في عيادات سواي بالقاهرة الجديدة والمهندسين لتخفيف خطوط العبوس والجبهة وحول العينين، بجرعة ومواضع حقن تحدد بعد التقييم الطبي لحالتك.",
+    "h1": "البوتوكس في القاهرة الجديدة والمهندسين",
+    "tagline": "قد يساعد البوتوكس على تخفيف خطوط التعبير، بجرعة ومواضع حقن تناسب حركة عضلات وجهك.",
+    "answer": "البوتوكس علاج بالحقن يرخي مؤقتًا العضلات المسؤولة عن خطوط التعبير، مثل خطوط العبوس وخطوط الجبهة والخطوط حول العينين. قد يناسب البالغين الراغبين في تخفيف هذه الخطوط مع الحفاظ على تعابير طبيعية. تستغرق الجلسة عادة من 15 إلى 20 دقيقة، وتدوم النتيجة غالبًا من ثلاثة إلى خمسة أشهر، وتحدد الخطة بعد التقييم.",
+    "procedureName": "البوتوكس",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "البوتوكس بروتين منقى يحقن بكميات صغيرة في عضلات محددة من الوجه. يقلل الإشارات العصبية التي تسبب انقباض هذه العضلات، فتخف الخطوط الناتجة عن الحركة المتكررة خلال الأيام التالية.",
+          "قبل العلاج نلاحظ حركة وجهك في حالة الراحة وأثناء التعبير. نحدد الجرعة ومواضع الحقن بما يناسب عضلاتك وأهدافك، ثم نراجع النتيجة بعد نحو أسبوعين."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "البالغون الذين لديهم خطوط عبوس بين الحاجبين",
+          "البالغون الذين لديهم خطوط أفقية في الجبهة",
+          "البالغون الذين لديهم خطوط حول العينين",
+          "من يرغب في مظهر أنعم مع الحفاظ على تعابير طبيعية"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "الحوامل والمرضعات",
+          "المصابون ببعض أمراض الأعصاب والعضلات، مثل الوهن العضلي الوبيل",
+          "من لديه عدوى أو مشكلة جلدية نشطة في موضع الحقن",
+          "من يتناول بعض الأدوية، ونراجعها معك أثناء الاستشارة"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "يحتاج معظم الأشخاص إلى جلسة واحدة في كل دورة علاج، وتستغرق نحو 15 إلى 20 دقيقة شاملة تحديد المواضع. تبدأ التغيرات عادة خلال أيام قليلة، ويكتمل الأثر بعد نحو أسبوعين. تدوم النتيجة غالبًا من ثلاثة إلى خمسة أشهر حسب الجرعة والمنطقة واستجابتك، ونتفق على موعد الجلسة التالية عند المراجعة."
+        ]
+      },
+      {
+        "h2": "الاستعداد للجلسة",
+        "list": [
+          "أخبرنا بتاريخك الطبي وأدويتك وأي علاجات حقن سابقة",
+          "تجنب الكحول لمدة 24 ساعة تقريبًا قبل الجلسة لأنه قد يزيد الكدمات",
+          "استشرنا قبل إيقاف أي دواء، بما في ذلك مميعات الدم أو المكملات",
+          "احضر دون مكياج على منطقة العلاج إن أمكن"
+        ]
+      },
+      {
+        "h2": "العناية بعد الجلسة",
+        "list": [
+          "لا تفرك المنطقة المعالجة أو تدلكها بقية اليوم",
+          "حافظ على وضعية مستقيمة لمدة أربع ساعات تقريبًا بعد العلاج",
+          "تجنب التمارين الشاقة والساونا وعلاجات الوجه لمدة 24 ساعة تقريبًا",
+          "تواصل معنا إذا لاحظت تهدلًا أو تغيرًا في الرؤية أو صعوبة في البلع"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "من الآثار الشائعة علامات صغيرة أو ألم خفيف أو تورم بسيط أو كدمات في مواضع الحقن، وأحيانًا صداع. وفي حالات أقل قد يمتد الأثر إلى عضلات قريبة فيسبب ثقلًا في الحاجب أو تهدلًا في الجفن أو عدم تماثل، وغالبًا ما يزول ذلك مع انتهاء مفعول العلاج. نشرح لك هذه المخاطر وما يجب الانتباه إليه قبل أن تقرر."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "هل ستبدو ملامحي جامدة أو غير طبيعية؟",
+        "a": "نهدف إلى تخفيف الخطوط مع الحفاظ على قدر من الحركة يناسب أهدافك. للجرعة ومواضع الحقن دور مهم، وتختلف الاستجابة من شخص لآخر. نناقش معك احتمال الضعف غير المرغوب أو عدم التماثل قبل العلاج ونراجع النتيجة بعده."
+      },
+      {
+        "q": "هل الحقن مؤلم؟",
+        "a": "تستغرق كل حقنة ثواني قليلة وقد تشعر بوخزة سريعة. أخبرنا إن كنت حساسًا تجاه الإبر لنناقش وسائل تخفيف الانزعاج."
+      },
+      {
+        "q": "متى يجب أن أحجز قبل مناسبة مهمة؟",
+        "a": "اترك أسبوعين إلى ثلاثة أسابيع على الأقل حتى يظهر الأثر وتختفي أي كدمات. وإن كانت هذه أول مرة، أخبرنا بموعد المناسبة لننصحك بالتوقيت المناسب."
+      },
+      {
+        "q": "كم تدوم نتيجة البوتوكس؟",
+        "a": "تدوم النتيجة غالبًا من ثلاثة إلى خمسة أشهر، وتعتمد المدة على الجرعة والمنطقة المعالجة وقوة العضلات واستجابة جسمك."
+      },
+      {
+        "q": "متى تظهر النتيجة؟",
+        "a": "تبدأ التغيرات عادة خلال ثلاثة إلى خمسة أيام، ويظهر الأثر الكامل غالبًا بعد نحو أسبوعين، وعندها نراجع النتيجة معك."
+      },
+      {
+        "q": "هل يمكنني العودة إلى العمل مباشرة؟",
+        "a": "يعود معظم الأشخاص إلى روتينهم بعد العلاج بوقت قصير. قد تظهر علامات صغيرة لفترة وجيزة، ونخبرك متى يمكنك ممارسة الرياضة أو الخضوع لعلاجات وجه أخرى."
+      },
+      {
+        "q": "هل يستخدم البوتوكس لعلاج التعرق أو شد الفك؟",
+        "a": "تحتاج هذه الاستخدامات إلى تقييم منفصل، لأن الجرعة وطريقة العلاج تختلف عن علاج خطوط التعبير. اسأل فريقنا وسنوضح لك مدى ملاءمته لك."
+      },
+      {
+        "q": "كم تبلغ التكلفة؟",
+        "a": "تعتمد الأسعار على المنطقة والخطة العلاجية، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

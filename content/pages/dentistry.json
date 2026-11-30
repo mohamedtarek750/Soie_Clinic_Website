@@ -1,0 +1,203 @@
+{
+  "slug": "dentistry",
+  "kind": "service",
+  "procedureType": "TherapeuticProcedure",
+  "en": {
+    "title": "Dentistry in Mohandessin | Soie Clinics",
+    "description": "General and cosmetic dentistry at Soie Clinics in Mohandessin: check-ups, cleaning, whitening, bonding and smile design, planned after a dental assessment.",
+    "h1": "Dentistry in Mohandessin",
+    "tagline": "Dental care in Mohandessin, from cleaning and whitening to bonding and smile design.",
+    "answer": "Our dental service covers general care such as check-ups and professional cleaning, and cosmetic treatments such as whitening, bonding and veneers. It suits anyone wanting to look after their teeth and gums or improve the appearance of their smile. Most visits take around 30 to 90 minutes, and the number of visits depends on the treatment, confirmed after assessment.",
+    "procedureName": "Dentistry",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "Our Mohandessin branch offers cleaning, whitening, cosmetic bonding, smile design and porcelain veneers. Tell us what concerns you about your teeth so we can discuss the most suitable options.",
+          "We check your teeth and gums first. Any dental health concerns, such as decay or gum inflammation, need to be considered before planning cosmetic work. We then explain the options, likely results and care involved."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "Regular check-ups and professional cleaning",
+          "Teeth that look stained or discoloured",
+          "Small chips, gaps or uneven edges that may suit bonding",
+          "People considering a wider smile design, such as veneers"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "Untreated decay or gum disease, which usually needs treating first",
+          "Whitening during pregnancy or breastfeeding, which is usually postponed",
+          "Very sensitive teeth or exposed roots, which may limit some options",
+          "Heavy tooth grinding, which may affect cosmetic work and needs discussion"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "A check-up and cleaning usually takes around 30 to 60 minutes. In-clinic whitening is often a single visit of about 60 to 90 minutes, and bonding can often be done in one visit depending on the number of teeth. Smile design or veneers usually need several visits. We confirm the plan and timing after your assessment."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Tell us about your medical history, medicines and any dental anxiety",
+          "Bring recent dental X-rays if you have them",
+          "Brush and floss as usual before your visit",
+          "Think about the changes you would like to discuss"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Brush twice a day and clean between your teeth daily",
+          "Avoid strongly coloured food and drinks for a day or two after whitening, as advised",
+          "Avoid biting hard objects with bonded teeth",
+          "Return for regular dental reviews and contact us if pain or sensitivity persists"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "Temporary sensitivity may occur, particularly after whitening, and gums can feel sore after cleaning. Whitening may cause gum irritation and does not change the colour of existing fillings or crowns. Bonding can stain or chip over time and may need repair. We explain the risks of each treatment before you decide."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is whitening safe for my teeth?",
+        "a": "Whitening needs a dental assessment first. We check your teeth and gums, explain the product and concentration, and discuss possible sensitivity or gum irritation. It does not change the colour of existing fillings or crowns."
+      },
+      {
+        "q": "What is a Hollywood smile?",
+        "a": "It is a term for a plan to improve the colour and shape of the teeth visible when you smile, often using veneers. We discuss the shade, shape and amount of change you want before choosing an approach."
+      },
+      {
+        "q": "Do you treat dental problems too?",
+        "a": "We assess your dental health first and explain which problems need attention before cosmetic treatment. Ask our team about the care available at the Mohandessin branch."
+      },
+      {
+        "q": "Which branch offers dentistry?",
+        "a": "Dental care is offered at our Mohandessin branch. Message the branch to book an assessment."
+      },
+      {
+        "q": "How often should I have a cleaning?",
+        "a": "Many people benefit from a check-up and cleaning about every six months, but the right interval depends on your gums and oral health."
+      },
+      {
+        "q": "What is cosmetic bonding?",
+        "a": "Bonding uses a tooth coloured resin shaped onto the tooth to repair small chips or close small gaps. It usually needs little or no removal of tooth structure."
+      },
+      {
+        "q": "How long does whitening last?",
+        "a": "It varies. Coffee, tea, smoking and oral hygiene all affect how long results last, and touch ups may be needed over time."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Prices depend on the treatment and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "طب الأسنان بالمهندسين | عيادات سواي",
+    "description": "طب الأسنان العام والتجميلي في عيادات سواي بالمهندسين: الفحص والتنظيف والتبييض والحشو التجميلي وتصميم الابتسامة، بخطة تُحدد بعد تقييم الأسنان.",
+    "h1": "طب الأسنان في المهندسين",
+    "tagline": "رعاية الأسنان في المهندسين، من التنظيف والتبييض إلى الحشو التجميلي وتصميم الابتسامة.",
+    "answer": "تشمل خدمة الأسنان لدينا الرعاية العامة مثل الفحص الدوري والتنظيف الاحترافي، والعلاجات التجميلية مثل التبييض والحشو التجميلي والفينير. وتناسب كل من يرغب في العناية بأسنانه ولثته أو تحسين مظهر ابتسامته. تستغرق معظم الزيارات من 30 إلى 90 دقيقة، ويعتمد عدد الزيارات على العلاج، ويُحدد بعد التقييم.",
+    "procedureName": "طب الأسنان",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "يقدم فرع المهندسين خدمات التنظيف والتبييض والحشو التجميلي وتصميم الابتسامة والفينير البورسلين. أخبرنا بما يقلقك بشأن أسنانك لنناقش الخيارات الأنسب لك.",
+          "نبدأ بفحص الأسنان واللثة. فأي مشكلة صحية مثل التسوس أو التهاب اللثة يجب أخذها في الاعتبار قبل التخطيط لأي عمل تجميلي. ثم نشرح لك الخيارات والنتائج المتوقعة والعناية المطلوبة."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "الفحص الدوري والتنظيف الاحترافي",
+          "الأسنان المتصبغة أو المتغيرة اللون",
+          "الكسور الصغيرة أو الفراغات أو الحواف غير المتساوية التي قد يناسبها الحشو التجميلي",
+          "من يفكر في تصميم ابتسامة أشمل مثل الفينير"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "التسوس أو أمراض اللثة غير المعالجة، إذ تحتاج عادة إلى العلاج أولًا",
+          "التبييض أثناء الحمل أو الرضاعة، إذ يُؤجل عادة",
+          "الأسنان شديدة الحساسية أو الجذور المكشوفة، فقد تحد من بعض الخيارات",
+          "صرير الأسنان الشديد، فقد يؤثر في العمل التجميلي ويحتاج إلى نقاش"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "يستغرق الفحص والتنظيف عادة من 30 إلى 60 دقيقة. ويكون التبييض في العيادة غالبًا زيارة واحدة مدتها من 60 إلى 90 دقيقة تقريبًا، ويمكن غالبًا إجراء الحشو التجميلي في زيارة واحدة بحسب عدد الأسنان. أما تصميم الابتسامة أو الفينير فيحتاج عادة إلى عدة زيارات. نؤكد الخطة والتوقيت بعد التقييم."
+        ]
+      },
+      {
+        "h2": "كيف تستعد",
+        "list": [
+          "أخبرنا بتاريخك الصحي والأدوية وأي قلق من علاج الأسنان",
+          "أحضر صور الأشعة الحديثة لأسنانك إن وُجدت",
+          "نظف أسنانك بالفرشاة والخيط كالمعتاد قبل الزيارة",
+          "فكّر في التغييرات التي ترغب في مناقشتها"
+        ]
+      },
+      {
+        "h2": "العناية بعد العلاج",
+        "list": [
+          "نظف أسنانك بالفرشاة مرتين يوميًا ونظف ما بينها يوميًا",
+          "تجنب الأطعمة والمشروبات شديدة التلوين ليوم أو يومين بعد التبييض حسب التعليمات",
+          "تجنب عض الأشياء الصلبة بالأسنان المعالجة بالحشو التجميلي",
+          "التزم بالمراجعات الدورية وتواصل معنا إذا استمر الألم أو الحساسية"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "قد تظهر حساسية مؤقتة، خاصة بعد التبييض، وقد تشعر بألم خفيف في اللثة بعد التنظيف. وقد يسبب التبييض تهيجًا في اللثة، ولا يغير لون الحشوات أو التيجان الموجودة. كما قد يتصبغ الحشو التجميلي أو ينكسر مع الوقت ويحتاج إلى إصلاح. نشرح مخاطر كل علاج قبل أن تقرر."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "هل التبييض آمن على أسناني؟",
+        "a": "يحتاج التبييض إلى تقييم للأسنان أولًا. نفحص أسنانك ولثتك، ونشرح المنتج وتركيزه، ونناقش احتمال الحساسية أو تهيج اللثة. ولا يغير التبييض لون الحشوات أو التيجان الموجودة."
+      },
+      {
+        "q": "ما هي ابتسامة هوليوود؟",
+        "a": "هي تسمية لخطة تهدف إلى تحسين لون وشكل الأسنان الظاهرة عند الابتسام، غالبًا باستخدام الفينير. نناقش اللون والشكل ومقدار التغيير الذي تريده قبل اختيار الطريقة."
+      },
+      {
+        "q": "هل تعالجون مشكلات الأسنان أيضًا؟",
+        "a": "نقيّم صحة أسنانك أولًا ونوضح المشكلات التي تحتاج إلى علاج قبل أي إجراء تجميلي. اسأل فريقنا عن الرعاية المتاحة في فرع المهندسين."
+      },
+      {
+        "q": "أي فرع يقدم خدمات الأسنان؟",
+        "a": "تُقدم خدمات الأسنان في فرع المهندسين. راسل الفرع لحجز موعد للتقييم."
+      },
+      {
+        "q": "كم مرة أحتاج إلى تنظيف الأسنان؟",
+        "a": "يستفيد كثيرون من الفحص والتنظيف كل ستة أشهر تقريبًا، لكن الفترة المناسبة تعتمد على حالة اللثة وصحة الفم."
+      },
+      {
+        "q": "ما هو الحشو التجميلي؟",
+        "a": "يعتمد على مادة راتنجية بلون الأسنان تُشكّل على السن لإصلاح الكسور الصغيرة أو إغلاق الفراغات البسيطة، ولا يتطلب عادة إزالة شيء يُذكر من بنية السن."
+      },
+      {
+        "q": "كم تدوم نتيجة التبييض؟",
+        "a": "تختلف المدة، إذ تؤثر القهوة والشاي والتدخين ونظافة الفم في استمرار النتيجة، وقد تحتاج إلى جلسات تجديد مع الوقت."
+      },
+      {
+        "q": "كم تبلغ التكلفة؟",
+        "a": "تختلف الأسعار بحسب العلاج والخطة، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

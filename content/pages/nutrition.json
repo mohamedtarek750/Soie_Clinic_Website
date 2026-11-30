@@ -1,0 +1,203 @@
+{
+  "slug": "nutrition",
+  "kind": "service",
+  "procedureType": "TherapeuticProcedure",
+  "en": {
+    "title": "Nutrition in New Cairo & Mohandessin | Soie Clinics",
+    "description": "Nutrition and weight management at Soie Clinics in New Cairo and Mohandessin: an assessment, a practical eating plan and regular follow up that fits your life.",
+    "h1": "Nutrition and weight management in New Cairo & Mohandessin",
+    "tagline": "Practical eating plans built around your health, routine and goals.",
+    "answer": "Our nutrition service starts with an assessment of your health, habits and goals, followed by a practical eating plan and regular follow up. It suits adults who want to manage their weight or eat better. Visits usually last 30 to 60 minutes, and the follow up schedule is agreed after assessment.",
+    "procedureName": "Nutrition and weight management",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "Your first visit covers your medical history, current eating pattern, activity, sleep and goals. Body measurements may be taken, and we may ask about recent blood tests.",
+          "We then build a realistic plan based on foods you enjoy and can find easily. Follow up visits review progress, adjust the plan and help you deal with setbacks. Change is gradual and differs from person to person."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "Adults who want to lose, gain or maintain weight in a steady way",
+          "People who want healthier eating habits and more energy in daily life",
+          "Those who want a plan that fits work, family and social meals",
+          "People with conditions such as raised blood sugar who also follow their doctor's advice"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "People with an active eating disorder, who need specialised care first",
+          "Pregnancy or breastfeeding, unless the plan is agreed with your doctor",
+          "Complex medical conditions that need direct supervision from a specialist",
+          "Anyone looking for a quick fix or a guaranteed result"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "The first visit usually takes about 45 to 60 minutes, and follow up visits about 20 to 30 minutes. Follow up is often every 2 to 4 weeks at first, then spaced out as habits settle. We agree the schedule with you after your assessment."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Note what you usually eat and drink for a few days before your visit",
+          "Bring a list of your medicines and supplements",
+          "Bring any recent blood test results you have",
+          "Think about your goals and the routines that make healthy eating hard"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Follow the plan as closely as you can, and note what works and what does not",
+          "Keep a simple record of meals, activity or weight if advised",
+          "Drink enough water and keep regular meal times",
+          "Message us between visits if something in the plan is hard to follow"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "Nutrition advice is low risk when the plan is balanced and reviewed regularly. Very restrictive eating can cause tiredness, dizziness, low mood or nutrient gaps, so we avoid extreme plans. Tell us about any medical condition or medicine, as some plans need adjusting, and see your doctor if you feel unwell."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much weight will I lose?",
+        "a": "We do not promise a set amount. Progress depends on your starting point, health, routine and how closely the plan is followed. We focus on steady, sustainable change."
+      },
+      {
+        "q": "Do you prescribe weight loss medicines?",
+        "a": "This service focuses on nutrition and habits. If you think medicine may help you, we will advise you to discuss it with a doctor who can assess you properly."
+      },
+      {
+        "q": "What happens at the first visit?",
+        "a": "We review your health, eating pattern, activity and goals, may take measurements, and then agree a practical plan and follow up schedule with you."
+      },
+      {
+        "q": "Will I have to give up foods I like?",
+        "a": "Not usually. Plans are built around foods you enjoy, with changes to portions, balance and timing where needed."
+      },
+      {
+        "q": "How often are follow up visits?",
+        "a": "Often every 2 to 4 weeks at first, then less often as your habits settle. We agree the timing with you after assessment."
+      },
+      {
+        "q": "Is this suitable if I have diabetes or a thyroid condition?",
+        "a": "Many people with these conditions benefit from nutrition advice. We adjust the plan to your situation and ask that you keep following your doctor's treatment."
+      },
+      {
+        "q": "Do I need blood tests?",
+        "a": "Not always. Recent results can help us plan, and we may suggest asking your doctor about tests if something in your history needs checking."
+      },
+      {
+        "q": "How much does a nutrition plan cost?",
+        "a": "Prices depend on the area and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "التغذية في القاهرة الجديدة والمهندسين | عيادات سواي",
+    "description": "خدمة التغذية وإدارة الوزن في عيادات سواي بالقاهرة الجديدة والمهندسين: تقييم شامل، وخطة غذائية عملية، ومتابعة منتظمة تناسب نمط حياتك اليومي.",
+    "h1": "التغذية وإدارة الوزن في القاهرة الجديدة والمهندسين",
+    "tagline": "خطط غذائية عملية مبنية على صحتك وروتينك وأهدافك.",
+    "answer": "تبدأ خدمة التغذية لدينا بتقييم صحتك وعاداتك وأهدافك، ثم نضع خطة غذائية عملية تتبعها متابعة منتظمة. تناسب البالغين الذين يرغبون في ضبط وزنهم أو تحسين غذائهم. تستغرق الزيارة عادة من ٣٠ إلى ٦٠ دقيقة، ونتفق على مواعيد المتابعة بعد التقييم.",
+    "procedureName": "التغذية وإدارة الوزن",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "تشمل الزيارة الأولى تاريخك الطبي ونمط أكلك الحالي ونشاطك ونومك وأهدافك. قد نأخذ بعض قياسات الجسم، وقد نسألك عن تحاليل دم حديثة.",
+          "بعد ذلك نضع خطة واقعية تعتمد على أطعمة تحبها ويسهل الحصول عليها. في زيارات المتابعة نراجع التقدم ونعدل الخطة ونساعدك على تجاوز العثرات. التغيير تدريجي ويختلف من شخص لآخر."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "البالغون الراغبون في إنقاص الوزن أو زيادته أو الحفاظ عليه بشكل ثابت",
+          "من يريدون عادات غذائية أصح وطاقة أفضل في حياتهم اليومية",
+          "من يحتاجون خطة تناسب العمل والأسرة والوجبات الاجتماعية",
+          "من لديهم حالات مثل ارتفاع السكر مع الاستمرار في اتباع نصائح طبيبهم"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "من يعانون من اضطراب أكل نشط، إذ يحتاجون أولا إلى رعاية متخصصة",
+          "الحمل أو الرضاعة، إلا إذا اتُّفق على الخطة مع طبيبك",
+          "الحالات الطبية المعقدة التي تحتاج إلى إشراف مباشر من طبيب مختص",
+          "من يبحث عن حل سريع أو نتيجة مضمونة"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "تستغرق الزيارة الأولى عادة من ٤٥ إلى ٦٠ دقيقة، وزيارات المتابعة من ٢٠ إلى ٣٠ دقيقة. غالبا ما تكون المتابعة كل أسبوعين إلى أربعة أسابيع في البداية، ثم تتباعد مع ثبات العادات. نتفق معك على الجدول بعد التقييم."
+        ]
+      },
+      {
+        "h2": "كيف تستعد",
+        "list": [
+          "دوّن ما تأكله وتشربه عادة لبضعة أيام قبل الزيارة",
+          "أحضر قائمة بالأدوية والمكملات التي تتناولها",
+          "أحضر أي نتائج تحاليل دم حديثة لديك",
+          "فكّر في أهدافك وفي العادات التي تجعل الأكل الصحي صعبا عليك"
+        ]
+      },
+      {
+        "h2": "العناية بعد الجلسة",
+        "list": [
+          "اتبع الخطة قدر استطاعتك، ودوّن ما ينجح معك وما لا ينجح",
+          "احتفظ بسجل بسيط للوجبات أو النشاط أو الوزن إذا نصحناك بذلك",
+          "اشرب كمية كافية من الماء والتزم بمواعيد منتظمة للوجبات",
+          "راسلنا بين الزيارات إذا وجدت جزءا من الخطة صعب التطبيق"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "نصائح التغذية منخفضة المخاطر عندما تكون الخطة متوازنة وتُراجع بانتظام. أما الحميات القاسية فقد تسبب التعب والدوخة وتراجع المزاج ونقص بعض العناصر الغذائية، ولذلك نتجنب الخطط المتطرفة. أخبرنا بأي حالة طبية أو دواء، فبعض الخطط تحتاج إلى تعديل، وراجع طبيبك إذا شعرت بتوعك."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "كم كيلوغراما سأخسر؟",
+        "a": "لا نعد بكمية محددة. يعتمد التقدم على نقطة البداية وصحتك وروتينك ومدى التزامك بالخطة. نركز على تغيير ثابت يمكن الاستمرار عليه."
+      },
+      {
+        "q": "هل تصفون أدوية للتخسيس؟",
+        "a": "تركز هذه الخدمة على التغذية والعادات. إذا رأيت أن دواء قد يساعدك، سننصحك بمناقشة ذلك مع طبيب يستطيع تقييم حالتك بشكل صحيح."
+      },
+      {
+        "q": "ماذا يحدث في الزيارة الأولى؟",
+        "a": "نراجع صحتك ونمط أكلك ونشاطك وأهدافك، وقد نأخذ بعض القياسات، ثم نتفق معك على خطة عملية وجدول للمتابعة."
+      },
+      {
+        "q": "هل سأضطر إلى التخلي عن الأطعمة التي أحبها؟",
+        "a": "غالبا لا. نبني الخطة حول أطعمة تحبها، مع تعديل الكميات والتوازن والتوقيت عند الحاجة."
+      },
+      {
+        "q": "كم مرة تكون زيارات المتابعة؟",
+        "a": "غالبا كل أسبوعين إلى أربعة أسابيع في البداية، ثم تقل مع ثبات عاداتك. نتفق معك على المواعيد بعد التقييم."
+      },
+      {
+        "q": "هل تناسبني الخدمة إذا كان لدي سكري أو مشكلة في الغدة الدرقية؟",
+        "a": "يستفيد كثير من أصحاب هذه الحالات من الإرشاد الغذائي. نعدل الخطة بما يناسب حالتك، ونطلب منك الاستمرار في العلاج الذي يتابعه طبيبك."
+      },
+      {
+        "q": "هل أحتاج إلى تحاليل دم؟",
+        "a": "ليس دائما. النتائج الحديثة تساعدنا في التخطيط، وقد نقترح سؤال طبيبك عن تحاليل معينة إذا كان في تاريخك ما يستدعي الفحص."
+      },
+      {
+        "q": "كم تكلفة خطة التغذية؟",
+        "a": "تعتمد الأسعار على المنطقة والخطة العلاجية، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

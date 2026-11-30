@@ -307,3 +307,28 @@ h1 em, h2 em, h3 em, h4 em, .page-hero__title em, .section__title em, .sig-hero 
 .eyebrow { gap: 0 !important; padding-inline-start: 0 !important; }
 .sig-hero-note::before, .gallery .container > p.section__sub::before { display: none !important; }
 @media (min-width: 900px){ html:not([dir="rtl"]) .sig-hero h1 { font-size: clamp(40px, 5.2vw, 76px); } }
+
+/* ---- SEO/GEO build additions ---- */
+a.language-switch { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .45rem; color: var(--char); font-size: 12px; text-decoration: none; }
+a.language-switch:hover { text-decoration: underline; }
+.page-hero__title--long { font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.08; }
+.svc__answer { font-size: 1.15rem; line-height: 1.7; margin: 0 0 1rem; }
+.reviewed { font-size: .85rem; color: var(--char); opacity: .8; margin: 0 0 2rem; }
+.reviewed span[aria-hidden] { margin: 0 .35rem; }
+.device-guide { padding: clamp(2rem, 5vw, 4rem) 0; }
+.device-guide .svc__body { max-width: 780px; }
+.device-related__links { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 0 0 2rem; }
+.branch-map { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); margin: 0 0 2rem; }
+.branch-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.blog-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.blog-card { border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; background: #fff; }
+.blog-card h2 { font-size: 1.4rem; line-height: 1.3; margin: 0 0 .7rem; }
+.blog-card h2 a { color: inherit; text-decoration: none; }
+.blog-card .reviewed { margin: 1rem 0 0; }
+.article-note { font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2rem; }
+.rv-shot { display: flex; flex-direction: column; }
+.rv-text { padding: .9rem 1rem 1rem; font-size: .9rem; line-height: 1.55; text-align: start; }
+.rv-text blockquote { margin: 0 0 .6rem; }
+.rv-text blockquote p { margin: 0; }
+.rv-text cite { display: block; font-style: normal; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+html[lang="ar"] .rv-text cite { letter-spacing: 0; }

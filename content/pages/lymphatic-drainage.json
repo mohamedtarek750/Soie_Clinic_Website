@@ -1,0 +1,203 @@
+{
+  "slug": "lymphatic-drainage",
+  "kind": "service",
+  "procedureType": "TherapeuticProcedure",
+  "en": {
+    "title": "Lymphatic Drainage in New Cairo & Mohandessin | Soie Clinics",
+    "description": "Manual lymphatic drainage massage at Soie Clinics in New Cairo and Mohandessin: a gentle massage that may ease puffiness and fluid retention, after assessment.",
+    "h1": "Lymphatic drainage massage in New Cairo & Mohandessin",
+    "tagline": "A gentle, rhythmic massage that may help ease puffiness.",
+    "answer": "Manual lymphatic drainage is a gentle massage that encourages the movement of lymph fluid under the skin. It may suit people who feel puffy or heavy, or who want a relaxing wellness treatment. A session usually lasts 45 to 60 minutes, and the number of sessions is agreed after assessment.",
+    "procedureName": "Manual lymphatic drainage",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "The lymphatic system carries fluid away from tissues. In manual lymphatic drainage, the therapist uses light, slow, rhythmic strokes that stretch the skin in the direction of lymph flow, rather than the deep pressure of a regular massage.",
+          "Many people find it relaxing and may notice less puffiness for a while afterwards. Effects are usually temporary and vary from person to person."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "People who feel puffy, bloated or heavy, especially in the legs",
+          "Those who want a gentle, relaxing wellness treatment",
+          "People looking for a light massage alongside other aesthetic care",
+          "Those recovering from a procedure, only with approval from their treating doctor"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "Active infection, fever or inflamed skin in the area",
+          "Heart failure or serious heart or kidney problems",
+          "An active or suspected blood clot, such as deep vein thrombosis",
+          "Active cancer treatment, unless your oncologist has approved it"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "A session usually lasts 45 to 60 minutes. Some people book a single relaxing session, while others choose a short series, often once or twice a week for a few weeks. We suggest a plan after your assessment and adjust it to how you feel."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Tell us about your medical history, medicines and recent surgery",
+          "Drink water as usual and avoid a heavy meal just before your session",
+          "Wear comfortable clothing",
+          "Let us know if you have swelling in one leg, pain or redness, as this needs a medical check first"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Drink water and rest if you feel tired",
+          "You may need to pass urine more often for a few hours",
+          "Avoid very hot baths and alcohol for the rest of the day",
+          "Contact us or a doctor if swelling, pain or breathlessness appear or get worse"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "When done for suitable people, manual lymphatic drainage is gentle and low risk. Some people feel tired, light headed or thirsty afterwards. It is not suitable with infection, heart failure or active blood clots, because moving fluid can make these conditions worse. This is why we review your health before the first session."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is lymphatic drainage massage?",
+        "a": "It is a gentle massage using slow, rhythmic strokes that encourage lymph fluid to move. It is lighter than a regular massage."
+      },
+      {
+        "q": "Will it help me lose weight?",
+        "a": "No. It does not remove fat. Any change in how you feel or look is usually related to fluid and is temporary."
+      },
+      {
+        "q": "How many sessions will I need?",
+        "a": "Some people book one session, others a short series, often once or twice a week. We suggest a plan after assessment."
+      },
+      {
+        "q": "Does it hurt?",
+        "a": "It should not. The pressure is light, and most people find it relaxing. Tell your therapist if anything feels uncomfortable."
+      },
+      {
+        "q": "Can I have it after surgery?",
+        "a": "Sometimes, but only when your treating surgeon or doctor agrees. Tell us the procedure and date so we can plan safely."
+      },
+      {
+        "q": "Who should not have lymphatic drainage?",
+        "a": "People with active infection, heart failure, an active blood clot or certain kidney problems should not have it. We check your history first."
+      },
+      {
+        "q": "How long does a session take?",
+        "a": "A session usually lasts 45 to 60 minutes, including a short review before we start."
+      },
+      {
+        "q": "How much does lymphatic drainage cost?",
+        "a": "Prices depend on the area and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "التصريف اللمفاوي في القاهرة الجديدة والمهندسين | عيادات سواي",
+    "description": "تدليك التصريف اللمفاوي اليدوي في عيادات سواي بالقاهرة الجديدة والمهندسين: تدليك لطيف قد يخفف الانتفاخ واحتباس السوائل، ويُحدد بعد تقييم حالتك.",
+    "h1": "تدليك التصريف اللمفاوي في القاهرة الجديدة والمهندسين",
+    "tagline": "تدليك لطيف ومنتظم الإيقاع قد يساعد على تخفيف الانتفاخ.",
+    "answer": "التصريف اللمفاوي اليدوي تدليك لطيف يساعد على حركة السائل اللمفاوي تحت الجلد. قد يناسب من يشعرون بالانتفاخ أو الثقل، أو من يرغبون في علاج مريح للعناية بالصحة. تستغرق الجلسة عادة من ٤٥ إلى ٦٠ دقيقة، ونتفق على عدد الجلسات بعد التقييم.",
+    "procedureName": "التصريف اللمفاوي اليدوي",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "ينقل الجهاز اللمفاوي السوائل بعيدا عن الأنسجة. وفي التصريف اللمفاوي اليدوي يستخدم المعالج حركات خفيفة وبطيئة ومنتظمة تشد الجلد في اتجاه تدفق اللمف، بدلا من الضغط العميق المستخدم في التدليك المعتاد.",
+          "يجده كثيرون مريحا، وقد يلاحظون انخفاضا في الانتفاخ لفترة بعده. التأثير عادة مؤقت ويختلف من شخص لآخر."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "من يشعرون بالانتفاخ أو الثقل، خاصة في الساقين",
+          "من يرغبون في علاج لطيف ومريح للعناية بالصحة",
+          "من يبحثون عن تدليك خفيف إلى جانب علاجات تجميلية أخرى",
+          "من يتعافون من إجراء طبي، بشرط موافقة الطبيب المعالج"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "وجود عدوى نشطة أو حمى أو التهاب في جلد المنطقة",
+          "قصور القلب أو مشكلات خطيرة في القلب أو الكلى",
+          "جلطة دموية نشطة أو مشتبه بها، مثل جلطة الأوردة العميقة",
+          "العلاج النشط من السرطان، إلا بموافقة طبيب الأورام"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "تستغرق الجلسة عادة من ٤٥ إلى ٦٠ دقيقة. يحجز بعض الأشخاص جلسة واحدة للاسترخاء، بينما يختار آخرون سلسلة قصيرة، غالبا مرة أو مرتين أسبوعيا لعدة أسابيع. نقترح الخطة بعد التقييم ونعدلها حسب شعورك."
+        ]
+      },
+      {
+        "h2": "كيف تستعد",
+        "list": [
+          "أخبرنا بتاريخك الطبي والأدوية وأي جراحة حديثة",
+          "اشرب الماء كالمعتاد وتجنب وجبة ثقيلة قبل الجلسة مباشرة",
+          "ارتدِ ملابس مريحة",
+          "أخبرنا إذا كان لديك تورم في ساق واحدة أو ألم أو احمرار، لأن ذلك يحتاج إلى فحص طبي أولا"
+        ]
+      },
+      {
+        "h2": "العناية بعد الجلسة",
+        "list": [
+          "اشرب الماء واسترح إذا شعرت بالتعب",
+          "قد تحتاج إلى التبول أكثر من المعتاد لبضع ساعات",
+          "تجنب الحمام الساخن جدا والكحول لبقية اليوم",
+          "تواصل معنا أو مع طبيب إذا ظهر تورم أو ألم أو ضيق في التنفس أو ازداد"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "عند إجرائه للأشخاص المناسبين، يكون التصريف اللمفاوي اليدوي لطيفا ومنخفض المخاطر. قد يشعر البعض بالتعب أو الدوار الخفيف أو العطش بعده. ولا يناسب حالات العدوى أو قصور القلب أو الجلطات النشطة، لأن تحريك السوائل قد يزيد هذه الحالات سوءا، ولهذا نراجع حالتك الصحية قبل الجلسة الأولى."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "ما هو تدليك التصريف اللمفاوي؟",
+        "a": "هو تدليك لطيف بحركات بطيئة ومنتظمة تساعد السائل اللمفاوي على الحركة، وهو أخف من التدليك المعتاد."
+      },
+      {
+        "q": "هل يساعدني على إنقاص الوزن؟",
+        "a": "لا، فهو لا يزيل الدهون. أي تغير في شعورك أو مظهرك يرتبط عادة بالسوائل ويكون مؤقتا."
+      },
+      {
+        "q": "كم جلسة سأحتاج؟",
+        "a": "يحجز بعض الأشخاص جلسة واحدة، ويختار آخرون سلسلة قصيرة، غالبا مرة أو مرتين أسبوعيا. نقترح الخطة بعد التقييم."
+      },
+      {
+        "q": "هل هو مؤلم؟",
+        "a": "لا ينبغي أن يكون مؤلما. الضغط خفيف ويجده أغلب الناس مريحا. أخبر المعالج إذا شعرت بأي انزعاج."
+      },
+      {
+        "q": "هل يمكنني إجراؤه بعد الجراحة؟",
+        "a": "أحيانا، لكن فقط بموافقة الجراح أو الطبيب المعالج. أخبرنا بنوع الإجراء وتاريخه حتى نخطط بأمان."
+      },
+      {
+        "q": "من لا ينبغي له إجراء التصريف اللمفاوي؟",
+        "a": "لا يناسب من لديهم عدوى نشطة أو قصور في القلب أو جلطة دموية نشطة أو بعض مشكلات الكلى. نراجع تاريخك الطبي أولا."
+      },
+      {
+        "q": "كم تستغرق الجلسة؟",
+        "a": "تستغرق الجلسة عادة من ٤٥ إلى ٦٠ دقيقة، بما في ذلك مراجعة قصيرة قبل البدء."
+      },
+      {
+        "q": "كم تكلفة جلسة التصريف اللمفاوي؟",
+        "a": "تعتمد الأسعار على المنطقة والخطة العلاجية، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}

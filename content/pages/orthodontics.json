@@ -1,0 +1,203 @@
+{
+  "slug": "orthodontics",
+  "kind": "service",
+  "procedureType": "TherapeuticProcedure",
+  "en": {
+    "title": "Orthodontics in Mohandessin | Soie Clinics",
+    "description": "Orthodontic treatment at Soie Clinics in Mohandessin, with braces or clear aligners to straighten teeth and improve the bite, planned after a full assessment.",
+    "h1": "Orthodontics in Mohandessin",
+    "tagline": "Braces and clear aligners to straighten teeth, planned around your assessment.",
+    "answer": "Orthodontic treatment uses braces or clear aligners to move teeth gradually into a better position and improve the bite. It may suit teenagers and adults with crowding, gaps or bite problems. Treatment often lasts around 12 to 24 months with reviews every few weeks, and the approach and timeline are confirmed after assessment.",
+    "procedureName": "Orthodontic treatment",
+    "sections": [
+      {
+        "h2": "How it works",
+        "paras": [
+          "Orthodontic treatment applies gentle, steady pressure to move teeth gradually. Fixed braces use brackets and a wire attached to the teeth, while clear aligners are a series of removable trays, each changed after a set period.",
+          "We start with an examination, photos and usually X-rays or a scan to plan the movement. Not every case suits aligners, so we explain which options may work for your teeth and bite."
+        ]
+      },
+      {
+        "h2": "Who it is suitable for",
+        "list": [
+          "Crowded, crooked or rotated teeth",
+          "Gaps between teeth",
+          "Bite problems such as overbite, underbite or crossbite",
+          "Teenagers and adults with healthy teeth and gums"
+        ]
+      },
+      {
+        "h2": "Who it may not suit",
+        "list": [
+          "Untreated decay or active gum disease",
+          "People who cannot keep up good oral hygiene during treatment",
+          "Aligners for people unable to wear them for most of the day",
+          "Complex jaw problems that may need specialist or surgical care"
+        ]
+      },
+      {
+        "h2": "Sessions and duration",
+        "paras": [
+          "Treatment often lasts around 12 to 24 months, though simpler cases may be shorter and complex ones longer. Review visits are usually every four to eight weeks and take around 20 to 45 minutes. After treatment, retainers are needed to help keep teeth in place. We confirm the approach and timeline at consultation."
+        ]
+      },
+      {
+        "h2": "How to prepare",
+        "list": [
+          "Have a dental check-up and treat any decay or gum problems first",
+          "Tell us about your medical history and medicines",
+          "Think about whether braces or aligners fit your routine",
+          "Ask about the commitment needed for reviews and retainers"
+        ]
+      },
+      {
+        "h2": "Aftercare",
+        "list": [
+          "Brush carefully around braces or clean aligners as instructed",
+          "Avoid hard and sticky foods with fixed braces",
+          "Wear aligners for the hours advised, usually most of the day",
+          "Wear retainers as advised after treatment, as teeth can move back"
+        ]
+      },
+      {
+        "h2": "Risks and side effects",
+        "paras": [
+          "Teeth often feel sore for a few days after braces are fitted or adjusted, or after a new aligner. Braces can rub the cheeks. Poor cleaning can lead to decay, white marks or gum inflammation. Less commonly, root shortening or relapse can occur. Results depend on wearing appliances as advised, and we explain the risks before you decide."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Am I too old for orthodontic treatment?",
+        "a": "Adults can often have orthodontic treatment if their teeth and gums are healthy. Suitability is decided after assessment."
+      },
+      {
+        "q": "Braces or clear aligners: which is better?",
+        "a": "Each has advantages. Aligners are less visible and removable, while braces may suit more complex movements. We advise after examining your teeth and bite."
+      },
+      {
+        "q": "Does treatment hurt?",
+        "a": "Most people feel pressure or soreness for a few days after a new aligner or an adjustment. This usually settles and can be eased with simple pain relief."
+      },
+      {
+        "q": "How long will I need treatment?",
+        "a": "It often takes around 12 to 24 months, but it depends on how much the teeth need to move and how well appliances are worn."
+      },
+      {
+        "q": "Do I need a retainer afterwards?",
+        "a": "Yes. Teeth can move back after treatment, so retainers are needed. We explain how long and how often to wear them."
+      },
+      {
+        "q": "Can I eat normally?",
+        "a": "With aligners you remove them to eat. With fixed braces, avoid hard and sticky foods that can damage brackets or wires."
+      },
+      {
+        "q": "Which branch offers orthodontics?",
+        "a": "Dental care is offered at our Mohandessin branch. Message the branch to ask about an orthodontic assessment."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Prices depend on the treatment and plan; message the branch for current prices."
+      }
+    ]
+  },
+  "ar": {
+    "title": "تقويم الأسنان بالمهندسين | عيادات سواي",
+    "description": "تقويم الأسنان في عيادات سواي بالمهندسين بالتقويم الثابت أو الشفاف لتصحيح اصطفاف الأسنان وتحسين الإطباق، بخطة تُحدد بعد تقييم كامل.",
+    "h1": "تقويم الأسنان في المهندسين",
+    "tagline": "تقويم ثابت أو شفاف لتصحيح اصطفاف الأسنان، بخطة مبنية على تقييمك.",
+    "answer": "يعتمد تقويم الأسنان على التقويم الثابت أو القوالب الشفافة لتحريك الأسنان تدريجيًا إلى وضع أفضل وتحسين الإطباق. وقد يناسب المراهقين والبالغين الذين يعانون من تزاحم الأسنان أو الفراغات أو مشكلات الإطباق. يستمر العلاج غالبًا من 12 إلى 24 شهرًا مع مراجعات كل بضعة أسابيع، وتُحدد الطريقة والمدة بعد التقييم.",
+    "procedureName": "تقويم الأسنان",
+    "sections": [
+      {
+        "h2": "كيف يعمل العلاج",
+        "paras": [
+          "يعتمد التقويم على ضغط لطيف ومستمر يحرك الأسنان تدريجيًا. يتكون التقويم الثابت من حاصرات وسلك مثبتة على الأسنان، أما القوالب الشفافة فهي مجموعة من القوالب المتحركة يُستبدل كل منها بعد فترة محددة.",
+          "نبدأ بالفحص والصور، وغالبًا الأشعة أو المسح، لتخطيط حركة الأسنان. ولا تناسب القوالب الشفافة كل الحالات، لذا نوضح لك الخيارات التي قد تناسب أسنانك وإطباقك."
+        ]
+      },
+      {
+        "h2": "لمن يناسب",
+        "list": [
+          "الأسنان المتزاحمة أو المعوجة أو الملتفة",
+          "الفراغات بين الأسنان",
+          "مشكلات الإطباق مثل البروز العلوي أو السفلي أو الإطباق المتعاكس",
+          "المراهقون والبالغون أصحاب الأسنان واللثة السليمة"
+        ]
+      },
+      {
+        "h2": "لمن قد لا يناسب",
+        "list": [
+          "التسوس غير المعالج أو أمراض اللثة النشطة",
+          "من لا يستطيعون المحافظة على نظافة الفم أثناء العلاج",
+          "القوالب الشفافة لمن لا يستطيعون ارتداءها معظم اليوم",
+          "مشكلات الفك المعقدة التي قد تحتاج إلى رعاية متخصصة أو جراحية"
+        ]
+      },
+      {
+        "h2": "عدد الجلسات ومدتها",
+        "paras": [
+          "يستمر العلاج غالبًا من 12 إلى 24 شهرًا، وقد يكون أقصر في الحالات البسيطة وأطول في الحالات المعقدة. وتكون زيارات المتابعة عادة كل أربعة إلى ثمانية أسابيع، وتستغرق من 20 إلى 45 دقيقة تقريبًا. وبعد العلاج يلزم استخدام المثبت للمساعدة على بقاء الأسنان في مكانها. نؤكد الطريقة والمدة أثناء الاستشارة."
+        ]
+      },
+      {
+        "h2": "كيف تستعد",
+        "list": [
+          "افحص أسنانك وعالج أي تسوس أو مشكلات في اللثة أولًا",
+          "أخبرنا بتاريخك الصحي والأدوية",
+          "فكّر في أي الخيارين يناسب روتينك: التقويم الثابت أم الشفاف",
+          "اسأل عن الالتزام المطلوب للمراجعات والمثبت"
+        ]
+      },
+      {
+        "h2": "العناية بعد العلاج",
+        "list": [
+          "نظف أسنانك بعناية حول التقويم أو نظف القوالب حسب التعليمات",
+          "تجنب الأطعمة الصلبة واللزجة مع التقويم الثابت",
+          "ارتدِ القوالب للمدة الموصى بها، وهي عادة معظم اليوم",
+          "ارتدِ المثبت حسب التعليمات بعد العلاج، لأن الأسنان قد تعود إلى وضعها"
+        ]
+      },
+      {
+        "h2": "المخاطر والآثار الجانبية",
+        "paras": [
+          "كثيرًا ما تشعر بألم في الأسنان لبضعة أيام بعد تركيب التقويم أو تعديله أو بعد قالب جديد. وقد يحتك التقويم بالخدين. ويمكن أن يؤدي ضعف التنظيف إلى التسوس أو بقع بيضاء أو التهاب اللثة. وبشكل أقل شيوعًا قد يحدث قِصر في الجذور أو عودة الأسنان إلى وضعها. وتعتمد النتائج على الالتزام بالتعليمات، ونوضح المخاطر قبل أن تقرر."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "هل تقدمت في السن على التقويم؟",
+        "a": "يمكن للبالغين غالبًا الخضوع للتقويم إذا كانت أسنانهم ولثتهم سليمة، ويُحدد مدى الملاءمة بعد التقييم."
+      },
+      {
+        "q": "أيهما أفضل: التقويم الثابت أم الشفاف؟",
+        "a": "لكل منهما مزايا. القوالب الشفافة أقل ظهورًا ويمكن نزعها، بينما قد يناسب التقويم الثابت الحركات الأكثر تعقيدًا. ننصحك بعد فحص أسنانك وإطباقك."
+      },
+      {
+        "q": "هل العلاج مؤلم؟",
+        "a": "يشعر معظم الناس بضغط أو ألم خفيف لبضعة أيام بعد قالب جديد أو تعديل. ويهدأ ذلك عادة ويمكن تخفيفه بمسكن بسيط."
+      },
+      {
+        "q": "كم مدة العلاج؟",
+        "a": "يستغرق غالبًا من 12 إلى 24 شهرًا، لكنه يعتمد على مقدار الحركة المطلوبة ومدى الالتزام بارتداء الأجهزة."
+      },
+      {
+        "q": "هل أحتاج إلى مثبت بعد العلاج؟",
+        "a": "نعم. قد تعود الأسنان إلى وضعها بعد العلاج، لذا يلزم المثبت. نشرح لك مدة ارتدائه وعدد مراته."
+      },
+      {
+        "q": "هل يمكنني الأكل بشكل طبيعي؟",
+        "a": "مع القوالب الشفافة تنزعها عند الأكل. ومع التقويم الثابت تجنب الأطعمة الصلبة واللزجة التي قد تتلف الحاصرات أو الأسلاك."
+      },
+      {
+        "q": "أي فرع يقدم تقويم الأسنان؟",
+        "a": "تُقدم خدمات الأسنان في فرع المهندسين. راسل الفرع للسؤال عن موعد لتقييم التقويم."
+      },
+      {
+        "q": "كم تبلغ التكلفة؟",
+        "a": "تختلف الأسعار بحسب العلاج والخطة، راسل الفرع لمعرفة الأسعار الحالية."
+      }
+    ]
+  }
+}
