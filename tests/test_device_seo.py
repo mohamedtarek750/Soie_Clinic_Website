@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from serve import SiteHandler  # noqa: E402
 
-ORIGIN = "https://soie-clinic.vercel.app"
+ORIGIN = "https://www.soie-clinics.com"
 DEVICES = {
     "indiba-deep-care": ("indiba", "INDIBA", "indiba-session.mp4"),
     "cutera-excel-hr": ("cutera", "Cutera", "cutera-excel-hr.mp4"),

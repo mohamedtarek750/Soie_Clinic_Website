@@ -70,7 +70,7 @@ and answers. Video dates reflect the original media publication commits.
 Prices, practitioner names, ratings and device result photos must not be invented.
 
 Canonical metadata, social URLs, structured data, robots.txt and sitemap.xml use
-`https://soie-clinic.vercel.app`, the published site used in this project. The
+`https://www.soie-clinics.com`, the published site used in this project. The
 previous `soieclinic.com` origin was not confirmed as connected. If a custom
 domain is connected later, migrate these references together and configure its
 domain redirect in Vercel. English remains the default, with the existing Arabic
