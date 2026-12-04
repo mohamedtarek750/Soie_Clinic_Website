@@ -963,7 +963,7 @@ def reviews_block(lang):
         '<div class="rv2">'
         '<div class="rv2__stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Client reviews">' + "".join(items) + '</div>'
         '<div class="rv2__ctrl"><div class="rv2__meter"><span class="rv2__bar" aria-hidden="true"><span></span></span>'
-        '<span class="rv2__count" aria-hidden="true"></span></div>'
+        '</div>'
         '<div class="rv2__btns">'
         f'<button class="rv2__btn rv2__prev" type="button" aria-label="Previous review">{RV_ARROW}</button>'
         f'<button class="rv2__btn rv2__next" type="button" aria-label="Next review">{RV_ARROW}</button></div></div>'
