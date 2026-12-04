@@ -718,6 +718,114 @@
     sync();
   }
 
+  /* ---------------------------------------------------------------- 3 about page
+     Markup: tools/build.py about_page. Each [data-a] element runs once when its
+     top passes 84% of the viewport; what is on the first screen cascades in
+     document order. Spotlight rows, collage drift and the hero silk follow the
+     scroll (rAF-throttled). Reduced motion or no observer: nothing is hidden. */
+  function aboutMotion() {
+    if (!$('.ab-who')) return;
+    if (reduce || !IO) return;
+    root.classList.add('ab-m');
+    var OUT = function (x) { return 1 - Math.pow(1 - x, 4); };
+
+    // heading words in masks (text nodes only, so <em> and <br> stay)
+    $$('[data-a="words"]').forEach(function (h) {
+      var wi = 0;
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var outer = document.createElement('span');
+              outer.className = 'ab-w';
+              var inner = document.createElement('span');
+              inner.style.setProperty('--wi', wi++);
+              inner.textContent = part;
+              outer.appendChild(inner);
+              frag.appendChild(outer);
+            });
+            c.parentNode.replaceChild(frag, c);
+          } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+        });
+      })(h);
+    });
+
+    // group stagger: siblings of the same kind, 90ms apart; ticks 100ms apart
+    var els = $$('[data-a]');
+    els.forEach(function (el) {
+      if (el.getAttribute('data-a') !== 'rise') return;
+      var sib = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.getAttribute('data-a') === 'rise' && c.className === el.className; });
+      if (sib.length > 1) el.style.setProperty('--ad', (sib.indexOf(el) * 90) + 'ms');
+    });
+    $$('.ab-check').forEach(function (li, k) { li.style.setProperty('--td', (k * 100) + 'ms'); });
+
+    function countUp(el) {
+      var to = parseFloat(el.getAttribute('data-to')) || 0, pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+      var suf = el.getAttribute('data-suffix') || '', t0 = null;
+      var fmt = function (v) { var s = String(Math.round(v)); while (s.length < pad) s = '0' + s; return s + suf; };
+      el.textContent = fmt(0);
+      requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        var x = Math.min(1, (now - t0) / 1300);
+        el.textContent = fmt(to * OUT(x));
+        if (x < 1) requestAnimationFrame(step);
+      });
+    }
+    function run(el) {
+      el.classList.add('a-in');
+      var num = el.classList.contains('ab-stat') && $('.ab-stat__num', el);
+      if (num) setTimeout(function () { countUp(num); }, parseInt(el.style.getPropertyValue('--ad') || '0', 10));
+      if (el.classList.contains('ab-photo--wall')) setTimeout(function () { el.classList.add('a-zoom'); }, 1800);
+    }
+    var first = true;
+    var io = new IntersectionObserver(function (es) {
+      var hits = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      if (first) {
+        // first screen: cascade from top to bottom
+        hits.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+        hits.forEach(function (el, k) { if (el.getAttribute('data-a') !== 'line') el.style.setProperty('--ad', (k * 90) + 'ms'); });
+        first = false;
+      }
+      hits.forEach(function (el) { io.unobserve(el); run(el); });
+    }, { rootMargin: '0px 0px -16% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+
+    // scroll-linked: spotlight rows, collage drift, hero silk
+    var rows = $$('.ab-row'), par = $$('[data-par]'), hero = $('.page-hero--silk');
+    if (hero) hero.classList.add('a-silk');
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight, focus = vh * 0.47;
+      rows.forEach(function (r) {
+        var b = r.getBoundingClientRect();
+        if (b.bottom < -200 || b.top > vh + 200) return;
+        var f = 1 - Math.min(1, Math.abs(b.top + b.height / 2 - focus) / 170);
+        r.style.setProperty('--f', f.toFixed(3));
+        r.classList.toggle('is-lit', f > 0.5);
+      });
+      par.forEach(function (fig) {
+        var b = fig.getBoundingClientRect();
+        if (b.bottom < -100 || b.top > vh + 100) return;
+        var img = $('img', fig);
+        var lim = b.height * 0.055; // the image is scaled 1.12, so it may move 6% of its height before an edge shows
+        var v = Math.max(-lim, Math.min(lim, (b.top + b.height / 2 - vh / 2) * parseFloat(fig.getAttribute('data-par'))));
+        if (img) img.style.setProperty('--py', v.toFixed(1) + 'px');
+      });
+      if (hero) {
+        var y = window.scrollY || 0;
+        if (y < hero.offsetHeight + 100) hero.style.setProperty('--hy', (y * 0.25).toFixed(1) + 'px');
+      }
+    }
+    function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    paint();
+  }
+
   /* ---------------------------------------------------------------- 4 service pages */
   function steps() {
     $$('.mini-steps').forEach(function (ol) {
@@ -841,7 +949,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careMotion, techMotion, resultsMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

@@ -7,6 +7,7 @@ window.SoieArabic = {
   "Soie Clinics home": "الصفحة الرئيسية لعيادات سواي",
   "Soie Clinics": "عيادات سواي",
   "CLINIC": "العيادة",
+  "CLINICS": "العيادات",
   "Primary": "القائمة الرئيسية",
   "Home": "الرئيسية",
   "About": "عن سواي",

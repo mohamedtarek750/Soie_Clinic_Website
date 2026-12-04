@@ -496,7 +496,7 @@ def edit_existing():
             html = replace_region(html, "device", block)
             p.write_text(html, encoding="utf-8")
     services_page()
-    about_trust()
+    about_page()
     home_reviews()
 
 
@@ -520,6 +520,149 @@ def services_page():
     pair("Dental Implants", "زراعة الأسنان")
     pair("Orthodontics", "تقويم الأسنان")
     p.write_text(html, encoding="utf-8")
+
+
+ABOUT_EXPECT = [
+    ("Modern technologies", "We choose the device and products according to the treatment and your assessment."),
+    ("Time to understand your needs", "We ask about your goals and medical history before recommending treatment."),
+    ("Respect for your features", "We discuss the changes you want and plan treatment around your existing features."),
+    ("Personalised plans", "We consider your concerns, your routine and the time you can allow for recovery."),
+    ("Attention to safety", "Hygiene, preparation and clear aftercare instructions are part of every visit."),
+    ("Room to feel comfortable", "You have time to ask questions and talk through any worries before we begin."),
+]
+ABOUT_SAFETY = [
+    ("A medical assessment and medical history review before treatment", "تقييم طبي ومراجعة للتاريخ الصحي قبل العلاج"),
+    ("Hygiene and preparation protocols followed for every procedure", "اتباع بروتوكولات النظافة والتحضير في كل إجراء"),
+    ("Options, likely results, side effects and cost explained before you decide", "شرح الخيارات والنتائج المتوقعة والآثار الجانبية والتكلفة قبل اتخاذ القرار"),
+    ("Aftercare instructions and follow up after treatment", "تعليمات العناية والمتابعة بعد العلاج"),
+]
+ABOUT_TEXT = [
+    ("Inside Soie", "داخل سواي"),
+    ("Specialties in our team", "التخصصات في فريقنا"),
+    ("Saturday to Thursday 10:00 AM to 11:00 PM", "من السبت إلى الخميس من 10 صباحًا حتى 11 مساءً"),
+    ("Friday 12:00 PM to 10:00 PM", "الجمعة من 12 ظهرًا حتى 10 مساءً"),
+    ("A quiet, private setting.", "مكان هادئ يحترم خصوصيتك."),
+    ("The lit Soie logo wall at the clinic", "جدار شعار سواي المضاء في العيادة"),
+    ("Dental treatment room at Soie Clinics", "غرفة علاج الأسنان في عيادات سواي"),
+    ("Our team and standards", "فريقنا ومعاييرنا"),
+    ("Safety standards", "معايير السلامة"),
+]
+AB_TICK = '<svg class="ab-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def ab_pic(name, alt, w, h, sizes, cls, extra=""):
+    srcs = lambda ext: f"/assets/images/bg/{name}-960.{ext} 960w, /assets/images/bg/{name}-1920.{ext} 1920w"
+    return (f'<figure class="ab-photo {cls}" data-a="photo"{extra}><picture>'
+            f'<source type="image/avif" srcset="{srcs("avif")}" sizes="{sizes}" />'
+            f'<source type="image/webp" srcset="{srcs("webp")}" sizes="{sizes}" />'
+            f'<img src="/assets/images/bg/{name}-960.jpg" srcset="{srcs("jpg")}" sizes="{sizes}" alt="{e(alt)}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async" /></picture></figure>')
+
+
+def about_branch_cards():
+    cards = []
+    for b in SITE["branches"]:
+        name = b.get("name_short_en", b["name_en"])
+        addr = f"{b['street_en']}, {b['locality_en']}"
+        pair(addr, f"{b['street_ar']}، {b['locality_ar']}")
+        maps = b["maps_url"] or "https://www.google.com/maps/search/?api=1&query=" + H.escape(addr.replace(" ", "+")) + "+Egypt"
+        phone = "+20 " + b["phone"][3:6] + " " + b["phone"][6:9] + " " + b["phone"][9:]
+        cards.append(f'<article class="visit-card ab-card" data-a="rise"><h3>{e(name)}</h3><p>{e(addr)}</p>'
+                     '<p class="ab-card__hours">Saturday to Thursday 10:00 AM to 11:00 PM</p>'
+                     '<p class="ab-card__hours">Friday 12:00 PM to 10:00 PM</p>'
+                     f'<p><a href="tel:{b["phone"]}" dir="ltr">{phone}</a></p><div class="visit-card__actions">'
+                     f'<a class="btn" href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>'
+                     f'<a class="btn btn--outline" href="{maps}" target="_blank" rel="noopener noreferrer">Open map</a></div></article>')
+    return '<div class="visit-cards ab-cards">' + "".join(cards) + "</div>"
+
+
+def about_schedule():
+    """'0,1,2=10:00 AM to 11:00 PM;5=...' from site-data.json hours.spec, read by script.js initHours."""
+    days = {"Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3, "Thursday": 4, "Friday": 5, "Saturday": 6}
+    def ampm(t):
+        h, m = map(int, t.split(":"))
+        return f"{(h % 12) or 12}:{m:02d} {'PM' if h >= 12 else 'AM'}"
+    return ";".join(",".join(str(days[d]) for d in sp["days"]) + "=" + ampm(sp["opens"]) + " to " + ampm(sp["closes"])
+                    for sp in SITE["hours"]["spec"])
+
+
+def about_page():
+    """About page body (sections 2 to 6). Wording comes from the previous page; EN and AR share this template."""
+    path = ROOT / "about.html"
+    html = path.read_text(encoding="utf-8")
+    for en_, ar_ in ABOUT_TEXT + ABOUT_SAFETY:
+        pair(en_, ar_)
+    for t_ in BRAND["team_specialties"]:
+        pair(t_["en"], t_["ar"])
+    if "<!--GEN:about-body-->" not in html:
+        a = html.index('<section class="section about"')
+        b = html.index("</main>")
+        html = html[:a] + "<!--GEN:about-body--><!--/GEN:about-body-->\n\n" + html[b:]
+    stats = [("2", "02", "2", "", "Cairo branches"), (str(len(BRAND["team_specialties"])), f'{len(BRAND["team_specialties"]):02d}', "2", "", "Specialties in our team"),
+             ("10", "10+", "", "+", "Treatment options"), ("7", "7", "", "", "Days a week")]
+    stat_html = "".join(
+        f'<div class="ab-stat" data-a="rise"><span class="ab-stat__num" data-to="{to}"{f" data-pad={chr(34)}{pad}{chr(34)}" if pad else ""}'
+        f'{f" data-suffix={chr(34)}{suf}{chr(34)}" if suf else ""}>{shown}</span><span class="ab-stat__label">{lab}</span></div>'
+        for to, shown, pad, suf, lab in stats)
+    rows = "".join(
+        f'<li class="ab-row" data-a="rise"><span class="ab-line" data-a="line" aria-hidden="true"></span>'
+        f'<span class="ab-row__num" aria-hidden="true">{k + 1:02d}</span><div><h3 class="ab-row__title">{e(t_)}</h3>'
+        f'<p class="ab-row__desc">{e(d_)}</p></div></li>' for k, (t_, d_) in enumerate(ABOUT_EXPECT))
+    tiles = "".join(
+        f'<li class="ab-tile" data-a="rise"><span class="ab-tile__num" aria-hidden="true">{k + 1:02d}</span>'
+        f'<span class="ab-tile__name">{e(t_["en"])}</span></li>' for k, t_ in enumerate(BRAND["team_specialties"]))
+    checks = "".join(
+        f'<li class="ab-check" data-a="rise">{AB_TICK}<span>{e(en_)}</span><span class="ab-line" data-a="line" aria-hidden="true"></span></li>'
+        for en_, _ in ABOUT_SAFETY)
+    facts = ""
+    if BRAND["founding_year"]:
+        pair(f"Founded in {BRAND['founding_year']}", f"تأسست في {BRAND['founding_year']}")
+        facts += f'<p class="ab-fact" data-a="rise">Founded in {BRAND["founding_year"]}</p>'
+    if BRAND["licence_number"]:
+        facts += f'<p class="ab-fact" data-a="rise">Licence {e(BRAND["licence_number"])}</p>'
+    body = f"""<section class="ab-who" aria-labelledby="ab-who-title"><div class="ab-wrap">
+<div class="ab-who__grid"><div class="ab-who__text">
+<p class="ab-eyebrow" data-a="rise">Who we are</p>
+<h2 class="ab-h2" id="ab-who-title" data-a="words">Care that starts<br /> with <em>listening</em>.</h2>
+<p class="ab-lede" data-a="rise">You may have a specific concern, or simply want to know where to start. We listen, assess your needs and explain what treatment could offer you.</p>
+<p class="ab-body" data-a="rise">At Soie Clinics, you can ask questions, compare your options and take time to decide. Your plan includes what to expect during treatment, how to care for the area afterwards and when to come back for a review.</p>
+</div>{ab_pic("contact", "The lit Soie logo wall at the clinic", 960, 600, "(max-width: 780px) 100vw, 50vw", "ab-photo--wall")}</div>
+<div class="ab-stats">{stat_html}</div>
+</div></section>
+
+<section class="ab-expect" aria-labelledby="ab-expect-title"><div class="ab-wrap"><div class="ab-panel">
+<p class="ab-eyebrow" data-a="rise">Why choose us</p>
+<h2 class="ab-h2" id="ab-expect-title" data-a="words">What you can expect at Soie</h2>
+<ol class="ab-rows">{rows}</ol>
+</div></div></section>
+
+<section class="ab-inside" aria-labelledby="ab-inside-title"><div class="ab-wrap">
+<p class="ab-eyebrow" data-a="rise">Inside Soie</p>
+<h2 class="ab-h2" id="ab-inside-title" data-a="words">A quiet, private setting.</h2>
+<div class="ab-collage">{ab_pic("visit", "Corridor leading to the treatment rooms at Soie Clinics", 960, 600, "(max-width: 780px) 56vw, 640px", "ab-collage__a", ' data-par="0.07"')}{ab_pic("dentistry", "Dental treatment room at Soie Clinics", 960, 540, "(max-width: 780px) 41vw, 480px", "ab-collage__b", ' data-par="-0.06"')}</div>
+</div></section>
+
+<!--GEN:trust--><!--/GEN:trust-->
+
+<section class="ab-hours" id="hours" aria-labelledby="ab-hours-title"><div class="ab-wrap">
+<p class="ab-eyebrow" data-a="rise">Opening hours</p>
+<h2 class="ab-h2" id="ab-hours-title" data-a="words">We're here<br />when you need us.</h2>
+<p class="ab-body hours__note" data-a="rise">Both branches are open every day. You can visit without an appointment, but booking ahead helps us arrange a time that suits you.</p>
+<div class="hours__status" id="openStatus" aria-live="polite" data-schedule="{about_schedule()}" data-a="rise"><span class="hours__dot"></span><span id="openStatusText" data-i18n-live>Open 7 days a week</span></div>
+<p class="ab-reserve" data-a="rise"><a class="btn btn--gold" href="/book">Reserve your slot</a></p>
+{about_branch_cards()}
+</div></section>
+"""
+    trust = f"""<section class="ab-standards" id="standards" aria-labelledby="ab-std-title"><div class="ab-wrap">
+<p class="ab-eyebrow" data-a="rise">Our team and standards</p>
+<h2 class="ab-h2" id="ab-std-title" data-a="words">Specialties in our team</h2>{facts}
+<ul class="ab-tiles">{tiles}</ul>
+<h3 class="ab-h3" data-a="rise">Safety standards</h3>
+<ul class="ab-checks">{checks}</ul>
+{reviewed_line()}
+</div></section>"""
+    html = replace_region(html, "about-body", body.replace("<!--GEN:trust--><!--/GEN:trust-->", "<!--GEN:trust-->" + trust + "<!--/GEN:trust-->"))
+    path.write_text(html, encoding="utf-8")
 
 
 def about_trust():
@@ -1161,7 +1304,7 @@ def to_arabic(html, d, where):
 
 # ---------------------------------------------------------------- assemble
 # Page header variants (redesign brief 5.1/5.2): B keeps a real clinic photo, A is the silk band.
-PHOTO_PAGES = {"/about", "/contact", "/services/botox", "/services/laser", "/services/facial", "/services/skin-boosters",
+PHOTO_PAGES = {"/contact", "/services/botox", "/services/laser", "/services/facial", "/services/skin-boosters",
                "/services/exosomes", "/services/body-contouring", "/services/laser-hair-removal", "/services/lymphatic-drainage"}
 
 
@@ -1221,8 +1364,6 @@ def finalize(url, info, src_html, lang):
     src_html = re.sub(r'\s*<p class="footer__made">.*?</p>', "", src_html, flags=re.S)
     if lang == "en":
         src_html = apply_header(src_html, url)
-        if url == "/about":
-            src_html = about_reception(src_html)
         if url == "/services":
             src_html = re.sub(r'\s*<span class="cat-card__img"[^>]*></span>', "", src_html)
     if "/motion.js" not in src_html:

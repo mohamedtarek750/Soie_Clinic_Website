@@ -739,11 +739,20 @@
     var rows = $$('.hours__row');
     var statusEl = $('#openStatus');
     var textEl = $('#openStatusText');
-    if (!rows.length) return;
+    // the About page carries its schedule as data-schedule="0,1,2=10:00 AM to 11:00 PM;5=..." instead of a table
+    var schedule = statusEl && statusEl.getAttribute('data-schedule');
+    if (!rows.length && !schedule) return;
 
+    // clinic time (Cairo), whatever the visitor's own time zone
     var now = new Date();
     var today = now.getDay();            // 0 = Sunday … 6 = Saturday
     var mins = now.getHours() * 60 + now.getMinutes();
+    try {
+      var parts0 = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
+      var get = function (type) { return (parts0.filter(function (p) { return p.type === type; })[0] || {}).value; };
+      today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+      mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+    } catch (e) { /* no Intl time zones: use the device clock */ }
     var todayRow = null;
 
     rows.forEach(function (row) {
@@ -752,6 +761,18 @@
       row.classList.toggle('is-today', isToday);
       if (isToday) todayRow = row;
     });
+    if (!todayRow && schedule) {
+      schedule.split(';').forEach(function (part) {
+        var kv = part.split('=');
+        if (kv.length === 2 && kv[0].split(',').indexOf(String(today)) !== -1) {
+          todayRow = document.createElement('div');
+          var tEl = document.createElement('span');
+          tEl.className = 'hours__time';
+          tEl.setAttribute('data-hours', kv[1]);
+          todayRow.appendChild(tEl);
+        }
+      });
+    }
 
     if (!statusEl || !textEl) return;
 
