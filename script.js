@@ -472,6 +472,16 @@
         });
       });
     });
+
+    // /before-after?cat=<filter> (links from the homepage results cards) selects
+    // that filter exactly as a click would; anything else leaves the page as is
+    try {
+      var wanted = new URLSearchParams(window.location.search).get('cat');
+      if (wanted) {
+        var match = buttons.filter(function (b) { return b.getAttribute('data-filter') === wanted; })[0];
+        if (match) match.click();
+      }
+    } catch (e) { /* URLSearchParams unsupported: show all */ }
   }
 
   /* =====================================================================

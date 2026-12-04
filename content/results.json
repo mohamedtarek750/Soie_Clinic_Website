@@ -1,0 +1,12 @@
+{
+  "_note": "Homepage 'See the results.' cards, most striking first. To swap a photo, change one line: image (from the /before-after gallery), crop (fractions x0,y0,x1,y1 of the source that hold both photos, null = whole image), caption, category (data-cat on /before-after) and before (where the 'before' photo sits: left, right, top or bottom; the reveal starts there). Then run python3 tools/build.py.",
+  "cards": [
+    {"image": "/assets/images/ba-botox-forehead.jpg", "crop": [0, 0, 1, 1], "caption": "Botox", "category": "botox", "before": "top"},
+    {"image": "/assets/images/ba-veneers-touch.jpg", "crop": [0.05, 0.13, 0.95, 0.87], "caption": "Veneers", "category": "dental", "before": "top"},
+    {"image": "/assets/images/ba-lip-filler-6.jpg", "crop": [0, 0.02, 1, 0.98], "caption": "Lip Filler", "category": "lips", "before": "top"},
+    {"image": "/assets/images/ba-exosomes-hair.jpg", "crop": [0.02, 0.015, 0.98, 0.66], "caption": "Exosomes", "category": "hair", "before": "right"},
+    {"image": "/assets/images/ba-peeling.jpg", "crop": [0, 0, 1, 0.66], "caption": "Peeling", "category": "facial", "before": "right"},
+    {"image": "/assets/images/ba-nose-filler.jpg", "crop": [0, 0.19, 1, 1], "caption": "Nose Filler", "category": "contour", "before": "top"},
+    {"image": "/assets/images/ba-undereye-filler-2.jpg", "crop": [0.04, 0.27, 0.96, 0.93], "caption": "Filler Under the Eyes", "category": "eyes", "before": "top"}
+  ]
+}

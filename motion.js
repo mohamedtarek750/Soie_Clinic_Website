@@ -207,6 +207,135 @@
     whenLive(sec, 0, function (v) { live = v; run(); });
   }
 
+  /* ---------------------------------------------------------------- 2d results: silk unveil + segment-driven advance
+     Markup: tools/build.py results_cards (data in content/results.json).
+     The fill animation's animationend drives every advance, so the line and
+     the row cannot drift apart. */
+  function resultsMotion() {
+    var sec = $('#results');
+    var row = sec ? $('.results__row', sec) : null;
+    if (!row) return;
+    var cards = $$('.result-card', row);
+    var segsBox = $('.results__segs', sec);
+    var toggle = $('.results__toggle', sec);
+    if (!cards.length || !segsBox) return;
+
+    var wide = window.matchMedia ? window.matchMedia('(min-width: 781px)') : { matches: false };
+    var segs = [], stop = 0, programmatic = 0;
+    function stopsCount() { return Math.max(1, cards.length - (wide.matches ? 4 : 1) + 1); }
+    function buildSegs() {
+      var n = stopsCount();
+      if (segs.length === n) return;
+      segsBox.innerHTML = '';
+      segs = [];
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('span');
+        s.appendChild(document.createElement('i'));
+        segsBox.appendChild(s); segs.push(s);
+      }
+      stop = Math.min(stop, n - 1);
+    }
+    function edge(el, end) { var r = el.getBoundingClientRect(); return rtl ? (end ? r.left : r.right) : (end ? r.right : r.left); }
+    function padStart() { var cs = getComputedStyle(row); return parseFloat(rtl ? cs.paddingRight : cs.paddingLeft) || 0; }
+    function scrollToStop(k, instant) {
+      var target = edge(cards[k]) - (edge(row) + (rtl ? -padStart() : padStart()));
+      programmatic = Date.now();
+      row.scrollBy({ left: target, behavior: instant || reduce ? 'auto' : 'smooth' });
+    }
+    function nearestStop() {
+      var origin = edge(row) + (rtl ? -padStart() : padStart()), best = 0, dist = Infinity;
+      cards.forEach(function (c, k) { var d = Math.abs(edge(c) - origin); if (d < dist) { dist = d; best = k; } });
+      var atEnd = Math.abs(row.scrollWidth - row.clientWidth - Math.abs(row.scrollLeft)) < 4;
+      return atEnd ? segs.length - 1 : Math.min(best, segs.length - 1);
+    }
+    function mark(k, animate) {
+      stop = k;
+      segs.forEach(function (s, j) {
+        s.classList.toggle('is-done', !reduce && j < k);
+        s.classList.toggle('is-current', reduce && j === k);
+        s.classList.remove('is-active');
+      });
+      if (animate && !reduce) { void segs[k].offsetWidth; segs[k].classList.add('is-active'); }
+    }
+    buildSegs();
+    mark(0, false);
+
+    // reduced motion (or no observer): no entrance, no advance; segments only mark the position
+    if (reduce || !IO) {
+      if (toggle) toggle.hidden = true;
+      row.addEventListener('scroll', function () { mark(nearestStop(), false); }, { passive: true });
+      if (wide.addEventListener) wide.addEventListener('change', function () { buildSegs(); mark(nearestStop(), false); });
+      return;
+    }
+
+    // entrance timing (ms from the trigger)
+    sec.classList.add('r-anim');
+    var set = function (el, ms) { if (el) el.style.setProperty('--d', ms + 'ms'); };
+    set($('.results__title', sec), 0);
+    set($('.results__lead', sec), 100);
+    cards.forEach(function (c, k) {
+      var start = 200 + 140 * Math.min(k, 2);
+      set($('.result-card__cover', c), start);
+      set($('.result-card__photo img', c), start);
+      set($('.result-card__cap', c), start + 400);
+    });
+    var btns = $$('.results__actions .btn', sec);
+    set(btns[0], 700); set(btns[1], 800);
+
+    var started = false, live = false, held = false, hovering = false, focused = false, userPaused = false, resumeTimer = null;
+    function running() { return started && live && !held && !hovering && !focused && !userPaused; }
+    function sync() {
+      segsBox.classList.toggle('is-paused', !running());
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(userPaused));
+        toggle.setAttribute('aria-label', t(userPaused ? 'Play results' : 'Pause results'));
+      }
+    }
+    segsBox.addEventListener('animationend', function (e) {
+      if (!running() || !e.target.parentNode.classList.contains('is-active')) return;
+      var next = stop + 1;
+      if (next >= segs.length) { scrollToStop(0); mark(0, true); }
+      else { scrollToStop(next); mark(next, true); }
+      sync();
+    });
+    function interacted() {
+      held = true; sync();
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { held = false; mark(nearestStop(), true); sync(); }, 6000);
+    }
+    row.addEventListener('touchstart', interacted, { passive: true });
+    row.addEventListener('pointerdown', interacted, { passive: true });
+    row.addEventListener('wheel', interacted, { passive: true });
+    row.addEventListener('scroll', function () {
+      if (Date.now() - programmatic < 900) return;
+      var k = nearestStop();
+      if (k !== stop) mark(k, true);
+      interacted();
+    }, { passive: true });
+    row.addEventListener('mouseenter', function () { hovering = true; sync(); });
+    row.addEventListener('mouseleave', function () { hovering = false; sync(); });
+    row.addEventListener('focusin', function () { focused = true; sync(); });
+    row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) { focused = false; sync(); } });
+    if (toggle) toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+    if (wide.addEventListener) wide.addEventListener('change', function () { buildSegs(); mark(nearestStop(), started); sync(); });
+
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var img = $('.result-card__photo img', cards[0]);
+      var go = function () {
+        if (sec.classList.contains('is-in')) return;
+        sec.classList.add('is-in');
+        setTimeout(function () { started = true; mark(stop, true); sync(); }, 1600);
+      };
+      if (img && img.decode) { img.loading = 'eager'; img.decode().then(go, go); }
+      setTimeout(go, 600);
+    }, { threshold: 0.2 });
+    io.observe(sec);
+    whenLive(sec, 0.5, function (v) { live = v; sync(); });
+    sync();
+  }
+
   /* ---------------------------------------------------------------- 2e reviews */
   function reviews() {
     var strip = $('#rvStrip');
@@ -453,7 +582,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, resultsMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

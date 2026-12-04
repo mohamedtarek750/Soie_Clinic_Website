@@ -645,6 +645,62 @@ def care_section():
             + "".join(rows) + "</div>")
 
 
+RESULTS_TEXT = [
+    ("See the results.", "شاهد النتائج."),
+    ("A few results from our clients. Tap one to see more like it.", "بعض نتائج عملائنا. اضغط على أي نتيجة لتشاهد المزيد من النوع نفسه."),
+    ("See all results", "شاهد كل النتائج"),
+    ("Results vary from person to person.", "تختلف النتائج من شخص لآخر."),
+    ("Client results, scroll horizontally", "نتائج العملاء، مرّر أفقيًا"),
+    ("Pause results", "إيقاف النتائج مؤقتًا"),
+    ("Play results", "تشغيل النتائج"),
+]
+
+
+def results_cards():
+    """Homepage 'See the results.': one data file (content/results.json) drives the cards and their images."""
+    from PIL import Image
+    data = json.loads((ROOT / "content" / "results.json").read_text())["cards"]
+    gallery = (ROOT / "before-after.html").read_text(encoding="utf-8")
+    alts = dict(re.findall(r'<img src="(/assets/images/ba-[^"]+)" alt="([^"]*)"', gallery))
+    for en_, ar_ in RESULTS_TEXT:
+        pair(en_, ar_)
+    out_dir = ROOT / "assets" / "images" / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cards = []
+    for c in data:
+        src = ROOT / c["image"].lstrip("/")
+        name = Path(c["image"]).stem
+        jpg, webp = out_dir / f"{name}.jpg", out_dir / f"{name}.webp"
+        im = Image.open(src).convert("RGB")
+        W, H = im.size
+        x0, y0, x1, y1 = c.get("crop") or [0, 0, 1, 1]
+        im = im.crop((round(x0 * W), round(y0 * H), round(x1 * W), round(y1 * H)))
+        w, h = im.size
+        r = max(560 / w, 700 / h)
+        im = im.resize((round(w * r), round(h * r)), Image.LANCZOS)
+        left, top = (im.width - 560) // 2, (im.height - 700) // 2
+        im = im.crop((left, top, left + 560, top + 700))
+        im.save(jpg, quality=84, optimize=True, progressive=True)
+        im.save(webp, quality=80)
+        alt = alts.get(c["image"], c["caption"] + " before and after at Soie Clinics")
+        rel = f"/assets/images/results/{name}"
+        cards.append(
+            f'<a class="result-card" href="/before-after?cat={c["category"]}" data-before="{c["before"]}">'
+            f'<span class="result-card__photo"><picture><source type="image/webp" srcset="{rel}.webp" />'
+            f'<img src="{rel}.jpg" alt="{e(alt)}" width="560" height="700" loading="lazy" decoding="async" /></picture>'
+            f'<span class="result-card__cover" aria-hidden="true"></span></span>'
+            f'<span class="result-card__cap"><span>{e(c["caption"])}</span><span class="sig-chevron" aria-hidden="true"></span></span></a>')
+    return (
+        '<div class="results__head"><h2 class="sig-section-title results__title" id="results-title">See the results.</h2>'
+        '<p class="sig-section-copy results__lead">A few results from our clients. Tap one to see more like it.</p></div>'
+        '<div class="results__row" tabindex="0" aria-label="Client results, scroll horizontally">' + "".join(cards) + '</div>'
+        '<div class="results__progress"><div class="results__segs" aria-hidden="true"></div>'
+        '<button class="results__toggle" type="button" aria-pressed="false" aria-label="Pause results"></button></div>'
+        '<div class="results__actions"><a class="btn" href="/before-after">See all results</a>'
+        '<a class="btn btn--outline" href="/book" data-open-booking>Book appointment</a></div>'
+        '<p class="results__note">Results vary from person to person.</p>')
+
+
 def visit_branches():
     cards = []
     for b in SITE["branches"]:
@@ -673,6 +729,12 @@ def home_marquee_and_care():
     if "<!--GEN:marquee-->" not in html:
         html = re.sub(r'(<div class="sig-hero-foot[^"]*">.*?</div>)', r'\1\n<!--GEN:marquee--><!--/GEN:marquee-->', html, count=1, flags=re.S)
     html = replace_region(html, "marquee", strip)
+    # results section between the devices and the reviews
+    if "<!--GEN:results-->" not in html:
+        html = html.replace('<section class="section testimonials sig-reviews" id="testimonials">',
+                            '<section class="results" id="results" aria-labelledby="results-title"><!--GEN:results--><!--/GEN:results--></section>\n'
+                            '<section class="section testimonials sig-reviews" id="testimonials">', 1)
+    html = replace_region(html, "results", results_cards())
     # the care section is generated so EN and AR share one template (rows, chips, thread)
     if "<!--GEN:care-->" not in html:
         html = re.sub(r'(<section class="sig-care[^"]*" id="care" aria-labelledby="care-title">).*?(</section>)',
