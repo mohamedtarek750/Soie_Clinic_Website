@@ -60,6 +60,7 @@
   var GROUPS = '.ticks, .device-grid, .blog-list, .feat-grid, .cat-grid, .services__grid, .mini-steps, .branches, .svc__aside';
   function groups() {
     $$(GROUPS).forEach(function (g) {
+      if (g.closest('#technology')) return; // techMotion owns the home devices strip
       var kids = Array.prototype.filter.call(g.children, function (c) { return c.nodeType === 1; });
       kids.forEach(function (c, i) {
         if (!c.hasAttribute('data-reveal')) c.setAttribute('data-reveal', '');
@@ -71,6 +72,7 @@
       if (!c.hasAttribute('data-reveal-delay')) c.setAttribute('data-reveal-delay', String(Array.prototype.indexOf.call(c.parentNode.children, c) % 8));
     });
     $$('.device-card__image, .about__media, .branch-map, .m-care-media').forEach(function (el) {
+      if (el.closest('#technology')) return;
       el.classList.add('m-img');
       if (!el.hasAttribute('data-reveal') && !el.closest('[data-reveal]')) el.setAttribute('data-reveal', '');
     });
@@ -205,6 +207,159 @@
       }, 2300);
     });
     whenLive(sec, 0, function (v) { live = v; run(); });
+  }
+
+  /* ---------------------------------------------------------------- 2c devices: entrance, focus strip, hint, auto-advance
+     Up to 780px the grid is a snap strip: scroll position drives card focus,
+     image drift and the dashes; it hints once and then glides on its own until
+     the visitor touches it. From 781px only the entrance runs. Only the strip
+     container ever scrolls. */
+  function techMotion() {
+    var sec = $('#technology');
+    var strip = sec ? $('.device-grid', sec) : null;
+    if (!strip) return;
+    var cards = $$('.device-card', strip);
+    var imgs = cards.map(function (c) { return $('.device-card__image img', c); });
+    var dashes = $$('.device-dashes i', sec);
+    var small = window.matchMedia ? window.matchMedia('(max-width: 780px)') : { matches: false };
+    var dir = rtl ? -1 : 1;
+    var OUT = function (x) { return 1 - Math.pow(1 - x, 4); };
+    var INOUT = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+    // heading words in masks (text stays one readable heading)
+    var h = $('.sig-section-title', sec);
+    if (h && !reduce && IO) {
+      var words = h.textContent.trim().split(/\s+/);
+      h.innerHTML = words.map(function (w, i) {
+        return '<span class="t-words"><span style="--wi:' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>';
+      }).join(' ');
+    }
+    cards.forEach(function (c, i) { c.style.setProperty('--ci', i); });
+
+    /* ---- strip geometry */
+    function pos() { return Math.abs(strip.scrollLeft); }
+    function maxPos() { return Math.max(0, strip.scrollWidth - strip.clientWidth); }
+    function snaps() {
+      var pad = parseFloat(getComputedStyle(strip).scrollPaddingInlineStart || getComputedStyle(strip).paddingLeft) || 0;
+      var sr = strip.getBoundingClientRect(), m = maxPos(), p = pos();
+      return cards.map(function (c) {
+        var r = c.getBoundingClientRect();
+        var off = rtl ? (sr.right - pad) - r.right : r.left - (sr.left + pad);
+        return Math.max(0, Math.min(m, p + off));
+      });
+    }
+    function progress(s) {
+      var p = pos();
+      if (p <= s[0]) return 0;
+      for (var k = 0; k < s.length - 1; k++) {
+        if (p <= s[k + 1]) return k + (s[k + 1] - s[k] ? (p - s[k]) / (s[k + 1] - s[k]) : 1);
+      }
+      return s.length - 1;
+    }
+    function setPos(v) { strip.scrollLeft = v * dir; }
+
+    /* ---- scroll-linked focus (rAF-throttled) */
+    var ticking = false, restTimer = null, cache = null;
+    function paint() {
+      ticking = false;
+      if (!small.matches) { cards.forEach(function (c, i) { c.style.removeProperty('--o'); c.style.removeProperty('--s'); imgs[i] && imgs[i].style.removeProperty('--dx'); c.classList.remove('is-rest'); }); return; }
+      cache = cache || snaps();
+      var p = progress(cache);
+      cards.forEach(function (c, i) {
+        var f = 1 - Math.min(1, Math.abs(i - p));
+        if (!reduce) {
+          c.style.setProperty('--s', (0.94 + 0.06 * f).toFixed(4));
+          c.style.setProperty('--o', (0.7 + 0.3 * f).toFixed(4));
+          var dx = Math.max(-10, Math.min(10, (i - p) * 10)) * dir;
+          if (imgs[i]) imgs[i].style.setProperty('--dx', dx.toFixed(2) + 'px');
+          if (f < 0.98) c.classList.remove('is-rest');
+        }
+        if (dashes[i]) {
+          dashes[i].style.setProperty('--w', (10 + 20 * f).toFixed(2) + 'px');
+          dashes[i].style.setProperty('--a', (0.22 + 0.78 * f).toFixed(3));
+        }
+      });
+      clearTimeout(restTimer);
+      if (!reduce) restTimer = setTimeout(function () {
+        var k = Math.round(progress(snaps()));
+        cards.forEach(function (c, i) { c.classList.toggle('is-rest', i === k && sec.classList.contains('t-done')); });
+      }, 180);
+    }
+    function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    strip.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', function () { cache = null; schedule(); });
+    if (small.addEventListener) small.addEventListener('change', function () { cache = null; schedule(); });
+    schedule();
+
+    // a swipe must not open the card it started on
+    var downX = null, downPos = 0;
+    strip.addEventListener('pointerdown', function (e) { downX = e.clientX; downPos = pos(); }, { passive: true });
+    strip.addEventListener('click', function (e) {
+      if (downX !== null && (Math.abs(e.clientX - downX) > 8 || Math.abs(pos() - downPos) > 8)) e.preventDefault();
+      downX = null;
+    }, true);
+
+    if (reduce || !IO) { sec.classList.add('t-done'); return; }
+
+    /* ---- glides (hint and auto-advance) */
+    var glideRaf = 0;
+    function glide(from, to, ms, done) {
+      cancelAnimationFrame(glideRaf);
+      strip.style.scrollSnapType = 'none';
+      var t0 = performance.now();
+      (function step(now) {
+        var x = Math.min(1, (now - t0) / ms);
+        setPos(from + (to - from) * INOUT(x));
+        if (x < 1) glideRaf = requestAnimationFrame(step);
+        else { glideRaf = 0; strip.style.scrollSnapType = ''; if (done) done(); }
+      })(t0);
+    }
+    function stopGlide() { if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; strip.style.scrollSnapType = ''; } }
+
+    var touched = false, live = false, hover = false, focusIn = false, lastTouch = 0, autoOn = false, nextAt = 0, timer = null;
+    var hinted = false;
+    function tick() {
+      clearTimeout(timer);
+      if (!autoOn || !small.matches) return;
+      var now = Date.now();
+      if (!live || hover || focusIn) { nextAt = Math.max(nextAt, now + (live ? 10000 : 5000)); timer = setTimeout(tick, 1000); return; }
+      if (now < nextAt) { timer = setTimeout(tick, nextAt - now); return; }
+      var s = snaps(), k = Math.round(progress(s));
+      glide(pos(), k >= s.length - 1 ? s[0] : s[k + 1], 900);
+      nextAt = now + 5000;
+      timer = setTimeout(tick, 5000);
+    }
+    function interact() {
+      touched = true; lastTouch = Date.now(); stopGlide();
+      if (hinted) autoOn = true;
+      nextAt = lastTouch + 10000;
+      if (autoOn) tick();
+    }
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (e) { strip.addEventListener(e, interact, { passive: true }); });
+    strip.addEventListener('mouseenter', function () { hover = true; interact(); });
+    strip.addEventListener('mouseleave', function () { hover = false; lastTouch = Date.now(); nextAt = lastTouch + 10000; if (autoOn) tick(); });
+    strip.addEventListener('focusin', function () { focusIn = true; interact(); });
+    strip.addEventListener('focusout', function (e) { if (!strip.contains(e.relatedTarget)) { focusIn = false; lastTouch = Date.now(); nextAt = lastTouch + 10000; if (autoOn) tick(); } });
+    whenLive(sec, 0.3, function (v) { live = v; if (!v) stopGlide(); if (autoOn) tick(); });
+
+    /* ---- entrance, then hint, then auto-advance */
+    sec.classList.add('t-anim');
+    once(sec, 0.3, function () {
+      sec.classList.add('is-in');
+      setTimeout(function () { sec.classList.add('t-done'); schedule(); }, 2900);
+      setTimeout(function () {
+        hinted = true;
+        var startAuto = function (delay) { autoOn = true; nextAt = Math.max(nextAt, Date.now() + delay); tick(); };
+        if (touched || !small.matches || !live) { startAuto(touched ? 10000 : 4000); return; }
+        var s = snaps(), base = pos(), k = Math.round(progress(s));
+        var to = Math.min(maxPos(), base + 52);
+        if (k >= s.length - 1) to = Math.max(0, base - 52);
+        glide(base, to, 600, function () {
+          if (touched) return;
+          glide(to, base, 600, function () { startAuto(4000); });
+        });
+      }, 2900);
+    });
   }
 
   /* ---------------------------------------------------------------- 2d results: silk unveil + segment-driven advance
@@ -582,7 +737,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careMotion, resultsMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, techMotion, resultsMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

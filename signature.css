@@ -885,3 +885,53 @@ html[dir="rtl"] .results__toggle[aria-pressed="true"]::before { border-width: 5p
 .results.r-anim.is-in [data-before="left"] .result-card__cover { transform: translateX(101%); }
 .results.r-anim.is-in [data-before="right"] .result-card__cover { transform: translateX(-101%); }
 @media (prefers-reduced-motion: reduce) { .results__toggle { display: none; } .results__segs .is-active i { animation: none; } }
+
+/* ================================================================ HOME 'Meet our devices.' motion
+   Hidden starting states only under .t-anim (added by motion.js techMotion when
+   motion is allowed). Card scale/opacity, image drift and dash widths come from
+   custom properties the strip sets while it scrolls (max-width 780px only). */
+.sig-technology { --t-out: cubic-bezier(.25, 1, .5, 1); --t-io: cubic-bezier(.65, 0, .35, 1); }
+.device-card[href*="finexel"] .device-card__image img { object-fit: cover; object-position: 50% 30%; }
+.sig-technology .device-card { opacity: var(--o, 1); scale: var(--s, 1); }
+.sig-technology .device-card__image img { --base: 1; scale: calc(var(--base) + var(--settle, 0)); translate: var(--dx, 0) 0; }
+.device-dashes { display: none; }
+@media (max-width: 780px) {
+  .sig-technology .device-grid { scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
+  .sig-technology .device-grid > .device-card { flex-direction: column; scroll-snap-align: start; }
+  .sig-technology .device-card__image { aspect-ratio: 1 / 1; height: auto; min-height: 0; flex: none; padding: 0; }
+  .sig-technology .device-card:not([href*="indiba"]) .device-card__image img { --base: 1.08; }
+  .js .sig-technology .device-dashes { display: flex; gap: 6px; margin-top: 20px; height: 2px; }
+  .device-dashes i { display: block; height: 2px; width: var(--w, 10px); opacity: var(--a, .22); background: var(--ink); border-radius: 2px; }
+  .device-dashes i:first-child { --w: 30px; --a: 1; }
+  .sig-technology .device-dashes + .device-catalogue-link { margin-top: 20px; }
+  .sig-technology .device-card.is-rest .device-card__image img { transform: scale(1.05); transition: transform 4s var(--t-out); }
+  .sig-technology .device-card__image img { transition: transform .6s var(--t-out); }
+}
+/* entrance */
+.t-words { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.t-words > span { display: inline-block; }
+.t-anim .t-words > span { transform: translateY(112%); }
+.t-anim .sig-eyebrow, .t-anim .sig-tech-head .sig-section-copy { opacity: 0; transform: translateY(16px); }
+.t-anim .device-card { opacity: 0; translate: calc(70px * var(--t-dir, 1)) 0; }
+html[dir="rtl"] .t-anim .device-card { --t-dir: -1; }
+.t-anim .device-card__image { clip-path: inset(100% 0 0 0); }
+.t-anim .device-card__image img { --settle: .14; }
+.t-anim .device-dashes, .t-anim .device-catalogue-link { opacity: 0; }
+.t-anim.is-in .t-words > span { transform: none; transition: transform .95s var(--t-out) calc(.35s + var(--wi, 0) * 70ms); }
+.t-anim.is-in .sig-eyebrow { opacity: 1; transform: none; transition: opacity .8s var(--t-out) .35s, transform .8s var(--t-out) .35s; }
+.t-anim.is-in .sig-tech-head .sig-section-copy { opacity: 1; transform: none; transition: opacity .8s var(--t-out) .9s, transform .8s var(--t-out) .9s; }
+.t-anim.is-in .device-card { opacity: var(--o, 1); translate: 0 0; transition: opacity .9s var(--t-out) calc(1.15s + var(--ci, 0) * .14s), translate .9s var(--t-out) calc(1.15s + var(--ci, 0) * .14s), transform 600ms var(--m-ease); }
+.t-anim.is-in .device-card__image { clip-path: inset(0 0 0 0); transition: clip-path 1s var(--t-io) calc(1.3s + var(--ci, 0) * .14s); }
+.t-anim.is-in .device-card__image img { --settle: 0; transition: scale 1.6s var(--t-out) calc(1.3s + var(--ci, 0) * .14s), transform .6s var(--t-out); }
+.t-anim.is-in .device-dashes, .t-anim.is-in .device-catalogue-link { opacity: 1; transition: opacity .8s var(--t-out) 2s; }
+/* after the entrance: scroll-linked values apply at once */
+.t-anim.t-done .device-card { transition: transform 600ms var(--m-ease); }
+.t-anim.t-done .device-card__image img { transition: transform .6s var(--t-out); }
+@media (max-width: 780px) {
+  .t-anim.t-done .device-card.is-rest .device-card__image img { transition: transform 4s var(--t-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-technology .device-card { opacity: 1; scale: 1; }
+  .sig-technology .device-card__image img { --base: 1 !important; translate: none; transform: none !important; }
+}
+@media (min-width: 781px) { .sig-technology .device-card__image { height: 240px; } /* desktop grid kept as it was */ }
