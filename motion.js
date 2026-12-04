@@ -880,6 +880,47 @@
     });
   }
 
+  /* ---------------------------------------------------------------- 3c visit us page
+     Markup: tools/build.py contact_page. The header animates on load in CSS.
+     Here: the maps load only as their card nears the viewport, and once-only
+     scroll reveals (88% of the viewport). Nothing moves on its own. */
+  function visitPage() {
+    var cards = $$('.vu-card');
+    if (!cards.length) return;
+
+    /* ---- maps: load the embed shortly before the card is on screen */
+    function load(card) {
+      var f = $('.vu-map iframe', card);
+      if (f && !f.src && f.getAttribute('data-src')) f.src = f.getAttribute('data-src');
+    }
+    if (IO) {
+      var mo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { load(e.target); mo.unobserve(e.target); } });
+      }, { rootMargin: '300px 0px 300px 0px' });
+      cards.forEach(function (c) { mo.observe(c); });
+    } else {
+      cards.forEach(load);
+    }
+
+    /* ---- reveals */
+    if (!IO || reduce) return;
+    root.classList.add('vu-io');
+    cards.forEach(function (c) { $$('[data-ci]', c).forEach(function (el, k) { el.style.setProperty('--i', k); }); });
+    var io = new IntersectionObserver(function (es) {
+      var n = { rise: 0, card: 0, row: 0 };
+      es.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; })
+        .forEach(function (e) {
+          var el = e.target, kind = el.getAttribute('data-v');
+          var step = kind === 'rise' ? 90 : kind === 'card' ? 120 : kind === 'row' ? 60 : 0;
+          el.style.setProperty('--d', (n[kind]++ * step) + 'ms');
+          el.classList.add('v-in');
+          io.unobserve(el);
+        });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    $$('[data-v]').forEach(function (el) { io.observe(el); });
+  }
+
   /* ---------------------------------------------------------------- 4 service pages */
   function steps() {
     $$('.mini-steps').forEach(function (ol) {
@@ -1003,7 +1044,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, servicesPage, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, servicesPage, visitPage, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

@@ -497,6 +497,7 @@ def edit_existing():
             p.write_text(html, encoding="utf-8")
     services_page()
     about_page()
+    contact_page()
     home_reviews()
 
 
@@ -654,6 +655,144 @@ def about_branch_cards():
                      f'<a class="btn" href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>'
                      f'<a class="btn btn--outline" href="{maps}" target="_blank" rel="noopener noreferrer">Open map</a></div></article>')
     return '<div class="visit-cards ab-cards">' + "".join(cards) + "</div>"
+
+
+VU_TEXT = [
+    ("Our branches", "فروعنا"),
+    ("Get directions", "احصل على الاتجاهات"),
+    ("Call", "اتصال"),
+    ("WhatsApp", "واتساب"),
+    ("Treatments at this branch", "العلاجات المتاحة في هذا الفرع"),
+    ("Today", "اليوم"),
+    ("Saturday to Thursday", "من السبت إلى الخميس"),
+    ("Friday", "الجمعة"),
+    ("10 AM to 11 PM", "من 10 صباحًا حتى 11 مساءً"),
+    ("12 PM to 10 PM", "من 12 ظهرًا حتى 10 مساءً"),
+    ("Instagram", "إنستجرام"),
+    ("Facebook", "فيسبوك"),
+]
+# which sentence of the branch page's directions text is the short access line
+VU_ACCESS = {"new-cairo": 0, "mohandessin": 1}
+VU_PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" '
+          'stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>')
+VU_SOCIAL = [
+    ("Instagram", "https://www.instagram.com/soieclinic",
+     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>'),
+    ("Facebook", "https://www.facebook.com/share/1LuwqRbLPB/?mibextid=wwXIfr",
+     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2V5h-2c-2.2 0-3.5 1.3-3.5 3.6V11H8v3h2.5v7h3v-7H16l.5-3h-3V9c0-.7.3-1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'),
+]
+
+
+def branch_maps(b):
+    """(search query used by the branch page's 'Open in Google Maps' link, embed query of its map)."""
+    addr = f"{b['street_en']}, {b['locality_en']}"
+    query = f"{H.escape(addr.replace(' ', '+'))}+Egypt"
+    embed_q = (f"{b['lat']},{b['lng']}" if b["lat"] else f"{addr}, Egypt").replace(" ", "+")
+    return query, embed_q
+
+
+def vu_sentences(text):
+    return [s if s.endswith(".") else s + "." for s in re.split(r"(?<=\.)\s+", text.strip()) if s]
+
+
+def contact_branch_card(b, k):
+    name = b["name_en"]
+    short = b.get("name_short_en", name)
+    query, embed_q = branch_maps(b)
+    dest = b["maps_url"] or f"https://www.google.com/maps/dir/?api=1&amp;destination={query}"
+    i = VU_ACCESS.get(b["id"], 0)
+    access_en, access_ar = vu_sentences(b["directions_en"])[i], vu_sentences(b["directions_ar"])[i]
+    pair(access_en, access_ar)
+    pair(b["street_en"], b["street_ar"]); pair(b["locality_en"], b["locality_ar"]); pair(name, b["name_ar"])
+    lab = {
+        "map": (f"Map of the {short} branch", f"خريطة فرع {b['name_ar']}"),
+        "maplink": (f"Get directions to the {short} branch on Google Maps", f"احصل على الاتجاهات إلى فرع {b['name_ar']} على خرائط جوجل"),
+        "dir": (f"Get directions to the {short} branch", f"احصل على الاتجاهات إلى فرع {b['name_ar']}"),
+        "wa": (f"WhatsApp the {short} branch", f"راسل فرع {b['name_ar']} على واتساب"),
+        "call": (f"Call the {short} branch", f"اتصل بفرع {b['name_ar']}"),
+        "tr": (f"Treatments at the {short} branch", f"العلاجات المتاحة في فرع {b['name_ar']}"),
+    }
+    for en_, ar_ in lab.values():
+        pair(en_, ar_)
+    L = {k_: e(v[0]) for k_, v in lab.items()}
+    src = f"https://www.google.com/maps?q={embed_q}&amp;output=embed"
+    return f'''<article class="vu-card" data-v="card" aria-labelledby="vu-b{k}">
+<a class="vu-map" href="{dest}" target="_blank" rel="noopener noreferrer" aria-label="{L["maplink"]}" data-ci>
+<iframe title="{L["map"]}" data-src="{src}" tabindex="-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<span class="vu-map__cover" aria-hidden="true"></span>
+<span class="vu-chip" aria-hidden="true">{VU_PIN}<span>{e(short)}</span></span></a>
+<h3 class="vu-card__name" id="vu-b{k}" data-ci>{e(name)}</h3>
+<p class="vu-card__addr" data-ci><span>{e(b["street_en"])}</span> <span>{e(b["locality_en"])}</span></p>
+<p class="vu-card__access" data-ci>{e(access_en)}</p>
+<a class="btn vu-card__dir" href="{dest}" target="_blank" rel="noopener noreferrer" aria-label="{L["dir"]}" data-ci>Get directions</a>
+<div class="vu-card__pair" data-ci><a class="btn btn--outline" href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer" aria-label="{L["wa"]}">WhatsApp</a>
+<a class="btn btn--outline" href="tel:{b["phone"]}" aria-label="{L["call"]}">Call</a></div>
+<p class="vu-card__more" data-ci><a class="sig-text-link" href="/branches/{b["id"]}" aria-label="{L["tr"]}">Treatments at this branch</a></p>
+</article>'''
+
+
+def contact_page():
+    """Visit us page: hero (status pill, photo cover), branch cards, two-row hours, follow rows, closing band."""
+    path = ROOT / "contact.html"
+    html = path.read_text(encoding="utf-8")
+    for en_, ar_ in VU_TEXT:
+        pair(en_, ar_)
+    # ---- hero text
+    if "<!--GEN:contact-hero-->" not in html:
+        a_ = html.index('<nav class="crumbs"', html.index('<section class="page-hero'))
+        b_ = html.index("</div>", html.index('class="page-hero__lede"'))
+        html = html[:a_] + "<!--GEN:contact-hero--><!--/GEN:contact-hero-->\n      " + html[b_:]
+    hero = ('<nav class="crumbs svc-in svc-in--1" aria-label="Breadcrumb"><a href="/">Home</a> <span class="crumbs__sep">·</span> <span>Contact</span></nav>'
+            '<h1 class="page-hero__title vu-h1"><span class="svc-l"><span>Visit</span></span> '
+            '<span class="svc-l"><span>us at <em>Soie</em>.</span></span></h1>'
+            '<p class="page-hero__lede svc-in svc-in--3">Find us in New Cairo and Mohandessin (Mohandseen), seven days a week. '
+            'Message your preferred branch for directions or help with booking.</p>'
+            f'<div class="vu-pill svc-in vu-in--4" id="openStatus" aria-live="polite" data-detail data-schedule="{about_schedule()}">'
+            '<span class="vu-pill__dot" aria-hidden="true"></span><span id="openStatusText" data-i18n-live>Open 7 days a week</span></div>')
+    html = replace_region(html, "contact-hero", hero)
+    if 'class="vu-cover"' not in html:
+        html = html.replace('decoding="async" fetchpriority="high" />\n        </picture>',
+                            'decoding="async" fetchpriority="high" />\n        </picture><span class="vu-cover" aria-hidden="true"></span>', 1)
+    # ---- body
+    if "<!--GEN:contact-body-->" not in html:
+        a_ = html.index('<section class="section contact"')
+        b_ = html.index('<section class="section cta-band">')
+        html = html[:a_] + "<!--GEN:contact-body--><!--/GEN:contact-body-->\n\n    " + html[b_:]
+    cards = "\n".join(contact_branch_card(b, k + 1) for k, b in enumerate(SITE["branches"]))
+    rows = [("6,0,1,2,3,4", "Saturday to Thursday", "10 AM to 11 PM"), ("5", "Friday", "12 PM to 10 PM")]
+    hrows = "".join(
+        f'<li class="vu-hrow" data-v="row" data-days="{d}"><span class="vu-hl" aria-hidden="true"></span>'
+        f'<span class="vu-hrow__day"><span class="vu-t">{e(day)}</span><span class="vu-today">Today</span></span>'
+        f'<span class="vu-hrow__time vu-t">{e(tm)}</span></li>' for d, day, tm in rows)
+    social = "".join(
+        f'<li class="vu-frow" data-v="row"><a href="{href}" target="_blank" rel="noopener noreferrer">'
+        f'<span class="vu-frow__name vu-t">{ico}<span>{name}</span></span><span class="sig-chevron vu-t" aria-hidden="true"></span></a></li>'
+        for name, href, ico in VU_SOCIAL)
+    body = f'''<section class="vu-branches" aria-labelledby="vu-branches-title"><div class="vu-wrap">
+<h2 class="vu-h2" id="vu-branches-title" data-v="rise">Our branches</h2>
+<div class="vu-cards">
+{cards}
+</div></div></section>
+
+<section class="vu-hours" id="hours" aria-labelledby="vu-hours-title"><div class="vu-wrap vu-hours__grid">
+<div class="vu-hours__intro">
+<h2 class="vu-h2" id="vu-hours-title" data-v="rise">We're here<br />when you need us.</h2>
+<p class="vu-hours__note" data-v="rise">Both branches are open every day. You can visit without an appointment, but booking ahead helps us arrange a time that suits you.</p>
+</div>
+<div class="vu-hours__side"><ul class="vu-hrows">{hrows}</ul>
+<p class="vu-hours__cta" data-v="rise"><a class="btn" href="/book">Reserve your slot</a></p></div>
+</div></section>
+
+<section class="vu-follow" aria-labelledby="vu-follow-title"><div class="vu-wrap">
+<h2 class="vu-h2 vu-follow__title" id="vu-follow-title" data-v="rise">Follow Soie Clinics</h2>
+<ul class="vu-frows">{social}</ul>
+</div></section>'''
+    html = replace_region(html, "contact-body", body)
+    # closing band: same wording, on the still silk image
+    html = html.replace('<section class="section cta-band">', '<section class="section cta-band vu-close">', 1)
+    html = re.sub(r'(<section class="section cta-band vu-close">.*?</section>)',
+                  lambda m: m.group(1).replace(" data-reveal>", ' data-v="rise">'), html, count=1, flags=re.S)
+    path.write_text(html, encoding="utf-8")
 
 
 def about_schedule():
@@ -1410,7 +1549,7 @@ def apply_header(html, url):
         cls = "page-hero page-hero--silk" + (" page-hero--compact" if url == "/book" else "")
     else:
         sec = sec.replace('sizes="(max-width: 780px) 90vw, 40vw"', 'sizes="(max-width: 780px) 100vw, 50vw"')
-        cls = "page-hero page-hero--photo"
+        cls = "page-hero page-hero--photo" + (" vu-hero" if url == "/contact" else "")
     sec = re.sub(r'^<section class="page-hero[^"]*">', f'<section class="{cls}">', sec)
     return html[:m.start()] + sec + html[end:]
 

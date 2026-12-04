@@ -736,7 +736,7 @@
      matches whatever hours are shown (no duplicated data to keep in sync).
      ===================================================================== */
   function initHours() {
-    var rows = $$('.hours__row');
+    var rows = $$('.hours__row, [data-days]');
     var statusEl = $('#openStatus');
     var textEl = $('#openStatusText');
     // the About page carries its schedule as data-schedule="0,1,2=10:00 AM to 11:00 PM;5=..." instead of a table
@@ -756,22 +756,30 @@
     var todayRow = null;
 
     rows.forEach(function (row) {
-      var d = parseInt(row.getAttribute('data-day'), 10);
-      var isToday = d === today;
+      // a row covers one day (data-day) or several (data-days="6,0,1")
+      var days = (row.getAttribute('data-days') || row.getAttribute('data-day') || '').split(',');
+      var isToday = days.indexOf(String(today)) !== -1;
       row.classList.toggle('is-today', isToday);
       if (isToday) todayRow = row;
     });
-    if (!todayRow && schedule) {
-      schedule.split(';').forEach(function (part) {
+    // opening hours of any day from data-schedule ("0,1,2=10:00 AM to 11:00 PM;5=...")
+    function scheduleFor(day) {
+      var found = null;
+      (schedule || '').split(';').forEach(function (part) {
         var kv = part.split('=');
-        if (kv.length === 2 && kv[0].split(',').indexOf(String(today)) !== -1) {
-          todayRow = document.createElement('div');
-          var tEl = document.createElement('span');
-          tEl.className = 'hours__time';
-          tEl.setAttribute('data-hours', kv[1]);
-          todayRow.appendChild(tEl);
-        }
+        if (kv.length === 2 && kv[0].split(',').indexOf(String(day)) !== -1) found = kv[1];
       });
+      return found;
+    }
+    if (schedule && (!todayRow || !$('.hours__time', todayRow))) {
+      var todays = scheduleFor(today);
+      if (todays) {
+        todayRow = document.createElement('div');
+        var tEl = document.createElement('span');
+        tEl.className = 'hours__time';
+        tEl.setAttribute('data-hours', todays);
+        todayRow.appendChild(tEl);
+      }
     }
 
     if (!statusEl || !textEl) return;
@@ -786,7 +794,7 @@
       return h * 60 + min;
     }
 
-    var open = false, opensAt = null;
+    var open = false, opensAt = null, closesAt = null;
     if (todayRow) {
       var timeEl = $('.hours__time', todayRow);
       if (timeEl) {
@@ -796,13 +804,33 @@
           var end = parseTime(parts[1]);
           if (start !== null && end !== null) {
             open = mins >= start && mins < end;
-            opensAt = start;
+            opensAt = start; closesAt = end;
           }
         }
       }
     }
 
+    function clock(m) {
+      var h = Math.floor(m / 60) % 24, mm = m % 60, hh = h % 12 || 12;
+      return displayTime(hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + (h >= 12 ? 'PM' : 'AM'));
+    }
     statusEl.classList.remove('is-open', 'is-closed');
+    // Visit us page (data-detail): "Open now · until 11:00 PM" / "Closed now · opens at 10:00 AM"
+    if (statusEl.hasAttribute('data-detail') && schedule) {
+      if (open) {
+        statusEl.classList.add('is-open');
+        textEl.textContent = t('Open now · until {time}', { time: clock(closesAt) });
+        return;
+      }
+      var next = opensAt !== null && mins < opensAt ? opensAt : null;
+      if (next === null) {
+        var tomorrow = scheduleFor((today + 1) % 7);
+        next = tomorrow ? parseTime(tomorrow.split(/\s+to\s+/)[0]) : null;
+      }
+      statusEl.classList.add('is-closed');
+      textEl.textContent = next !== null ? t('Closed now · opens at {time}', { time: clock(next) }) : t('Closed now');
+      return;
+    }
     if (open) {
       statusEl.classList.add('is-open');
       textEl.textContent = t('Open now');

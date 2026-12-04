@@ -790,6 +790,8 @@ window.SoieArabic = {
   "Open now": "مفتوح الآن",
   "Closed now": "مغلق الآن",
   "Closed · opens {time}": "مغلق · يفتح الساعة {time}",
+  "Open now · until {time}": "مفتوح الآن · حتى {time}",
+  "Closed now · opens at {time}": "مغلق الآن · يفتح الساعة {time}",
   "No times are left today. Please choose another date.": "لا توجد مواعيد متبقية اليوم. اختر تاريخًا آخر.",
   "Enter your full name.": "أدخل اسمك بالكامل.",
   "Enter your full name, at least two characters.": "أدخل اسمك بالكامل، حرفين على الأقل.",
