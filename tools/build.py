@@ -1685,6 +1685,30 @@ def llms(pages):
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+ASSET_REF = re.compile(r'((?:href|src)=")(/[\w\-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
+
+
+def version_assets():
+    """Add ?v=<content hash> to every same-site CSS and JS reference, so browsers can
+    cache those files for a year (vercel.json) and still get each new deploy at once."""
+    import hashlib
+    cache = {}
+    def ver(m):
+        f = ROOT / m.group(2).lstrip("/")
+        if not f.exists():
+            return m.group(0)
+        if f not in cache:
+            cache[f] = hashlib.sha1(f.read_bytes()).hexdigest()[:10]
+        return f"{m.group(1)}{m.group(2)}?v={cache[f]}{m.group(3)}"
+    for h in ROOT.rglob("*.html"):
+        if any(part in ("node_modules", "docs", "tests", ".git") for part in h.relative_to(ROOT).parts):
+            continue
+        t = h.read_text(encoding="utf-8")
+        n = ASSET_REF.sub(ver, t)
+        if n != t:
+            h.write_text(n, encoding="utf-8")
+
+
 def main():
     build_dictionary_file()
     for slug, c in CONTENT.items():
@@ -1714,6 +1738,7 @@ def main():
         ar.parent.mkdir(parents=True, exist_ok=True)
         ar.write_text(finalize(url, info, en_html, "ar"), encoding="utf-8")
     build_dictionary_file()
+    version_assets()
     sitemap(pages)
     llms(pages)
     report = ROOT / "content" / "missing-translations.txt"
