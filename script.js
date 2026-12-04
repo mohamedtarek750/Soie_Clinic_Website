@@ -103,9 +103,21 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    /* mobile burger */
+    /* mobile burger
+       Locking the page while the menu is open can move the scroll position, so
+       the position is kept on open and put back, without animation, on close. */
+    var menuY = null;
+    function restoreY() {
+      if (menuY === null) return;
+      var y = menuY; menuY = null;
+      if (Math.abs(window.scrollY - y) > 1) {
+        try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
+      }
+    }
     function closeMenu() {
+      var wasOpen = document.body.classList.contains('menu-open');
       document.body.classList.remove('menu-open');
+      if (wasOpen) restoreY();
       if (burger) {
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', t('Open menu'));
@@ -114,7 +126,9 @@
       onScroll(); // restore dark-hero logo state
     }
     function toggleMenu() {
+      if (!document.body.classList.contains('menu-open')) menuY = window.scrollY;
       var open = document.body.classList.toggle('menu-open');
+      if (!open) restoreY();
       if (burger) {
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
         burger.setAttribute('aria-label', t(open ? 'Close menu' : 'Open menu'));

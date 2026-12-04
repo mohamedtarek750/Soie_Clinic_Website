@@ -562,8 +562,8 @@ small, .reviewed, .info-card__text, .crumbs, .footer__bottom { font-size: 13.5px
    ===================================================================== */
 /* 4.1 hero: silk poster is a CSS background (LCP), video on top once playing */
 .hero-silk-section { position: relative; min-height: 640px; height: 100vh; height: 100svh; overflow: hidden;
-  background: #cfc6bd url("/assets/images/silk/silk-poster-mobile.jpg") center / cover no-repeat; color: var(--ink); isolation: isolate; }
-@media (min-width: 781px) { .hero-silk-section { background-image: url("/assets/images/silk/silk-poster-desktop.jpg"); } }
+  background: #cfc6bd url("/assets/images/silk/silk-hero-mobile.jpg") center / cover no-repeat; color: var(--ink); isolation: isolate; }
+@media (min-width: 781px) { .hero-silk-section { background-image: url("/assets/images/silk/silk-hero-desktop.jpg"); } }
 .hero-silk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0; transition: opacity 900ms var(--m-ease); }
 .hero-silk-section.is-playing .hero-silk { opacity: 1; }
 .hero-silk__inner { position: absolute; inset-inline: 0; top: 23%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 24px; }
@@ -728,8 +728,8 @@ a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
 .bk__form > .bk-progress { height: 2px !important; min-height: 0; padding: 0 !important; margin: 0 0 1.6rem !important; border: 0 !important; background: var(--card-line) !important; }
 /* contrast: noir stays on the reviews; a soft pearl veil keeps text on silk at 4.5:1 or better */
 main > section.section.sig-reviews { background: var(--noir) !important; }
-.hero-silk-section { background-image: radial-gradient(ellipse 75% 42% at 50% 46%, rgba(244,238,233,.62), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-poster-mobile.jpg"); }
-@media (min-width: 781px) { .hero-silk-section { background-image: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(244,238,233,.86), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-poster-desktop.jpg"); } }
+.hero-silk-section { background-image: radial-gradient(ellipse 75% 42% at 50% 46%, rgba(244,238,233,.62), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-hero-mobile.jpg"); }
+@media (min-width: 781px) { .hero-silk-section { background-image: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(244,238,233,.86), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-hero-desktop.jpg"); } }
 .hero-silk-veil { display: none; }
 .hero-silk__inner, .hero-silk__panel { z-index: 1; }
 .page-hero--silk { position: relative; isolation: isolate; }
@@ -783,17 +783,17 @@ html[dir="rtl"] .care-sheen i { background: linear-gradient(260deg, transparent 
 
 /* ---- animated mode (JS adds .care-anim only when motion is allowed) ---- */
 .care-anim .care-rule, .care-anim .care-list-rule, .care-anim .care-rowline { transform: scaleX(0); transition: transform .9s var(--c-out); }
-.care-anim .care-rule { transition-delay: .15s; }
-.care-anim .care-list-rule { transition-delay: 1.5s; }
+.care-anim .care-rule { transition-delay: .05s; }
+.care-anim .care-list-rule { transition-delay: .4s; }
 .care-anim .cw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
-.care-anim .cw > span { display: inline-block; transform: translateY(112%); transition: transform .95s var(--c-out); transition-delay: calc(.35s + var(--i) * 70ms); }
-.care-anim .care-copy { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--c-out) .95s, transform .8s var(--c-out) .95s; }
-.care-anim .care-all { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--c-out) 1.25s, transform .7s var(--c-out) 1.25s; }
-.care-anim .care-thread path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--c-io) 1.5s; }
-.care-anim .care-row { opacity: 0; transform: translateY(18px); transition: opacity .85s var(--c-out), transform .85s var(--c-out); }
-.care-anim .care-row:nth-child(2) { transition-delay: 1.70s; } .care-anim .care-row:nth-child(2) .care-rowline { transition-delay: 1.80s; }
-.care-anim .care-row:nth-child(3) { transition-delay: 1.84s; } .care-anim .care-row:nth-child(3) .care-rowline { transition-delay: 1.94s; }
-.care-anim .care-row:nth-child(4) { transition-delay: 1.98s; } .care-anim .care-row:nth-child(4) .care-rowline { transition-delay: 2.08s; }
+.care-anim .cw > span { display: inline-block; transform: translateY(112%); transition: transform .8s var(--c-out); transition-delay: calc(.05s + var(--i) * 50ms); }
+.care-anim .care-copy { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--c-out) .3s, transform .7s var(--c-out) .3s; }
+.care-anim .care-all { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--c-out) .45s, transform .6s var(--c-out) .45s; }
+.care-anim .care-thread path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--c-io) .45s; }
+.care-anim .care-row { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--c-out), transform .7s var(--c-out); }
+.care-anim .care-row:nth-child(2) { transition-delay: .50s; } .care-anim .care-row:nth-child(2) .care-rowline { transition-delay: .58s; }
+.care-anim .care-row:nth-child(3) { transition-delay: .60s; } .care-anim .care-row:nth-child(3) .care-rowline { transition-delay: .68s; }
+.care-anim .care-row:nth-child(4) { transition-delay: .70s; } .care-anim .care-row:nth-child(4) .care-rowline { transition-delay: .78s; }
 .care-anim.is-in :is(.care-rule, .care-list-rule, .care-rowline) { transform: scaleX(1); }
 .care-anim.is-in .cw > span, .care-anim.is-in .care-copy, .care-anim.is-in .care-all, .care-anim.is-in .care-row { opacity: 1; transform: none; }
 .care-anim.is-in .care-thread path { stroke-dashoffset: 0; }
@@ -1336,3 +1336,9 @@ html:not(.js) .vu-cover, html:not(.js) .vu-map__cover { display: none; }
 
 /* the page already ends with its own closing band */
 .footer--plain .signature-footer-cta { display: none; }
+
+/* menu open: page scrolling is locked, so a sticky header would scroll away with the page; pin it */
+body.menu-open .nav { position: fixed; top: 0; left: 0; right: 0; }
+
+/* reduced motion: the still frame only (motion.js also pauses the video) */
+@media (prefers-reduced-motion: reduce) { .hero-silk { display: none; } }

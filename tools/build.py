@@ -1641,8 +1641,8 @@ def preloads(url, lang):
             else "/assets/fonts/cormorant-garamond-latin.woff2")
     out = f'<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin />'
     if url == "/":
-        out += ('<link rel="preload" as="image" href="/assets/images/silk/silk-poster-mobile.jpg" media="(max-width: 780px)" fetchpriority="high" />'
-                '<link rel="preload" as="image" href="/assets/images/silk/silk-poster-desktop.jpg" media="(min-width: 781px)" fetchpriority="high" />')
+        out += ('<link rel="preload" as="image" href="/assets/images/silk/silk-hero-mobile.jpg" media="(max-width: 780px)" fetchpriority="high" />'
+                '<link rel="preload" as="image" href="/assets/images/silk/silk-hero-desktop.jpg" media="(min-width: 781px)" fetchpriority="high" />')
     return out
 
 

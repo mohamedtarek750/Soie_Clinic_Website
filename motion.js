@@ -92,16 +92,20 @@
       }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
     }
     var v = $('video.hero-silk', hero);
+    if (!v) return;
     var conn = navigator.connection || {};
-    if (!v || reduce || conn.saveData) return;
-    var wide = mq('(min-width: 781px)');
-    v.poster = v.getAttribute(wide ? 'data-poster-desktop' : 'data-poster-mobile');
+    if (reduce || conn.saveData) { v.pause(); v.removeAttribute('autoplay'); v.preload = 'none'; return; }
     v.muted = true;
-    v.src = v.getAttribute(wide ? 'data-src-desktop' : 'data-src-mobile');
-    v.addEventListener('playing', function () { hero.classList.add('is-playing'); });
-    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: poster stays */ }); }
-    if (!IO) { play(); return; }
-    whenLive(hero, 0.05, function (on) { if (on) play(); else v.pause(); });
+    function playing() { hero.classList.add('is-playing'); }
+    v.addEventListener('playing', playing);
+    if (!v.paused && v.readyState > 2) playing();
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the still frame stays */ }); }
+    play();
+    // back/forward navigation restores the page from memory with the video paused
+    var onScreen = true;
+    window.addEventListener('pageshow', function (e) { if (e.persisted && onScreen) play(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && onScreen) play(); });
+    if (IO) whenLive(hero, 0.05, function (on) { onScreen = on; if (on) play(); else v.pause(); });
   }
 
   /* ---------------------------------------------------------------- 2b treatments strip */
@@ -197,14 +201,14 @@
       r.addEventListener('touchend', release, { passive: true });
     });
 
-    once(sec, 0.3, function () {
+    once(sec, 0.12, function () {
       sec.classList.add('is-in');
       setTimeout(function () {
         sec.classList.add('care-ready');
         started = true;
         if (held) { activate(current, false); return; }
         run();
-      }, 2300);
+      }, 1100);
     });
     whenLive(sec, 0, function (v) { live = v; run(); });
   }
