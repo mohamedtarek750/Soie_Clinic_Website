@@ -491,126 +491,230 @@
     sync();
   }
 
-  /* ---------------------------------------------------------------- 2e reviews */
+  /* ---------------------------------------------------------------- 2e reviews: one at a time, line reveal, bar-driven advance
+     Markup: tools/build.py reviews_block. The bar's animationend drives every
+     automatic change, so the line and the review stay in step. */
   function reviews() {
-    var strip = $('#rvStrip');
-    if (!strip) return;
-    var cards = $$('.rv-card', strip);
-    var bar = $('.rv-progress');
-    var toggle = $('.rv-toggle');
-    if (!cards.length) return;
-    var timer = null, resumeTimer = null, live = false, userPaused = false, held = false, started = false, programmatic = 0;
+    var sec = $('#testimonials');
+    var stage = sec ? $('.rv2__stage', sec) : null;
+    if (!stage) return;
+    var items = $$('.rv-item', stage);
+    var n = items.length;
+    if (!n) return;
+    var bar = $('.rv2__bar', sec), count = $('.rv2__count', sec), live = $('.rv2__live', sec);
+    var toggle = $('.rv2__toggle', sec), prevB = $('.rv2__prev', sec), nextB = $('.rv2__next', sec);
+    var A = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    var canAnim = !reduce && IO && typeof Element.prototype.animate === 'function';
+    var cur = 0, busy = false;
 
-    function startEdge(el) { var r = el.getBoundingClientRect(); return rtl ? r.right : r.left; }
-    function current() {
-      var edge = startEdge(strip), best = 0, dist = Infinity;
-      cards.forEach(function (c, k) { var d = Math.abs(startEdge(c) - edge); if (d < dist) { dist = d; best = k; } });
-      return best;
+    function play(el, frames, o) {
+      if (!el || !canAnim) return null;
+      return el.animate(frames, { duration: o.d, delay: o.delay || 0, easing: o.e || A, fill: 'backwards' });
     }
-    function go(k, instant) {
-      var delta = startEdge(cards[k]) - startEdge(strip);
-      programmatic = Date.now();
-      strip.scrollBy({ left: delta, behavior: instant || reduce ? 'auto' : 'smooth' });
+
+    /* ---- split a quote into its rendered lines (visual only) */
+    function split(item) {
+      var p = $('.rv-item__quote p', item);
+      var old = $('.rv-lines', item);
+      if (old) old.parentNode.removeChild(old);
+      item.classList.remove('is-split');
+      try {
+        var text = p.textContent;
+        var words = text.split(/\s+/).filter(Boolean);
+        if (!words.length) throw new Error('empty');
+        // measure on an unclamped copy so every line is counted
+        var probe = p.cloneNode(false);
+        probe.style.cssText = 'display:block;-webkit-line-clamp:unset;position:absolute;visibility:hidden;inset-inline:0;top:0;';
+        probe.innerHTML = words.map(function (w) { return '<span>' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join(' ');
+        var q = $('.rv-item__quote', item);
+        q.style.position = 'relative';
+        q.appendChild(probe);
+        var lines = [], top = null;
+        $$('span', probe).forEach(function (s, k) {
+          var y = Math.round(s.offsetTop);
+          if (top === null || Math.abs(y - top) > 4) { lines.push([]); top = y; }
+          lines[lines.length - 1].push(words[k]);
+        });
+        q.removeChild(probe);
+        q.style.position = '';
+        if (!lines.length) throw new Error('no lines');
+        var box = document.createElement('span');
+        box.className = 'rv-lines';
+        box.setAttribute('aria-hidden', 'true');
+        lines.forEach(function (ws, k) {
+          var l = document.createElement('span');
+          l.className = 'rv-line' + (k >= 5 ? ' is-extra' : '');
+          var inner = document.createElement('span');
+          inner.textContent = ws.join(' ');
+          l.appendChild(inner);
+          box.appendChild(l);
+        });
+        q.appendChild(box);
+        item.classList.add('is-split');
+        item.classList.toggle('has-more', lines.length > 5);
+        item._split = true;
+      } catch (e) {
+        item._split = false;
+        var cs = p; // fallback: clamp the paragraph and detect overflow
+        item.classList.toggle('has-more', cs.scrollHeight > cs.clientHeight + 2);
+      }
+      item._w = stage.clientWidth;
     }
+    function ensure(item) { if (item._w !== stage.clientWidth) split(item); }
+
+    /* ---- reveal one review (entrance or change) */
+    function reveal(item, o) {
+      var stars = $$('.rv-item__stars span', item);
+      stars.forEach(function (s, k) {
+        play(s, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'none' }], { d: o.star, delay: o.at + o.starAt + k * o.starGap });
+      });
+      var lines = item._split ? $$('.rv-line:not(.is-extra) > span', item) : [];
+      var lastStart = o.at + o.lineAt;
+      if (lines.length) {
+        lines.forEach(function (l, k) {
+          play(l, [{ opacity: 0, transform: 'translateY(105%)' }, { opacity: 1, transform: 'none' }], { d: o.line, delay: o.at + o.lineAt + k * o.lineGap });
+        });
+        lastStart = o.at + o.lineAt + (lines.length - 1) * o.lineGap;
+      } else {
+        play($('.rv-item__quote', item), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { d: o.line, delay: o.at + o.lineAt });
+      }
+      [$('.rv-item__more', item), $('.rv-item__src', item)].forEach(function (el) {
+        play(el, [{ opacity: 0 }, { opacity: 1 }], { d: 500, delay: lastStart + o.tail });
+      });
+    }
+    var ENTRANCE = { at: 0, star: 350, starAt: 350, starGap: 90, line: 800, lineAt: 600, lineGap: 90, tail: 250 };
+    var CHANGE = { at: 0, star: 250, starAt: 0, starGap: 40, line: 520, lineAt: 0, lineGap: 55, tail: 0 };
+
+    function setCount() {
+      if (count) count.textContent = rtl ? (cur + 1) + ' من ' + n : (cur + 1) + ' / ' + n;
+      if (reduce && bar) bar.firstChild.style.transform = 'scaleX(' + ((cur + 1) / n) + ')';
+    }
+    function mark() {
+      items.forEach(function (it, k) {
+        it.classList.toggle('is-active', k === cur);
+        if (k === cur) it.removeAttribute('aria-hidden'); else it.setAttribute('aria-hidden', 'true');
+        if (k !== cur) collapse(it);
+      });
+      setCount();
+    }
+    function collapse(it) {
+      it.classList.remove('is-open');
+      var b = $('.rv-item__more', it);
+      if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = t('Read more'); }
+    }
+
+    /* ---- auto-advance state */
+    var started = false, onScreen = false, held = false, hovering = false, focused = false, userPaused = false, resumeT = null;
+    function anyOpen() { return items.some(function (it) { return it.classList.contains('is-open'); }); }
+    function running() { return canAnim && started && onScreen && !held && !hovering && !focused && !userPaused && !anyOpen(); }
     function restartBar() {
-      if (!bar) return;
-      bar.classList.remove('is-running');
+      if (!bar || reduce) return;
+      bar.classList.remove('is-run');
       void bar.offsetWidth;
-      if (running()) bar.classList.add('is-running');
-    }
-    function running() { return !!toggle && live && !userPaused && !held && !reduce; }  // no toggle in the markup = browse by hand only
-    function schedule() {
-      clearTimeout(timer);
-      restartBar();
-      if (!running()) return;
-      timer = setTimeout(function () {
-        var k = current();
-        var atEnd = Math.abs(strip.scrollWidth - strip.clientWidth - Math.abs(strip.scrollLeft)) < 4;
-        go(atEnd || k >= cards.length - 1 ? 0 : k + 1);
-        schedule();
-      }, 5000);
-    }
-    function interact() {
-      held = true;
-      clearTimeout(resumeTimer);
-      schedule();
-      resumeTimer = setTimeout(function () { if (!hovering && !focused) { held = false; schedule(); } }, 6000);
+      bar.classList.add('is-run');
+      sync();
     }
     function sync() {
+      if (bar && !reduce) bar.classList.toggle('is-paused', !running());
       if (toggle) {
         toggle.setAttribute('aria-pressed', String(userPaused));
         toggle.setAttribute('aria-label', t(userPaused ? 'Play reviews' : 'Pause reviews'));
       }
-      schedule();
     }
 
-    var rv = strip.closest('.rv') || strip;
-    ['pointerdown', 'touchstart', 'wheel'].forEach(function (e) {
-      rv.addEventListener(e, interact, { passive: true });
-    });
-    var hovering = false, focused = false;
-    rv.addEventListener('mouseenter', function () { hovering = true; held = true; clearTimeout(resumeTimer); schedule(); });
-    rv.addEventListener('focusin', function () { focused = true; held = true; clearTimeout(resumeTimer); schedule(); });
-    rv.addEventListener('focusout', function (e) {
-      if (rv.contains(e.relatedTarget)) return;
-      focused = false; clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(function () { if (!hovering) { held = false; schedule(); } }, 6000);
-    });
-    strip.addEventListener('scroll', function () { if (Date.now() - programmatic > 900) interact(); }, { passive: true });
-    rv.addEventListener('mouseleave', function () {
-      hovering = false; clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(function () { if (!focused) { held = false; schedule(); } }, 6000);
-    });
-
-    var countN = $('.rv-count__n');
-    var countTick = false;
-    strip.addEventListener('scroll', function () {
-      if (!countN || countTick) return;
-      countTick = true;
-      requestAnimationFrame(function () { countTick = false; countN.textContent = String(current() + 1); });
-    }, { passive: true });
-    function step(dir) { interact(); var k = current() + dir; go(Math.max(0, Math.min(cards.length - 1, k))); }
-    var prev = $('#rvPrev'), next = $('#rvNext');
-    if (prev) prev.addEventListener('click', function () { step(-1); });
-    if (next) next.addEventListener('click', function () { step(1); });
-    if (toggle) {
-      if (reduce) toggle.hidden = true;
-      toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
-    }
-
-    /* the screenshot lives only in the lightbox */
-    var dlg = null, img = null;
-    function lightbox(src, alt) {
-      if (!dlg) {
-        dlg = document.createElement('dialog');
-        dlg.className = 'rv-lightbox';
-        dlg.innerHTML = '<button type="button" class="rv-lightbox__close"></button><img alt="" />';
-        img = $('img', dlg);
-        var close = $('button', dlg);
-        close.textContent = '×';
-        close.setAttribute('aria-label', t('Close'));
-        close.addEventListener('click', function () { dlg.close(); });
-        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-        dlg.addEventListener('close', function () { held = false; schedule(); });
-        document.body.appendChild(dlg);
+    function go(k, byUser) {
+      k = (k + n) % n;
+      if (k === cur || busy) return;
+      var out = items[cur], inn = items[k];
+      cur = k;
+      ensure(inn);
+      if (!canAnim) { mark(); finish(); return; }
+      busy = true;
+      out.classList.add('is-leaving');
+      var a = out.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      a.onfinish = function () {
+        out.classList.remove('is-leaving');
+        mark();
+        a.cancel();
+        reveal(inn, Object.assign({}, CHANGE, { at: 60 }));
+        busy = false;
+      };
+      finish();
+      function finish() {
+        if (byUser && live) live.textContent = $('.rv-item__quote p', inn).textContent;
+        restartBar();
       }
-      img.src = src; img.alt = alt;
-      held = true; clearTimeout(resumeTimer); schedule();
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     }
-    $$('.rv-card__shot', strip).forEach(function (b) {
-      b.addEventListener('click', function () { lightbox(b.getAttribute('data-shot'), b.getAttribute('data-alt') || ''); });
-    });
+    function interacted() {
+      held = true; sync();
+      clearTimeout(resumeT);
+      resumeT = setTimeout(function () { held = false; sync(); }, 6000);
+    }
 
-    if (!IO) return;
-    var io = new IntersectionObserver(function (es) {
-      var e = es[es.length - 1];
-      live = e.isIntersecting && e.intersectionRatio >= 0.4 && !document.hidden;
-      if (live && !started) { started = true; go(0, true); }
-      schedule();
-    }, { threshold: [0, 0.4] });
-    io.observe(strip);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { live = false; schedule(); } });
+    if (bar) bar.addEventListener('animationend', function () { if (running()) go(cur + 1, false); });
+    if (prevB) prevB.addEventListener('click', function () { interacted(); go(cur - 1, true); });
+    if (nextB) nextB.addEventListener('click', function () { interacted(); go(cur + 1, true); });
+    if (toggle) toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+    $$('.rv-item__more', stage).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var it = b.closest('.rv-item');
+        var open = !it.classList.contains('is-open');
+        it.classList.toggle('is-open', open);
+        b.setAttribute('aria-expanded', String(open));
+        b.textContent = t(open ? 'Show less' : 'Read more');
+        if (!open) interacted();
+        sync();
+      });
+    });
+    // keys: on the Arabic page the next button sits on the left, so ArrowLeft moves on
+    sec.addEventListener('keydown', function (e) {
+      if (!e.target.closest || !e.target.closest('.rv2')) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      interacted();
+      go(cur + ((e.key === 'ArrowRight') !== rtl ? 1 : -1), true);
+    });
+    var tx = null, ty = 0;
+    stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; held = true; clearTimeout(resumeT); sync(); }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      tx = null;
+      interacted();
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) go(cur + ((dx < 0) !== rtl ? 1 : -1), true);
+    }, { passive: true });
+    stage.addEventListener('mouseenter', function () { hovering = true; sync(); });
+    stage.addEventListener('mouseleave', function () { hovering = false; sync(); });
+    stage.addEventListener('focusin', function () { focused = true; sync(); });
+    stage.addEventListener('focusout', function (e) { if (!stage.contains(e.relatedTarget)) { focused = false; sync(); } });
+
+    // lines are measured now, again once fonts are in, and on width changes
+    split(items[cur]);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { items.forEach(function (it) { it._w = -1; }); split(items[cur]); });
+    var rw = stage.clientWidth;
+    window.addEventListener('resize', function () {
+      if (stage.clientWidth === rw) return;
+      rw = stage.clientWidth;
+      items.forEach(function (it) { it._w = -1; });
+      split(items[cur]);
+    });
+    mark();
+
+    if (!canAnim) { if (toggle) toggle.hidden = true; return; }
+
+    /* ---- entrance, once at 20% */
+    sec.classList.add('rv2-anim');
+    once(sec, 0.2, function () {
+      sec.classList.add('is-in');
+      var rise = [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }];
+      play($('.rv2__title', sec), rise, { d: 800 });
+      play($('.rv2__sub', sec), rise, { d: 800, delay: 100 });
+      reveal(items[cur], ENTRANCE);
+      play($('.rv2__ctrl', sec), [{ opacity: 0 }, { opacity: 1 }], { d: 600, delay: 1200 });
+      play($('.rv2__more-link', sec), [{ opacity: 0 }, { opacity: 1 }], { d: 600, delay: 1350 });
+      setTimeout(function () { started = true; restartBar(); }, 1600);
+    });
+    whenLive(sec, 0.5, function (v) { onScreen = v; sync(); });
     sync();
   }
 

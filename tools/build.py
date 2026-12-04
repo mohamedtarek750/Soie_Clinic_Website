@@ -561,6 +561,55 @@ def about_trust():
     p.write_text(replace_region(html, "trust", block), encoding="utf-8")
 
 
+RV_TEXT = [
+    ("Read more", "اقرأ المزيد"), ("Show less", "عرض أقل"),
+    ("Read all reviews on Google", "اقرأ كل التقييمات على جوجل"),
+    ("Previous review", "التقييم السابق"), ("Next review", "التقييم التالي"),
+    ("Pause reviews", "إيقاف التقييمات مؤقتًا"), ("Play reviews", "تشغيل التقييمات"),
+    ("Client reviews", "تقييمات العملاء"), ("Google review", "تقييم على جوجل"),
+    ("5 out of 5 stars", "خمس نجوم من خمس"),
+]
+RV_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.6.7-4.9 4.5 1.4 6.5L12 17.1l-5.9 3.3 1.4-6.5-4.9-4.5 6.6-.7z" fill="currentColor"/></svg>'
+RV_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+RV_MAPS = "https://maps.app.goo.gl/N7cUNHKMz3ZwnkaB7"
+
+
+def reviews_order(lang):
+    """Page language first, shorter before longer; reviews that name a doctor go last."""
+    data = [r for r in json.loads((ROOT / "content" / "reviews.json").read_text()) if r["text"] and r["source"] == "Google"]
+    return sorted(data, key=lambda r: (bool(r.get("names_doctor")), r["lang"] != lang, len(r["text"])))
+
+
+def reviews_block(lang):
+    """Homepage 'Real client reviews': one review at a time (motion.js reviews). Data: content/reviews.json."""
+    for en_, ar_ in RV_TEXT:
+        pair(en_, ar_)
+    items = []
+    for i, r in enumerate(reviews_order(lang)):
+        rtl_ = r["lang"] == "ar"
+        stars = ""
+        if r.get("rating"):
+            n = int(r["rating"])
+            stars = (f'<p class="rv-item__stars" role="img" aria-label="{n} out of 5 stars">'
+                     + "".join(f'<span style="--si:{k}">{RV_STAR}</span>' for k in range(n)) + "</p>")
+        src = '<p class="rv-item__src">Google review</p>' if r.get("source") == "Google" else ""
+        items.append(
+            f'<article class="rv-item{" is-active" if i == 0 else ""}" dir="{"rtl" if rtl_ else "ltr"}" data-lang="{r["lang"]}">'
+            f'{stars}<blockquote class="rv-item__quote" lang="{r["lang"]}" data-i18n-ignore><p>{e(r["text"])}</p></blockquote>'
+            f'<button class="rv-item__more" type="button" aria-expanded="false">Read more</button>{src}</article>')
+    return (
+        '<div class="rv2">'
+        '<div class="rv2__stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Client reviews">' + "".join(items) + '</div>'
+        '<div class="rv2__ctrl"><div class="rv2__meter"><span class="rv2__bar" aria-hidden="true"><span></span></span>'
+        '<span class="rv2__count" aria-hidden="true"></span></div>'
+        '<div class="rv2__btns"><button class="rv2__btn rv2__toggle" type="button" aria-pressed="false" aria-label="Pause reviews"></button>'
+        f'<button class="rv2__btn rv2__prev" type="button" aria-label="Previous review">{RV_ARROW}</button>'
+        f'<button class="rv2__btn rv2__next" type="button" aria-label="Next review">{RV_ARROW}</button></div></div>'
+        '<p class="rv2__live" aria-live="polite"></p>'
+        f'<p class="rv2__more-link"><a href="{RV_MAPS}" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a></p>'
+        '</div>')
+
+
 def home_reviews():
     p = ROOT / "index.html"
     html = p.read_text(encoding="utf-8")
@@ -587,14 +636,14 @@ def home_reviews():
         label = "Google review" if r["source"] == "Google" else "WhatsApp message"
         paras = "".join(f"<p>{e(x)}</p>" for x in [r["text"]])
         cards.append(f'<article class="rv-card"><blockquote lang="{r["lang"]}" data-i18n-ignore>{paras}</blockquote></article>')
-    if "<!--GEN:reviews-->" not in html:
-        html = re.sub(r'(<div class="rv__strip"[^>]*>).*?(</div>\s*<div class="tst__nav">)',
-                      r'\1<!--GEN:reviews--><!--/GEN:reviews-->\2', html, count=1, flags=re.S)
-    html = replace_region(html, "reviews", "\n".join(cards))
-    # reviews are browsed by hand only: no auto-advance, pause button or counter
-    html = re.sub(r'<span class="rv-progress"[^>]*><span></span></span>', "", html)
-    html = re.sub(r'<button class="tst__arrow rv-toggle"[^>]*></button>', "", html)
-    html = html.replace('aria-label="Client review screenshots, scroll horizontally"', 'aria-label="Client reviews, scroll horizontally"')
+    if "<!--GEN:rv-block-->" not in html:
+        html = re.sub(r'<div class="rv" data-reveal>.*?(</section>)', r'<!--GEN:rv-block--><!--/GEN:rv-block-->\n    \1', html, count=1, flags=re.S)
+        html = re.sub(r'\s*<p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> From our clients</p>', "", html, count=1)
+        html = html.replace('<h2 class="section__title section__title--center" data-reveal>Real client reviews</h2>',
+                            '<h2 class="section__title section__title--center rv2__title">Real client reviews</h2>', 1)
+        html = html.replace('<p class="section__sub" data-reveal>What our clients say about their visits to Soie Clinics.</p>',
+                            '<p class="section__sub rv2__sub">What our clients say about their visits to Soie Clinics.</p>', 1)
+    html = replace_region(html, "rv-block", reviews_block("en"))
     pair("Client reviews, scroll horizontally", "تقييمات العملاء، مرّر أفقيًا")
     pair("Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.",
          "رسائل من عملائنا عن زياراتهم لعيادات سواي. اضغط على التقييم لعرض لقطة الشاشة الأصلية.")
@@ -1187,6 +1236,8 @@ def finalize(url, info, src_html, lang):
         html = re.sub(r'\b(alt|aria-label|title|content)="([^"]*)"', lambda m: f'{m.group(1)}="{en_text_rules(m.group(2))}"', html)
     else:
         html = src_html
+        if "<!--GEN:rv-block-->" in html:
+            html = replace_region(html, "rv-block", reviews_block("ar"))
     mb = re.search(r"<body[^>]*>", html)
     head, rest = html[:mb.end()], html[mb.end():]
     body = rest

@@ -9,7 +9,9 @@
     "text_ar": "هايلة\nوقمرات\nممكن جلسة\nبقى",
     "rating": null,
     "relative_date": "",
-    "todo": "Four consecutive bubbles from one client merged into one review"
+    "todo": "Four consecutive bubbles from one client merged into one review",
+    "names_doctor": false,
+    "rating_source": "no stars in the screenshot"
   },
   {
     "image": "assets/images/reviews/review-03.jpg",
@@ -21,7 +23,9 @@
     "text_ar": "مرحبًا! أعجبتني العيادة كثيرًا، فهي نظيفة وجميلة جدًا. وأحببت الطبيبة لأنها عاملتني معاملة حسنة وقدمت لي نصائح مفيدة للعناية بالبشرة.",
     "rating": null,
     "relative_date": "",
-    "todo": "Two consecutive bubbles from one client merged"
+    "todo": "Two consecutive bubbles from one client merged",
+    "names_doctor": false,
+    "rating_source": "no stars in the screenshot"
   },
   {
     "image": "assets/images/reviews/review-08.jpg",
@@ -33,7 +37,9 @@
     "text_ar": "كله حلو جدا ميرسي",
     "rating": null,
     "relative_date": "",
-    "todo": "Screenshot looks like Instagram DM rather than WhatsApp"
+    "todo": "Screenshot looks like Instagram DM rather than WhatsApp",
+    "names_doctor": false,
+    "rating_source": "no stars in the screenshot"
   },
   {
     "image": "assets/images/reviews/review-08.jpg",
@@ -45,7 +51,9 @@
     "text_ar": "كانت التجربة رائعة كالعادة، شكرًا جزيلًا لكم.",
     "rating": null,
     "relative_date": "",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "no stars in the screenshot"
   },
   {
     "image": "assets/images/reviews/google-01.jpg",
@@ -57,7 +65,9 @@
     "text_ar": "قمت بزيارة هذا المكان مع زميلي\nللاستشارة في عيادة الجلدية لزميلي\nحيث كان الاستقبال في قمة الحرفية\nالعيادة جدا ممتازة و نظيفة وديزاينها مختلف جدا\nالإجراء الطبي ممتاز من جانب الكشف و الاستشارة الطبية و الشرح الدقيق\nقدمو له نصايح للإجراءات الأفضل مثل ابر النضارة بناء على حالته\nزميلي عمل هايدرا فيشيال ( تنظيف بشرة) فقط\n\nالاسعار مقبولة صراحة والأجهزة حديثة ونظيفة جدا جدا\nانصح بزيارته",
     "rating": 5,
     "relative_date": "3 weeks ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-01.jpg"
   },
   {
     "image": "assets/images/reviews/google-02.jpg",
@@ -69,7 +79,9 @@
     "text_ar": "صراحةً من أجمل العيادات اللي زرتها، المكان راقي جدًا ونظيف بشكل يبعث على الراحة والثقة. الاستقبال ممتاز والتعامل كله ذوق واحترام. الخدمات المقدمة على مستوى عالي جدًا، وكل شيء مرتب ومنظم.\nالدكاترة متعاونين بشكل كبير ويشرحون كل التفاصيل بكل رحابة صدر، ويهتمون براحة المراجع والإجابة على جميع الاستفسارات. تجربة جدًا جميلة، وأنصح أي شخص يبحث عن الجودة والاحترافية إنه يزور العيادة. شكرًا لكم على الاهتمام والخدمة المميزة",
     "rating": 5,
     "relative_date": "5 months ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-02.jpg"
   },
   {
     "image": "assets/images/reviews/google-03.jpg",
@@ -81,7 +93,9 @@
     "text_ar": "اليوم زرت العيادة وسويت أسناني عند دكتور عمر، وبصراحة كانت من أفضل التجارب اللي مريت فيها. الشغل ممتاز والدكتور متعاون واحترافي جدًا، وفريق العمل كله راقٍ في التعامل. أكثر شيء لفت انتباهي مستوى النظافة والتعقيم، كل شيء مرتب ويعطيك راحة واطمئنان. أنصح أي شخص يفكر يسوي أسنانه يزور هالعيادة، لأن الخدمة عندهم فوق الممتازة. شكرًا دكتور عمر وشكرًا لجميع الطاقم على الاهتمام والرعاية",
     "rating": 5,
     "relative_date": "5 months ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": true,
+    "rating_source": "five stars visible in assets/images/reviews/google-03.jpg"
   },
   {
     "image": "assets/images/reviews/google-04.jpg",
@@ -93,7 +107,9 @@
     "text_ar": "عياده نظيفه جدا وانيقه وتعامل راقي\nوفيها مرونه بالتعامل",
     "rating": 5,
     "relative_date": "a month ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-04.jpg"
   },
   {
     "image": "assets/images/reviews/google-05.jpg",
@@ -105,7 +121,9 @@
     "text_ar": "العياده مرة فخمة و نظيفة اليوم زرت العيادة و سويت اسناني مع دكتور عمر و سويت البشرة مع الدكتورة دينا و الاستقبال مرة ممتاز شكرا لجميع الطقم",
     "rating": 5,
     "relative_date": "5 months ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": true,
+    "rating_source": "five stars visible in assets/images/reviews/google-05.jpg"
   },
   {
     "image": "assets/images/reviews/google-06.jpg",
@@ -117,7 +135,9 @@
     "text_ar": "من أفضل عيادات الأسنان اللي زرتها! التعامل راقي جدًا والدكاترة محترفين وبيشرحوا كل خطوة بهدوء ووضوح. المكان نضيف جدًا والمواعيد منظمة، ودايمًا في اهتمام براحة المريض. شكراً ليكم على الخدمة الممتازة",
     "rating": 5,
     "relative_date": "a year ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-06.jpg"
   },
   {
     "image": "assets/images/reviews/google-07.jpg",
@@ -129,7 +149,9 @@
     "text_ar": "\"تجربة ممتازة في Soie Clinics، العيادة نظيفة جدًا، الاستقبال راقٍ، والأطباء محترفين واهتمامهم بالتفاصيل مميز. أنصح بها بشدة",
     "rating": 5,
     "relative_date": "a year ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-07.jpg"
   },
   {
     "image": "assets/images/reviews/google-08.jpg",
@@ -141,7 +163,9 @@
     "text_ar": "الفيشيال رائع جدًا، والأجواء هناك مريحة للغاية، وقد استمتعت به حقًا، وكانت بشرتي متألقة.",
     "rating": 5,
     "relative_date": "11 months ago",
-    "todo": "Mixed Egyptian Arabic (Latin script) and English"
+    "todo": "Mixed Egyptian Arabic (Latin script) and English",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-08.jpg"
   },
   {
     "image": "assets/images/reviews/google-09.jpg",
@@ -153,7 +177,9 @@
     "text_ar": "من أفضل العيادات، والفريق متعاون ولطيف للغاية، وأنصح بها بشدة.",
     "rating": 5,
     "relative_date": "a year ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-09.jpg"
   },
   {
     "image": "assets/images/reviews/google-10.jpg",
@@ -165,7 +191,9 @@
     "text_ar": "تجربة رائعة. كانت موظفة الاستقبال التي رحبت بي والسيدة التي أجرت لي جلسة العناية بالبشرة ودودتين للغاية. المكان نظيف جدًا وجميل، وكانت جلسة الفيشيال مذهلة. سأعود مجددًا! شكرًا لكم!",
     "rating": 5,
     "relative_date": "11 months ago",
-    "todo": "Shown text is Google's translation; original is Spanish (not visible)"
+    "todo": "Shown text is Google's translation; original is Spanish (not visible)",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-10.jpg"
   },
   {
     "image": "assets/images/reviews/google-11.jpg",
@@ -177,7 +205,9 @@
     "text_ar": "كانت تجربتي هنا رائعة! الفريق محترف جدًا وودود ومهتم. كان العلاج مريحًا، وأنا سعيدة حقًا بالنتائج. أنصح به بشدة!",
     "rating": 5,
     "relative_date": "2 months ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-11.jpg"
   },
   {
     "image": "assets/images/reviews/google-12.jpg",
@@ -189,7 +219,9 @@
     "text_ar": "أتردد على العيادة منذ سنوات، وفي كل مرة أحظى بتجربة رائعة. جميع أفراد الفريق لطفاء وودودون للغاية. خدمات احترافية وفعالة جدًا.",
     "rating": 5,
     "relative_date": "2 months ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-12.jpg"
   },
   {
     "image": "assets/images/reviews/google-13.jpg",
@@ -201,6 +233,8 @@
     "text_ar": "أفضل فريق على الإطلاق، فهم ودودون، وبمجرد دخولك ستشعر وكأنك في منزلك. يعرفون تمامًا ما تحتاجه بشرتك. شكرًا جزيلًا على الجلسة المثالية والنتائج الرائعة.",
     "rating": 5,
     "relative_date": "3 months ago",
-    "todo": ""
+    "todo": "",
+    "names_doctor": false,
+    "rating_source": "five stars visible in assets/images/reviews/google-13.jpg"
   }
 ]
