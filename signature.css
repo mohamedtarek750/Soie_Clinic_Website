@@ -917,13 +917,13 @@ html[dir="rtl"] .t-anim .device-card { --t-dir: -1; }
 .t-anim .device-card__image { clip-path: inset(100% 0 0 0); }
 .t-anim .device-card__image img { --settle: .14; }
 .t-anim .device-dashes, .t-anim .device-catalogue-link { opacity: 0; }
-.t-anim.is-in .t-words > span { transform: none; transition: transform .95s var(--t-out) calc(.35s + var(--wi, 0) * 70ms); }
-.t-anim.is-in .sig-eyebrow { opacity: 1; transform: none; transition: opacity .8s var(--t-out) .35s, transform .8s var(--t-out) .35s; }
-.t-anim.is-in .sig-tech-head .sig-section-copy { opacity: 1; transform: none; transition: opacity .8s var(--t-out) .9s, transform .8s var(--t-out) .9s; }
-.t-anim.is-in .device-card { opacity: var(--o, 1); translate: 0 0; transition: opacity .9s var(--t-out) calc(1.15s + var(--ci, 0) * .14s), translate .9s var(--t-out) calc(1.15s + var(--ci, 0) * .14s), transform 600ms var(--m-ease); }
-.t-anim.is-in .device-card__image { clip-path: inset(0 0 0 0); transition: clip-path 1s var(--t-io) calc(1.3s + var(--ci, 0) * .14s); }
-.t-anim.is-in .device-card__image img { --settle: 0; transition: scale 1.6s var(--t-out) calc(1.3s + var(--ci, 0) * .14s), transform .6s var(--t-out); }
-.t-anim.is-in .device-dashes, .t-anim.is-in .device-catalogue-link { opacity: 1; transition: opacity .8s var(--t-out) 2s; }
+.t-anim.is-in .t-words > span { transform: none; transition: transform .8s var(--t-out) calc(.05s + var(--wi, 0) * 60ms); }
+.t-anim.is-in .sig-eyebrow { opacity: 1; transform: none; transition: opacity .7s var(--t-out) .05s, transform .7s var(--t-out) .05s; }
+.t-anim.is-in .sig-tech-head .sig-section-copy { opacity: 1; transform: none; transition: opacity .7s var(--t-out) .25s, transform .7s var(--t-out) .25s; }
+.t-anim.is-in .device-card { opacity: var(--o, 1); translate: 0 0; transition: opacity .7s var(--t-out) calc(.3s + var(--ci, 0) * .08s), translate .7s var(--t-out) calc(.3s + var(--ci, 0) * .08s), transform 600ms var(--m-ease); }
+.t-anim.is-in .device-card__image { clip-path: inset(0 0 0 0); transition: clip-path .7s var(--t-io) calc(.35s + var(--ci, 0) * .08s); }
+.t-anim.is-in .device-card__image img { --settle: 0; transition: scale 1.1s var(--t-out) calc(.35s + var(--ci, 0) * .08s), transform .6s var(--t-out); }
+.t-anim.is-in .device-dashes, .t-anim.is-in .device-catalogue-link { opacity: 1; transition: opacity .6s var(--t-out) .8s; }
 /* after the entrance: scroll-linked values apply at once */
 .t-anim.t-done .device-card { transition: transform 600ms var(--m-ease); }
 .t-anim.t-done .device-card__image img { transition: transform .6s var(--t-out); }
@@ -1327,3 +1327,9 @@ html:not(.js) .vu-cover, html:not(.js) .vu-map__cover { display: none; }
 @keyframes vu-cover-rtl { from { transform: translateX(0); } to { transform: translateX(-101%); } }
 @keyframes vu-zoom { from { transform: scale(1.08); } to { transform: none; } }
 @keyframes vu-ring { from { transform: scale(1); opacity: .5; } to { transform: scale(2.9); opacity: 0; } }
+
+/* map previews: fade the embed in once drawn; home branch cards carry the same preview */
+.vu-map iframe { opacity: 0; transition: opacity .5s ease; }
+.vu-map iframe.is-loaded { opacity: 1; }
+.visit-card .vu-map { margin: -8px -8px 18px; }
+@media (prefers-reduced-motion: reduce) { .vu-map iframe { transition: none; } }

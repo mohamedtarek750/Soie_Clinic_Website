@@ -344,9 +344,18 @@
 
     /* ---- entrance, then hint, then auto-advance */
     sec.classList.add('t-anim');
-    once(sec, 0.3, function () {
+    // fetch the card photos well before the section arrives, so the entrance never waits on them
+    if (IO) {
+      var pre = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        pre.disconnect();
+        imgs.forEach(function (im) { if (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); } });
+      }, { rootMargin: '900px 0px 900px 0px' });
+      pre.observe(sec);
+    }
+    once(sec, 0.12, function () {
       sec.classList.add('is-in');
-      setTimeout(function () { sec.classList.add('t-done'); schedule(); }, 2900);
+      setTimeout(function () { sec.classList.add('t-done'); schedule(); }, 1500);
       setTimeout(function () {
         hinted = true;
         var startAuto = function (delay) { autoOn = true; nextAt = Math.max(nextAt, Date.now() + delay); tick(); };
@@ -358,7 +367,7 @@
           if (touched) return;
           glide(to, base, 600, function () { startAuto(4000); });
         });
-      }, 2900);
+      }, 1600);
     });
   }
 
@@ -888,20 +897,6 @@
     var cards = $$('.vu-card');
     if (!cards.length) return;
 
-    /* ---- maps: load the embed shortly before the card is on screen */
-    function load(card) {
-      var f = $('.vu-map iframe', card);
-      if (f && !f.src && f.getAttribute('data-src')) f.src = f.getAttribute('data-src');
-    }
-    if (IO) {
-      var mo = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { load(e.target); mo.unobserve(e.target); } });
-      }, { rootMargin: '300px 0px 300px 0px' });
-      cards.forEach(function (c) { mo.observe(c); });
-    } else {
-      cards.forEach(load);
-    }
-
     /* ---- reveals */
     if (!IO || reduce) return;
     root.classList.add('vu-io');
@@ -919,6 +914,29 @@
         });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
     $$('[data-v]').forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------------------------------------------------------------- 3d branch map previews (Visit us, home)
+     The Google Maps embed is heavy, so each one starts loading well before it
+     scrolls into view (on an idle moment), then fades in once drawn. */
+  function branchMaps() {
+    var frames = $$('.vu-map iframe[data-src]');
+    if (!frames.length) return;
+    function load(f) {
+      if (f.src) return;
+      f.addEventListener('load', function () { f.classList.add('is-loaded'); });
+      f.src = f.getAttribute('data-src');
+    }
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
+    if (!IO) { frames.forEach(load); return; }
+    var mo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        mo.unobserve(e.target);
+        idle(function () { load(e.target); }, { timeout: 600 });
+      });
+    }, { rootMargin: '1200px 0px 1200px 0px' });
+    frames.forEach(function (f) { mo.observe(f); });
   }
 
   /* ---------------------------------------------------------------- 4 service pages */
@@ -1044,7 +1062,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, servicesPage, visitPage, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, servicesPage, visitPage, branchMaps, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

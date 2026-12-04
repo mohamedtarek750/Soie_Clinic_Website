@@ -691,6 +691,25 @@ def branch_maps(b):
     return query, embed_q
 
 
+def branch_directions(b):
+    query, _ = branch_maps(b)
+    return b["maps_url"] or f"https://www.google.com/maps/dir/?api=1&amp;destination={query}"
+
+
+def map_preview(b, extra=""):
+    """Non-interactive Google Maps preview (the branch page's embed), loaded by motion.js near the viewport; the whole preview links to directions."""
+    short = b.get("name_short_en", b["name_en"])
+    _, embed_q = branch_maps(b)
+    t_map, t_link = f"Map of the {short} branch", f"Get directions to the {short} branch on Google Maps"
+    pair(t_map, f"خريطة فرع {b['name_ar']}")
+    pair(t_link, f"احصل على الاتجاهات إلى فرع {b['name_ar']} على خرائط جوجل")
+    src = f"https://www.google.com/maps?q={embed_q}&amp;output=embed"
+    return (f'<a class="vu-map" href="{branch_directions(b)}" target="_blank" rel="noopener noreferrer" aria-label="{e(t_link)}"{extra}>'
+            f'<iframe title="{e(t_map)}" data-src="{src}" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+            f'<span class="vu-map__cover" aria-hidden="true"></span>'
+            f'<span class="vu-chip" aria-hidden="true">{VU_PIN}<span>{e(short)}</span></span></a>')
+
+
 def vu_sentences(text):
     return [s if s.endswith(".") else s + "." for s in re.split(r"(?<=\.)\s+", text.strip()) if s]
 
@@ -699,7 +718,7 @@ def contact_branch_card(b, k):
     name = b["name_en"]
     short = b.get("name_short_en", name)
     query, embed_q = branch_maps(b)
-    dest = b["maps_url"] or f"https://www.google.com/maps/dir/?api=1&amp;destination={query}"
+    dest = branch_directions(b)
     i = VU_ACCESS.get(b["id"], 0)
     access_en, access_ar = vu_sentences(b["directions_en"])[i], vu_sentences(b["directions_ar"])[i]
     pair(access_en, access_ar)
@@ -715,12 +734,8 @@ def contact_branch_card(b, k):
     for en_, ar_ in lab.values():
         pair(en_, ar_)
     L = {k_: e(v[0]) for k_, v in lab.items()}
-    src = f"https://www.google.com/maps?q={embed_q}&amp;output=embed"
     return f'''<article class="vu-card" data-v="card" aria-labelledby="vu-b{k}">
-<a class="vu-map" href="{dest}" target="_blank" rel="noopener noreferrer" aria-label="{L["maplink"]}" data-ci>
-<iframe title="{L["map"]}" data-src="{src}" tabindex="-1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-<span class="vu-map__cover" aria-hidden="true"></span>
-<span class="vu-chip" aria-hidden="true">{VU_PIN}<span>{e(short)}</span></span></a>
+{map_preview(b, " data-ci")}
 <h3 class="vu-card__name" id="vu-b{k}" data-ci>{e(name)}</h3>
 <p class="vu-card__addr" data-ci><span>{e(b["street_en"])}</span> <span>{e(b["locality_en"])}</span></p>
 <p class="vu-card__access" data-ci>{e(access_en)}</p>
@@ -1116,9 +1131,9 @@ def visit_branches():
     for b in SITE["branches"]:
         name = b.get("name_short_en", b["name_en"])
         addr = f"{b['street_en']}, {b['locality_en']}"
-        maps = b["maps_url"] or "https://www.google.com/maps/search/?api=1&query=" + H.escape(addr.replace(" ", "+")) + "+Egypt"
+        maps = branch_directions(b)
         phone = "+20 " + b["phone"][3:6] + " " + b["phone"][6:9] + " " + b["phone"][9:]
-        cards.append(f'<article class="visit-card" data-reveal><h3>{e(name)}</h3><p>{e(b["street_en"])}</p>'
+        cards.append(f'<article class="visit-card" data-reveal>{map_preview(b)}<h3>{e(name)}</h3><p>{e(b["street_en"])}</p>'
                      f'<p><a href="tel:{b["phone"]}" dir="ltr">{phone}</a></p><div class="visit-card__actions">'
                      f'<a class="btn" href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>'
                      f'<a class="btn btn--outline" href="{maps}" target="_blank" rel="noopener noreferrer">Open map</a></div></article>')
