@@ -1128,3 +1128,90 @@ html.ab-m .a-in .ab-tick path { stroke-dashoffset: 0; transition: stroke-dashoff
   translate: 0 var(--hy, 0px); animation: ab-silk 7s var(--ab-out) forwards; }
 @media (min-width: 781px) { .page-hero--silk.a-silk::after { background-image: url("/assets/images/silk/silk-poster-desktop.jpg"); } }
 @keyframes ab-silk { from { scale: 1.02; } to { scale: 1.07; } }
+
+/* ================================================================ SERVICES page (tools/build.py services_page)
+   Hidden starting states only under html.js with motion allowed; the scroll
+   states additionally need .svc-io (motion.js, IntersectionObserver present). */
+:root { --svc-a: cubic-bezier(.16, 1, .3, 1); --svc-b: cubic-bezier(.22, 1, .36, 1); }
+.svc-h1 em, .svc-h1 span { font-style: normal; }
+.svc-l { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.svc-l > span { display: inline-block; }
+/* category bar */
+.svc-bar { position: sticky; top: var(--nav-h); z-index: 30; background: var(--pearl); border-bottom: 1px solid var(--rule); }
+.svc-bar__in { position: relative; display: flex; gap: 26px; height: 52px; align-items: stretch; overflow-x: auto; scrollbar-width: none;
+  padding-inline: max(var(--gutter), calc((100% - 1100px) / 2)); }
+.svc-bar__in::-webkit-scrollbar { display: none; }
+.svc-bar__a { display: flex; align-items: center; flex: none; font: 500 14.5px/1 var(--f-body); color: #8A8179; text-decoration: none; white-space: nowrap; transition: color .3s; }
+.svc-bar__a[aria-current="true"], .svc-bar__a:hover { color: var(--ink); }
+html[lang="ar"] .svc-bar__a { font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+.svc-bar__line { position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; background: var(--ink); transform-origin: left center; transform: scaleX(0); transition: transform .35s var(--svc-a); }
+html:not(.js) .svc-bar__line { display: none; }
+/* category sections */
+.svc-cat { background: var(--pearl); padding: 52px 0 44px; scroll-margin-top: 40px; } /* + html scroll-padding-top (nav + 20px): the section starts 8px under the bar */
+.svc-cat--alt { background: var(--pearl-deep); }
+.svc-cat__wrap, .svc-close__in { width: min(100% - 2 * var(--gutter), 1100px); margin-inline: auto; }
+.svc-cat__title { margin: 0 0 10px; font: 400 40px/1.1 var(--f-display); color: var(--ink); letter-spacing: -.02em; }
+html[lang="ar"] .svc-cat__title { font: 500 30px/1.4 'IBM Plex Sans Arabic', Tahoma, sans-serif; letter-spacing: 0; }
+.svc-cat__sum { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
+.svc-photo { position: relative; margin: 24px 0 0; aspect-ratio: 5 / 3; border-radius: 22px; overflow: hidden; background: var(--pearl-deep); }
+.svc-photo picture, .svc-photo img { display: block; width: 100%; height: 100%; }
+.svc-photo img { object-fit: cover; }
+.svc-photo__cover { position: absolute; inset: 0; background: linear-gradient(90deg, #F6F0EA 0, #EAE1DA 16%, #E4DAD2 100%); transform: translateX(101%); pointer-events: none; }
+html[dir="rtl"] .svc-photo__cover { transform: translateX(-101%); background: linear-gradient(270deg, #F6F0EA 0, #EAE1DA 16%, #E4DAD2 100%); }
+.svc-rows { list-style: none; margin: 28px 0 0; padding: 0; }
+.svc-row { position: relative; }
+.svc-row::before, .svc-row:last-child::after { content: ""; position: absolute; inset-inline: 0; top: 0; height: 1px; background: var(--rule); transform-origin: left center; }
+.svc-row:last-child::after { top: auto; bottom: 0; }
+html[dir="rtl"] .svc-row::before, html[dir="rtl"] .svc-row:last-child::after { transform-origin: right center; }
+.svc-row a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 10px 2px; color: var(--ink); text-decoration: none; }
+.svc-row__name { font: 500 25px/1.2 var(--f-display); }
+html[lang="ar"] .svc-row__name { font: 500 18px/1.5 'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+.svc-row a:hover .svc-row__name { color: var(--bronze-deep); }
+.svc-after { margin: 22px 0 0; }
+.svc-also { margin: 18px 0 0; font-size: 14px; }
+.svc-also a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.svc-plain { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; font-size: 15px; color: var(--ink-soft); }
+.svc-plain + .svc-after { margin-top: 28px; }
+/* closing band on the still silk image */
+.svc-close { padding: 84px 0; text-align: center; background: #cfc6bd url("/assets/images/silk/silk-poster-mobile.jpg") center / cover no-repeat; color: var(--ink); }
+.svc-close__title { margin: 0 0 14px; font: 400 40px/1.1 var(--f-display); }
+html[lang="ar"] .svc-close__title { font: 500 30px/1.4 'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+.svc-close__sub { margin: 0 auto 26px; max-width: 34ch; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
+.svc-close__actions { display: grid; gap: 10px; max-width: 360px; margin-inline: auto; }
+@media (min-width: 781px) {
+  .svc-cat__head.has-photo { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .svc-cat__head.has-photo .svc-photo { margin-top: 0; }
+  .svc-rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .svc-row:nth-last-child(2)::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1px; background: var(--rule); transform-origin: left center; }
+  .svc-row:nth-last-child(2):nth-child(even)::after { display: none; }
+  .svc-plain { max-width: 640px; }
+  .svc-close { background-image: url("/assets/images/silk/silk-poster-desktop.jpg"); padding: 110px 0; }
+  .svc-close__title { font-size: 52px; }
+  .svc-close__actions { display: flex; justify-content: center; max-width: none; }
+}
+/* load + scroll motion */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .svc-in { animation: svc-up .8s var(--svc-a) both; }
+  html.js .svc-in--3 { animation-delay: .45s; }
+  html.js .svc-l > span { animation: svc-line .9s var(--svc-a) both; animation-delay: .1s; }
+  html.js .svc-l + .svc-l > span { animation-delay: .19s; }
+  html.js.svc-io [data-s="rise"]:not(.s-in), html.js.svc-io [data-s="item"]:not(.s-in) { opacity: 0; transform: translateY(18px); }
+  html.js.svc-io [data-s="item"]:not(.s-in) { transform: translateY(12px); }
+  html.js.svc-io [data-s="rise"].s-in { transition: opacity .8s var(--svc-a) var(--d, 0ms), transform .8s var(--svc-a) var(--d, 0ms); }
+  html.js.svc-io [data-s="item"].s-in { transition: opacity .7s var(--svc-a) var(--d, 0ms), transform .7s var(--svc-a) var(--d, 0ms); }
+  html.js.svc-io [data-s="photo"]:not(.s-in) .svc-photo__cover { transform: none; }
+  html.js.svc-io [data-s="photo"]:not(.s-in) img { transform: scale(1.08); }
+  html.js.svc-io [data-s="photo"].s-in .svc-photo__cover { transition: transform 1.15s var(--svc-a); }
+  html.js.svc-io [data-s="photo"].s-in img { transition: transform 1.6s var(--svc-b); }
+  html.js.svc-io [data-s="row"]:not(.s-in)::before, html.js.svc-io [data-s="row"]:not(.s-in)::after { transform: scaleX(0); }
+  html.js.svc-io [data-s="row"].s-in::before, html.js.svc-io [data-s="row"].s-in::after { transition: transform .9s var(--svc-a) var(--d, 0ms); }
+  html.js.svc-io [data-s="row"]:not(.s-in) .svc-row__name { opacity: 0; transform: translateY(12px); }
+  html.js.svc-io [data-s="row"]:not(.s-in) .sig-chevron { opacity: 0; }
+  .svc-row__name { display: inline-block; }
+  html.js.svc-io [data-s="row"].s-in .svc-row__name { transition: opacity .7s var(--svc-a) var(--d, 0ms), transform .7s var(--svc-a) var(--d, 0ms); }
+  html.js.svc-io [data-s="row"].s-in .sig-chevron { transition: opacity .7s var(--svc-a) calc(var(--d, 0ms) + 150ms); }
+}
+@keyframes svc-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes svc-line { from { opacity: 0; transform: translateY(105%); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .svc-bar__line { transition: none; } }
+html.js .page-hero--silk ~ .svc-bar { position: sticky; }

@@ -826,6 +826,76 @@
     paint();
   }
 
+  /* ---------------------------------------------------------------- 3b services page
+     Markup: tools/build.py services_page. The hero animates on load in CSS.
+     Here: once-only scroll reveals (88% of the viewport) and the category bar
+     (active section, sliding underline, kept in view). Nothing moves on its own. */
+  function servicesPage() {
+    var bar = $('.svc-bar');
+    if (!bar) return;
+    var inner = $('.svc-bar__in', bar), line = $('.svc-bar__line', bar);
+    var links = $$('.svc-bar__a', bar);
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+
+    /* ---- reveals */
+    if (IO && !reduce) {
+      root.classList.add('svc-io');
+      var io = new IntersectionObserver(function (es) {
+        var n = { rise: 0, row: 0, item: 0 };
+        es.filter(function (e) { return e.isIntersecting; })
+          .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })
+          .forEach(function (e) {
+            var el = e.target, kind = el.getAttribute('data-s');
+            var step = kind === 'rise' ? 100 : kind === 'row' ? 50 : kind === 'item' ? 60 : 0;
+            if (step) el.style.setProperty('--d', (n[kind]++ * step) + 'ms');
+            el.classList.add('s-in');
+            io.unobserve(el);
+          });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+      $$('[data-s]').forEach(function (el) { io.observe(el); });
+    }
+
+    /* ---- category bar */
+    var current = -1;
+    function place(k) {
+      if (k === current) return;
+      current = k;
+      links.forEach(function (a, j) { if (j === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      var a = links[k];
+      if (!a) return;
+      var ib = inner.getBoundingClientRect(), ab = a.getBoundingClientRect();
+      var x = ab.left - ib.left + inner.scrollLeft;
+      if (line) line.style.transform = 'translateX(' + x.toFixed(1) + 'px) scaleX(' + (ab.width / 100).toFixed(4) + ')';
+      // keep the active link in view when the bar scrolls sideways
+      if (inner.scrollWidth > inner.clientWidth + 2) {
+        var want = x - (inner.clientWidth - ab.width) / 2;
+        if (rtl) want = want - (inner.scrollWidth - inner.clientWidth); // RTL scrollLeft runs 0 to negative
+        inner.scrollTo({ left: want, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    var ticking = false;
+    function measure() {
+      ticking = false;
+      var edge = bar.getBoundingClientRect().bottom + 90, k = 0;
+      secs.forEach(function (s, j) { if (s && s.getBoundingClientRect().top <= edge) k = j; });
+      place(k);
+    }
+    function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', function () { current = -1; schedule(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { current = -1; schedule(); });
+    measure();
+    links.forEach(function (a, j) {
+      a.addEventListener('click', function (e) {
+        var s = secs[j];
+        if (!s) return;
+        e.preventDefault();
+        s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (history.replaceState) history.replaceState(null, '', '#' + s.id);
+      });
+    });
+  }
+
   /* ---------------------------------------------------------------- 4 service pages */
   function steps() {
     $$('.mini-steps').forEach(function (ol) {
@@ -949,7 +1019,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, techMotion, resultsMotion, aboutMotion, servicesPage, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

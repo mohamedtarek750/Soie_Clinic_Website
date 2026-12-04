@@ -500,26 +500,106 @@ def edit_existing():
     home_reviews()
 
 
+SVC_TEXT = [
+    ("Service categories", "أقسام الخدمات"),
+    ("Plastic surgery", "الجراحة التجميلية"),
+    ("Nutrition & weight management", "التغذية وإدارة الوزن"),
+    ("See skin results", "شاهد نتائج البشرة"),
+    ("See dental results", "شاهد نتائج الأسنان"),
+    ("Also at Soie: whitening, cosmetic bonding and dental care.", "وفي سواي أيضًا: تبييض الأسنان والترميم التجميلي والعناية بالأسنان."),
+    ("About plastic surgery at Soie", "عن الجراحة التجميلية في سواي"),
+    ("Not sure what to choose? Our team will help you decide, in New Cairo or Mohandessin.",
+     "لا تعرف ماذا تختار؟ سيساعدك فريقنا على اتخاذ القرار، في القاهرة الجديدة أو المهندسين."),
+    ("Laser", "الليزر"), ("Botox", "البوتوكس"),
+]
+SVC_CATS = [
+    ("derma", "Derma", "Derma", "Treatments for skin concerns, facial lines and volume.", [
+        ("Laser Hair Removal", "/services/laser-hair-removal"), ("Laser", "/services/laser"), ("Botox", "/services/botox"),
+        ("Fillers", "/services/dermal-filler"), ("Hydrafacial", "/services/hydrafacial"), ("Medical Facials", "/services/facial"),
+        ("Skin Boosters", "/services/skin-boosters"), ("Chemical Peeling", "/services/peeling"), ("Exosomes", "/services/exosomes")]),
+    ("nutrition", "Nutrition", "Nutrition", "Practical support with nutrition and weight management.", [
+        ("Nutrition & weight management", "/services/nutrition"), ("Body Contouring", "/services/body-contouring"),
+        ("Lymphatic Drainage", "/services/lymphatic-drainage"), ("Cellulite Treatment", "/services/cellulite-treatment")]),
+    ("dentistry", "Dentistry", "Dentistry", "Cleaning, whitening, veneers and care for your smile.", [
+        ("Hollywood Smile", "/services/dentistry"), ("Veneers", "/services/veneers"),
+        ("Dental Implants", "/services/dental-implants"), ("Orthodontics", "/services/orthodontics")]),
+    ("plastic-surgery", "Plastic Surgery", "Plastic surgery", "Discuss the procedure, recovery and what surgery can achieve.", None),
+]
+SVC_PLASTIC = ["Rhinoplasty", "Liposuction", "Tummy Tuck", "Facelift", "Breast Augmentation", "Breast Reduction",
+               "Gynecomastia", "Brazilian Butt Lift", "Eyelid Surgery", "Fat Transfer"]
+
+
+def svc_photo(cat):
+    """content/services-photos.json: {cat: {base, alt_en, alt_ar, pos}}; images in assets/images/services/<base>-{800,1600}.{avif,webp,jpg}."""
+    f = ROOT / "content" / "services-photos.json"
+    if not f.exists():
+        return ""
+    d = json.loads(f.read_text()).get(cat)
+    if not d:
+        return ""
+    pair(d["alt_en"], d["alt_ar"])
+    base = f"/assets/images/services/{d['base']}"
+    srcs = lambda ext: f"{base}-800.{ext} 800w, {base}-1600.{ext} 1600w"
+    sizes = "(max-width: 780px) calc(100vw - 2 * var(--gutter)), 520px"
+    pos = f' style="object-position: {d["pos"]}"' if d.get("pos") else ""
+    return (f'<figure class="svc-photo" data-s="photo"><picture>'
+            f'<source type="image/avif" srcset="{srcs("avif")}" sizes="{sizes}" />'
+            f'<source type="image/webp" srcset="{srcs("webp")}" sizes="{sizes}" />'
+            f'<img src="{base}-800.jpg" srcset="{srcs("jpg")}" sizes="{sizes}" alt="{e(d["alt_en"])}" width="1600" height="960" loading="lazy" decoding="async"{pos} /></picture>'
+            f'<span class="svc-photo__cover" aria-hidden="true"></span></figure>')
+
+
 def services_page():
-    p = ROOT / "services.html"
-    html = p.read_text(encoding="utf-8")
-    chips = {
-        "Weight Management": "/services/nutrition", "Nutrition Plans": "/services/nutrition",
-        "Lymphatic Drainage": "/services/lymphatic-drainage", "Cellulite Treatment": "/services/cellulite-treatment",
-    }
-    for label, href in chips.items():
-        html = html.replace(f'<span class="cat-chip">{label}</span>', f'<a class="cat-chip" href="{href}">{label}</a>')
-    html = re.sub(r'<span class="cat-chip">([^<]+)</span>', r'<a class="cat-chip" href="/services/plastic-surgery">\1</a>', html)
-    if "/services/laser-hair-removal" not in html:
-        html = html.replace('<a class="cat-chip" href="/services/laser">Laser</a>',
-                            '<a class="cat-chip" href="/services/laser">Laser</a>\n                <a class="cat-chip" href="/services/laser-hair-removal">Laser Hair Removal</a>')
-    if "/services/dental-implants" not in html:
-        html = html.replace('<a class="cat-chip" href="/services/veneers">Veneers</a>',
-                            '<a class="cat-chip" href="/services/veneers">Veneers</a>\n                <a class="cat-chip" href="/services/dental-implants">Dental Implants</a>\n                <a class="cat-chip" href="/services/orthodontics">Orthodontics</a>')
-    pair("Laser Hair Removal", "إزالة الشعر بالليزر")
-    pair("Dental Implants", "زراعة الأسنان")
-    pair("Orthodontics", "تقويم الأسنان")
-    p.write_text(html, encoding="utf-8")
+    """Services page: category bar, four category sections and one closing band (EN and AR share this)."""
+    path = ROOT / "services.html"
+    html = path.read_text(encoding="utf-8")
+    for en_, ar_ in SVC_TEXT:
+        pair(en_, ar_)
+    for en_, ar_ in [("Laser Hair Removal", "إزالة الشعر بالليزر"), ("Dental Implants", "زراعة الأسنان"), ("Orthodontics", "تقويم الأسنان")]:
+        pair(en_, ar_)
+    # hero: h1 in one style, set line by line for the load animation; hero items animate on load (CSS), not on reveal
+    html = html.replace('<h1 class="page-hero__title" data-reveal data-reveal-delay="1">Find the right<br /> care <em>for you</em>.</h1>',
+                        '<h1 class="page-hero__title svc-h1"><span class="svc-l"><span>Find the right</span></span> '
+                        '<span class="svc-l"><span>care <span>for you</span>.</span></span></h1>', 1)
+    html = html.replace('<nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a> <span class="crumbs__sep">·</span> <span>Services</span></nav>',
+                        '<nav class="crumbs svc-in svc-in--1" aria-label="Breadcrumb"><a href="/">Home</a> <span class="crumbs__sep">·</span> <span>Services</span></nav>', 1)
+    html = html.replace('<p class="eyebrow" data-reveal style="margin-top:1.6rem"><span class="eyebrow__dot"></span> Our treatments</p>',
+                        '<p class="eyebrow svc-in svc-in--1" style="margin-top:1.6rem"><span class="eyebrow__dot"></span> Our treatments</p>', 1)
+    html = html.replace('<p class="page-hero__lede" data-reveal data-reveal-delay="2">Choose a treatment',
+                        '<p class="page-hero__lede svc-in svc-in--3">Choose a treatment', 1)
+    if "<!--GEN:services-body-->" not in html:
+        a_ = html.index('<section class="section services"')
+        b_ = html.index("</main>")
+        html = html[:a_] + "<!--GEN:services-body--><!--/GEN:services-body-->\n\n  " + html[b_:]
+    bar = "".join(f'<a class="svc-bar__a" href="#{cid}">{e(label)}</a>' for cid, _, label, _, _ in SVC_CATS)
+    out = [f'<nav class="svc-bar" aria-label="Service categories"><div class="svc-bar__in">{bar}<span class="svc-bar__line" aria-hidden="true"></span></div></nav>']
+    chev = '<span class="sig-chevron" aria-hidden="true"></span>'
+    for k, (cid, title, _, summary, rows) in enumerate(SVC_CATS):
+        photo = svc_photo(cid)
+        head = (f'<div class="svc-cat__head{" has-photo" if photo else ""}"><div class="svc-cat__text">'
+                f'<h2 class="svc-cat__title" id="{cid}-title" data-s="rise">{e(title)}</h2>'
+                f'<p class="svc-cat__sum" data-s="rise">{e(summary)}</p></div>{photo}</div>')
+        if rows:
+            body = '<ul class="svc-rows">' + "".join(
+                f'<li class="svc-row" data-s="row"><a href="{href}"><span class="svc-row__name">{e(name)}</span>{chev}</a></li>'
+                for name, href in rows) + "</ul>"
+        else:
+            body = ('<ul class="svc-plain">' + "".join(f'<li data-s="item">{e(n)}</li>' for n in SVC_PLASTIC) + "</ul>"
+                    '<p class="svc-after" data-s="item"><a class="btn btn--outline" href="/services/plastic-surgery">About plastic surgery at Soie</a></p>')
+        if cid == "derma":
+            body += '<p class="svc-after" data-s="item"><a class="sig-text-link" href="/before-after">See skin results</a></p>'
+        if cid == "dentistry":
+            body += ('<p class="svc-also" data-s="item"><a href="/services/dentistry">Also at Soie: whitening, cosmetic bonding and dental care.</a></p>'
+                     '<p class="svc-after" data-s="item"><a class="sig-text-link" href="/before-after?cat=dental">See dental results</a></p>')
+        out.append(f'<section class="svc-cat{" svc-cat--alt" if k % 2 else ""}" id="{cid}" aria-labelledby="{cid}-title">'
+                   f'<div class="svc-cat__wrap">{head}{body}</div></section>')
+    out.append('<section class="svc-close"><div class="svc-close__in">'
+               '<h2 class="svc-close__title" data-s="rise">Plan your <em>Soie</em> visit.</h2>'
+               '<p class="svc-close__sub" data-s="rise">Not sure what to choose? Our team will help you decide, in New Cairo or Mohandessin.</p>'
+               '<div class="svc-close__actions"><a class="btn" href="/book" data-s="item">Book your appointment</a>'
+               '<button class="btn btn--outline" type="button" data-open-booking data-s="item">Quick WhatsApp booking</button></div>'
+               '</div></section>')
+    path.write_text(replace_region(html, "services-body", "\n".join(out)), encoding="utf-8")
 
 
 ABOUT_EXPECT = [
@@ -1056,7 +1136,7 @@ def faq_from_body(body):
 
 
 def breadcrumbs_from_body(body, lang):
-    m = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', body, re.S)
+    m = re.search(r'<nav class="crumbs[^"]*"[^>]*>(.*?)</nav>', body, re.S)
     if not m:
         return None
     items = []
