@@ -1147,7 +1147,7 @@
       if (ready && !online) {
         // WhatsApp handoff (New Cairo, or Mohandseen before the sheet is wired)
         var wa = branchEl ? branchEl.getAttribute('data-wa') : '201000033766';
-        var msg = t('Hello Soie Clinic, I would like to book this appointment:') + '\n'
+        var msg = t('Hello Soie Clinics, I would like to book this appointment:') + '\n'
                 + '• ' + t('Branch') + ': ' + t(branch) + '\n'
                 + (name  ? '• ' + t('Name') + ': ' + name + '\n' : '')
                 + (phone ? '• ' + t('Phone') + ': ' + phone + '\n' : '')

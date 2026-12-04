@@ -100,7 +100,6 @@ SERVICE_DEVICE = {
     "laser-hair-removal": "cutera-excel-hr",
     "laser": "finexel-fractional-co2",
     "body-contouring": "indiba-deep-care",
-    "cellulite-treatment": "indiba-deep-care",
 }
 DEVICE_SERVICES = {
     "cutera-excel-hr": ["laser-hair-removal"],
@@ -109,12 +108,10 @@ DEVICE_SERVICES = {
 }
 NEW_SERVICE_HERO = {
     "laser-hair-removal": "/assets/videos/posters/cutera-excel-hr.jpg",
-    "nutrition": "/assets/images/cat-nutrition-900.jpg",
     "lymphatic-drainage": "/assets/videos/posters/bg-body-contouring.jpg",
-    "cellulite-treatment": "/assets/images/indiba-deep-care.webp",
-    "dental-implants": "/assets/images/bg/dentistry-1920.jpg",
-    "orthodontics": "/assets/images/bg/veneers-1920.jpg",
-    "plastic-surgery": "/assets/images/cat-plastic-surgery-900.jpg",
+    # no real clinic photo: silk band header (redesign 5.2), no stock or generated model images
+    "nutrition": None, "cellulite-treatment": None, "dental-implants": None,
+    "orthodontics": None, "plastic-surgery": None,
 }
 
 CONTENT = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "content" / "pages").glob("*.json"))}
@@ -881,6 +878,21 @@ def make_og(key, source):
     im.convert("RGB").save(dst, quality=82, optimize=True, progressive=True)
 
 
+def make_silk_og(key):
+    from PIL import Image
+    dst = ROOT / "assets" / "images" / "og" / f"{key}.jpg"
+    im = Image.open(ROOT / "assets/images/silk/silk-poster-desktop.jpg").convert("RGB")
+    w, h = im.size
+    r = max(1200 / w, 630 / h)
+    im = im.resize((round(w * r), round(h * r)), Image.LANCZOS)
+    left, top = (im.width - 1200) // 2, (im.height - 630) // 2
+    im = im.crop((left, top, left + 1200, top + 630)).convert("RGBA")
+    logo = Image.open(ROOT / "assets/images/logo.png").convert("RGBA")
+    logo.thumbnail((300, 300))
+    im.alpha_composite(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2))
+    im.convert("RGB").save(dst, quality=84, optimize=True, progressive=True)
+
+
 def hero_source(html):
     m = re.search(r'class="hero-bg__media"[^>]*src="([^"]+)"', html) or re.search(r'poster="([^"]+)"', html) \
         or re.search(r'<img class="hero-bg__media" src="([^"]+)"', html)
@@ -995,6 +1007,54 @@ def to_arabic(html, d, where):
 
 
 # ---------------------------------------------------------------- assemble
+# Page header variants (redesign brief 5.1/5.2): B keeps a real clinic photo, A is the silk band.
+PHOTO_PAGES = {"/about", "/contact", "/services/botox", "/services/laser", "/services/facial", "/services/skin-boosters",
+               "/services/exosomes", "/services/body-contouring", "/services/laser-hair-removal", "/services/lymphatic-drainage"}
+
+
+def header_variant(url):
+    if url == "/" or (url.startswith("/devices/")):
+        return None
+    return "B" if url in PHOTO_PAGES else "A"
+
+
+def apply_header(html, url):
+    v = header_variant(url)
+    if not v:
+        return html
+    m = re.search(r'<section class="page-hero[^"]*">', html)
+    if not m:
+        return html
+    end = html.index("</section>", m.end())
+    sec = html[m.start():end]
+    sec = re.sub(r'\s*<svg class="page-hero__thread".*?</svg>', "", sec, flags=re.S)
+    if v == "A":
+        sec = re.sub(r'\s*<div class="page-hero__art".*?</(?:picture|video|img)>\s*(?:</picture>\s*)?</div>', "", sec, count=1, flags=re.S)
+        sec = re.sub(r'\s*<div class="page-hero__art"[^>]*>\s*<img[^>]*/>\s*</div>', "", sec, count=1, flags=re.S)
+        sec = re.sub(r'\s*<button class="film-toggle film-toggle--hero"[^>]*></button>', "", sec)
+        cls = "page-hero page-hero--silk" + (" page-hero--compact" if url == "/book" else "")
+    else:
+        sec = sec.replace('sizes="(max-width: 780px) 90vw, 40vw"', 'sizes="(max-width: 780px) 100vw, 50vw"')
+        cls = "page-hero page-hero--photo"
+    sec = re.sub(r'^<section class="page-hero[^"]*">', f'<section class="{cls}">', sec)
+    return html[:m.start()] + sec + html[end:]
+
+
+def about_reception(html):
+    if "/about" not in html[:200] and 'class="section about"' not in html:
+        return html
+    fig = ('<figure class="about__reception" data-reveal><picture>'
+           '<source type="image/avif" srcset="/assets/images/bg/faq-960.avif 960w, /assets/images/bg/faq-1920.avif 1920w" sizes="(max-width: 780px) 100vw, 1200px" />'
+           '<source type="image/webp" srcset="/assets/images/bg/faq-960.webp 960w, /assets/images/bg/faq-1920.webp 1920w" sizes="(max-width: 780px) 100vw, 1200px" />'
+           '<img src="/assets/images/bg/faq-1920.jpg" srcset="/assets/images/bg/faq-960.jpg 960w, /assets/images/bg/faq-1920.jpg 1920w" '
+           'sizes="(max-width: 780px) 100vw, 1200px" alt="The Soie Clinics team in conversation at the clinic" loading="lazy" decoding="async" width="1920" height="1200" />'
+           '</picture></figure>')
+    pair("The Soie Clinics team in conversation at the clinic", "فريق عيادات سواي في حديث داخل العيادة")
+    if "<!--GEN:about-reception-->" not in html:
+        html = html.replace('<ul class="about__points"', '<!--GEN:about-reception--><!--/GEN:about-reception-->\n          <ul class="about__points"', 1)
+    return replace_region(html, "about-reception", fig)
+
+
 HEAD_JS = ('<script>(function(r){r.className=r.className.replace("no-js","js");try{'
            'if(!sessionStorage.getItem("soie-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)'
            'r.classList.add("m-intro")}catch(e){}})(document.documentElement);</script>')
@@ -1006,6 +1066,12 @@ def finalize(url, info, src_html, lang):
     src_html = re.sub(r'<script>(?:document\.documentElement\.className = [^<]*|\(function\(r\)\{r\.className[^<]*)</script>',
                       lambda _: HEAD_JS, src_html, count=1)
     src_html = re.sub(r'\s*<p class="footer__made">.*?</p>', "", src_html, flags=re.S)
+    if lang == "en":
+        src_html = apply_header(src_html, url)
+        if url == "/about":
+            src_html = about_reception(src_html)
+        if url == "/services":
+            src_html = re.sub(r'\s*<span class="cat-card__img"[^>]*></span>', "", src_html)
     if "/motion.js" not in src_html:
         src_html = src_html.replace('<script src="/script.js"></script>', '<script src="/script.js"></script>\n  <script src="/motion.js"></script>')
     if lang == "en":
@@ -1122,7 +1188,11 @@ def main():
         html = src.read_text(encoding="utf-8")
         key = og_image(url, info).rsplit("/", 1)[1][:-4]
         if key not in made:
-            make_og(key, hero_source(html))
+            src_img = hero_source(html)
+            if header_variant(url) == "A" or "cat-" in src_img or url == "/":
+                make_silk_og(key)
+            else:
+                make_og(key, src_img)
             made.add(key)
         en_html = finalize(url, info, html, "en")
         src.write_text(en_html, encoding="utf-8")

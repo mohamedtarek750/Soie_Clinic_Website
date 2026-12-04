@@ -109,7 +109,6 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "Risks and side effects": "المخاطر والآثار الجانبية",
 "Radiofrequency is generally well tolerated. Temporary redness, warmth or mild tenderness can happen. Less often, settings that are too strong may cause skin irritation or, rarely, burns, which is why sessions are adjusted to your comfort. Results vary from person to person and fade over time without maintenance.": "تتحمل أغلب الأجسام الترددات الراديوية جيدا. قد يحدث احمرار أو دفء أو ألم خفيف مؤقت. وبشكل أقل، قد تسبب الإعدادات القوية تهيجا في الجلد، ونادرا حروقا، ولهذا نضبط الجلسة حسب راحتك. النتائج تختلف من شخص لآخر وتتلاشى مع الوقت دون صيانة.",
 "Related pages": "صفحات ذات صلة",
-"The device we use: INDIBA radiofrequency treatment": "الجهاز المستخدم: العلاج بالترددات الراديوية بجهاز إنديبا",
 "Soie Clinics New Cairo branch": "فرع القاهرة الجديدة",
 "Soie Clinics Mohandessin branch": "فرع المهندسين",
 "Frequently asked questions": "الأسئلة الشائعة",
@@ -611,6 +610,7 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "Avoid very hot baths or saunas straight after, if advised": "تجنب الحمامات الساخنة جدًا أو الساونا بعد الجلسة مباشرة إذا نُصحت بذلك",
 "Tell us if redness or discomfort lasts longer than expected": "أخبرنا إذا استمر الاحمرار أو الانزعاج أكثر من المتوقع",
 "You will usually feel warmth during the session. Temporary redness or warmth of the skin afterwards is common and tends to settle within hours. Rarely, heat can cause skin irritation or a burn, which is why settings are adjusted to you and you should tell the team at once if it feels too hot. Results vary and are not guaranteed.": "ستشعر عادة بالدفء أثناء الجلسة. ومن الشائع ظهور احمرار أو دفء مؤقت في الجلد بعدها، ويهدأ غالبًا خلال ساعات. ونادرًا ما قد تسبب الحرارة تهيجًا أو حرقًا في الجلد، لذلك تُضبط الإعدادات بما يناسبك، ويجب إخبار الفريق فورًا إذا شعرت بحرارة زائدة. وتختلف النتائج ولا يمكن ضمانها.",
+"The device we use: INDIBA radiofrequency treatment": "الجهاز المستخدم: العلاج بالترددات الراديوية بجهاز إنديبا",
 "Does INDIBA hurt?": "هل جلسات INDIBA مؤلمة؟",
 "You will usually feel warmth in the treated area. Tell the team if it feels too hot or uncomfortable so they can adjust the session.": "ستشعر عادة بالدفء في المنطقة المعالجة. أخبر الفريق إذا كانت الحرارة زائدة أو شعرت بعدم الارتياح ليعدّلوا الجلسة.",
 "Is this a treatment for weight loss?": "هل هذا علاج لإنقاص الوزن؟",
@@ -1116,5 +1116,6 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "Mohandessin": "المهندسين",
 "Book on WhatsApp": "احجز عبر واتساب",
 "Open map": "افتح الخريطة",
-"Call": "اتصال"
+"Call": "اتصال",
+"The Soie Clinics team in conversation at the clinic": "فريق عيادات سواي في حديث داخل العيادة"
 });

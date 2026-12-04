@@ -294,7 +294,7 @@ a.language-switch { display: inline-flex; align-items: center; min-height: 44px;
 a.language-switch:hover { text-decoration: underline; }
 .page-hero__title--long { font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.08; }
 .svc__answer { font-size: 1.15rem; line-height: 1.7; margin: 0 0 1rem; }
-.reviewed { font-size: .85rem; color: var(--char); opacity: .8; margin: 0 0 2rem; }
+.reviewed { font-size: .85rem; color: var(--char); margin: 0 0 2rem; }
 .reviewed span[aria-hidden] { margin: 0 .35rem; }
 .device-guide { padding: clamp(2rem, 5vw, 4rem) 0; }
 .device-guide .svc__body { max-width: 780px; }
@@ -584,13 +584,13 @@ small, .reviewed, .info-card__text, .crumbs, .footer__bottom { font-size: 13.5px
   .hero-silk__lead { max-width: 360px; }
 }
 /* header over the hero: transparent, only language + menu; logo and pearl bar return once the hero has passed */
-.js .has-silk-hero .nav, html.js.has-silk-hero .nav { position: fixed; inset-inline: 0; top: 0; z-index: 1000; background: transparent; transition: background-color 450ms var(--m-ease), box-shadow 450ms var(--m-ease); }
-html.js.has-silk-hero .nav__wrap { border-bottom-color: transparent; }
-html.js.has-silk-hero:not(.past-hero) .nav__logo { opacity: 0; visibility: hidden; transition: opacity 450ms var(--m-ease), visibility 0s 450ms; }
-html.js.has-silk-hero .nav__logo { transition: opacity 450ms var(--m-ease); }
-html.js.has-silk-hero:not(.past-hero) .nav .nav__cta { display: none !important; }
-html.js.has-silk-hero.past-hero .nav { background: var(--pearl); box-shadow: 0 1px 0 var(--rule); }
-html.js.has-silk-hero .language-switch, html.js.has-silk-hero .nav__burger span { color: var(--ink); }
+html.js body.signature-home .nav { position: fixed; inset-inline: 0; top: 0; z-index: 1000; background: transparent; transition: background-color 450ms var(--m-ease), box-shadow 450ms var(--m-ease); }
+html.js body.signature-home .nav__wrap { border-bottom-color: transparent; }
+html.js:not(.past-hero) body.signature-home .nav__logo { opacity: 0; visibility: hidden; transition: opacity 450ms var(--m-ease), visibility 0s 450ms; }
+html.js body.signature-home .nav__logo { transition: opacity 450ms var(--m-ease); }
+html.js:not(.past-hero) body.signature-home .nav .nav__cta { display: none !important; }
+html.js.past-hero body.signature-home .nav { background: var(--pearl); box-shadow: 0 1px 0 var(--rule); }
+html.js body.signature-home .language-switch, html.js body.signature-home .nav__burger span { color: var(--ink); }
 body.menu-open .nav { background: var(--pearl) !important; }
 
 /* 4.2 treatments marquee */
@@ -673,3 +673,71 @@ html[lang="ar"] .signature-footer-cta h2 { font: 500 32px/1.35 var(--f-display);
 .footer h4 { color: var(--bronze); }
 .footer__nav a, .footer__contact, .footer__contact a, .footer__tag, .footer__bottom { color: var(--on-noir); }
 .footer__bottom { border-top: 1px solid rgba(244,239,229,.15); }
+
+/* =====================================================================
+   REDESIGN (c): inner pages (brief section 5)
+   ===================================================================== */
+/* 5.1 page header, variant A: silk band, no photo */
+.page-hero--silk { width: 100%; max-width: none; margin: 0; display: block; padding: 120px max(var(--gutter), calc((100% - var(--maxw)) / 2)) 48px;
+  background: #cfc6bd url("/assets/images/silk/silk-poster-mobile.jpg") center / cover no-repeat; }
+@media (min-width: 781px) { .page-hero--silk { background-image: url("/assets/images/silk/silk-poster-desktop.jpg"); padding-top: 150px; padding-bottom: 72px; } }
+.page-hero--silk > .container { max-width: 900px; margin: 0; padding: 0; }
+.page-hero--compact { padding-top: 104px; padding-bottom: 28px; }
+@media (min-width: 781px) { .page-hero--compact { padding-top: 120px; padding-bottom: 40px; } }
+.page-hero .crumbs { font: 400 13px/1.5 var(--f-body); color: var(--ink); margin-bottom: 18px; }
+.page-hero .crumbs a { color: var(--ink); }
+.page-hero .page-hero__title { margin: 0 0 16px; color: var(--ink); letter-spacing: -.01em; }
+.page-hero .page-hero__lede { color: var(--ink); font-size: 16px; line-height: 1.55; max-width: 560px; }
+/* the header sits under the fixed nav on silk pages */
+html.js .page-hero--silk ~ * { position: relative; }
+
+/* 5.1 variant B: pearl, real photo under the text (two columns from 781px) */
+.page-hero--photo { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; padding: 36px 0 40px; display: grid; grid-template-columns: 1fr; gap: 24px; background: var(--pearl); align-items: center; }
+.page-hero--photo > .container { grid-row: 1; grid-column: 1; padding: 0; }
+.page-hero--photo .page-hero__art { grid-row: 2; grid-column: 1; position: relative; height: auto; aspect-ratio: 4 / 5; max-height: 70svh; width: 100%; border-radius: var(--r-photo); overflow: hidden; }
+.page-hero--photo .page-hero__art picture, .page-hero--photo .page-hero__art video, .page-hero--photo .page-hero__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 781px) {
+  .page-hero--photo { grid-template-columns: 1fr 1fr; gap: 56px; padding-block: 56px 64px; }
+  .page-hero--photo .page-hero__art { grid-row: 1; grid-column: 2; aspect-ratio: auto; min-height: 480px; height: 100%; max-height: none; }
+}
+
+/* 5.2 services: text cards, no images */
+.page-hero ~ .services .cat-card, .services .cat-card { display: block; background: var(--pearl-deep); border: 0; border-top: 2px solid var(--bronze); border-radius: 20px; padding: 26px 24px; margin-block: 0 16px; overflow: visible; }
+.services .cat-card__body { padding: 0; grid-column: auto; }
+.services .cat-card__ico { display: none; }
+.services .cat-card__title { font: 400 30px/1.1 var(--f-display); margin: 0 0 8px; }
+html[lang="ar"] .services .cat-card__title { font-size: 25px; font-weight: 500; }
+.services .cat-card__desc { color: var(--ink-soft); margin: 0 0 14px; }
+.cat-chip { color: var(--ink); }
+
+/* 5.4 alternate pearl / pearl-deep; noir only for reviews and the footer */
+main > section.section { background: var(--pearl); }
+main > section.section:nth-of-type(even):not(.sig-reviews) { background: var(--pearl-deep); }
+.cta-band, .why, .section.why { background: var(--pearl-deep) !important; color: var(--ink); }
+.cta-band :is(h2, p, .cta-band__title, .cta-band__sub), .why :is(h2, h3, p, .section__title, .feat__title, .feat__desc) { color: var(--ink) !important; }
+.cta-band .btn--ghost { color: var(--ink); border-color: var(--ink); }
+.why .why__bg { display: none; }
+
+/* /about: reception photo inside "Care that starts with listening" */
+.about__reception { margin: 24px 0; border-radius: var(--r-photo); overflow: hidden; aspect-ratio: 3 / 2; }
+.about__reception img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* right to left */
+html[dir="rtl"] .page-hero--photo > .container { text-align: start; }
+a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+.bk__form > .bk-progress { height: 2px !important; min-height: 0; padding: 0 !important; margin: 0 0 1.6rem !important; border: 0 !important; background: var(--card-line) !important; }
+/* contrast: noir stays on the reviews; a soft pearl veil keeps text on silk at 4.5:1 or better */
+main > section.section.sig-reviews { background: var(--noir) !important; }
+.hero-silk-section { background-image: radial-gradient(ellipse 75% 42% at 50% 46%, rgba(244,238,233,.62), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-poster-mobile.jpg"); }
+@media (min-width: 781px) { .hero-silk-section { background-image: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(244,238,233,.86), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-poster-desktop.jpg"); } }
+.hero-silk-veil { display: none; }
+.hero-silk__inner, .hero-silk__panel { z-index: 1; }
+.page-hero--silk { position: relative; isolation: isolate; }
+.page-hero--silk::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(244,238,233,.66), rgba(244,238,233,.38) 70%, rgba(244,238,233,.2)); }
+html[dir="rtl"] .page-hero--silk::before { background: linear-gradient(270deg, rgba(244,238,233,.66), rgba(244,238,233,.38) 70%, rgba(244,238,233,.2)); }
+.signature-footer-cta { position: relative; isolation: isolate; }
+.signature-footer-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(244,238,233,.5), rgba(244,238,233,0)); }
+@media (min-width: 1161px) { .nav .nav__menu-book { display: none !important; } }
+.svc__aside .info-card:last-child { background: var(--pearl-deep) !important; color: var(--ink) !important; border: 0; border-top: 2px solid var(--bronze); }
+.svc__aside .info-card:last-child :is(p, a:not(.btn), .info-card__text) { color: var(--ink) !important; }
