@@ -116,36 +116,95 @@
     });
   }
 
-  /* ---------------------------------------------------------------- 2c care cycle */
-  function careCycle() {
-    var list = $('.sig-services-list');
-    var media = $('.m-care-media');
-    if (!list || !media) return;
-    var rows = $$('.sig-service', list), imgs = $$('img', media);
-    var i = 0, timer = null, live = false, held = false;
-    function show(n) {
-      i = n;
+  /* ---------------------------------------------------------------- 2c care: entrance, chips, cycle
+     Markup comes from tools/build.py care_section (EN and AR). Static unless
+     motion is allowed: .care-anim switches on the hidden start states. */
+  function careMotion() {
+    var sec = $('.sig-care');
+    var rows = sec ? $$('.care-row', sec) : [];
+    if (!rows.length || reduce || !IO) return;
+    sec.classList.add('care-anim');
+
+    // heading: one overflow mask per word (text stays one readable heading)
+    var h = $('.care-title', sec);
+    if (h && !h.querySelector('.cw')) {
+      var words = h.textContent.trim().split(/\s+/);
+      h.setAttribute('aria-label', h.textContent.trim());
+      h.textContent = '';
+      words.forEach(function (w, i) {
+        var mask = document.createElement('span'), inner = document.createElement('span');
+        mask.className = 'cw'; mask.setAttribute('aria-hidden', 'true');
+        inner.textContent = w; inner.style.setProperty('--i', i);
+        mask.appendChild(inner); h.appendChild(mask);
+        if (i < words.length - 1) h.appendChild(document.createTextNode(' '));
+      });
+    }
+
+    // the same chip height for every row, and the full-bleed sheen geometry
+    function measure() {
+      var max = 0;
+      rows.forEach(function (r) { var ul = $('.care-chips ul', r); if (ul) max = Math.max(max, ul.scrollHeight); });
+      if (max) sec.style.setProperty('--chips-h', max + 'px');
+      var vw = document.documentElement.clientWidth;
+      rows.forEach(function (r) {
+        var left = r.getBoundingClientRect().left;
+        r.style.setProperty('--bleed-l', (-left) + 'px');
+        r.style.setProperty('--bleed-w', vw + 'px');
+      });
+    }
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener('load', measure);
+    window.addEventListener('resize', measure);
+    rows[0].classList.add('is-open');   // reserve one chip row from the start: no height change later
+
+    var current = 0, timer = null, resumeTimer = null, started = false, live = false, held = false;
+    function activate(n, timed) {
+      current = n;
       rows.forEach(function (r, k) {
-        r.classList.toggle('is-current', k === n);
+        r.classList.toggle('is-active', k === n);
+        r.classList.toggle('is-open', k === n);
         r.classList.remove('is-timing');
       });
-      imgs.forEach(function (im, k) { im.classList.toggle('is-current', k === n); });
-      if (live && !held && !reduce) { void rows[n].offsetWidth; rows[n].classList.add('is-timing'); }
+      if (timed) { void rows[n].offsetWidth; rows[n].classList.add('is-timing'); }
     }
-    function tick() { show((i + 1) % rows.length); }
     function run() {
-      clearInterval(timer);
-      rows.forEach(function (r) { r.classList.remove('is-timing'); });
-      if (live && !held && !reduce) { show(i); timer = setInterval(tick, 5000); }
+      clearTimeout(timer);
+      if (!started || held || !live) {
+        rows.forEach(function (r) { r.classList.remove('is-timing'); });
+        return;
+      }
+      activate(current, true);
+      timer = setTimeout(function () { current = (current + 1) % rows.length; run(); }, 3600);
+    }
+    function hold(k) {
+      held = true;
+      clearTimeout(timer); clearTimeout(resumeTimer);
+      if (started) activate(k, false);
+    }
+    function release() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { held = false; run(); }, 6000);
     }
     rows.forEach(function (r, k) {
-      r.addEventListener('mouseenter', function () { held = true; show(k); run(); });
-      r.addEventListener('focus', function () { held = true; show(k); run(); });
-      r.addEventListener('mouseleave', function () { held = false; run(); });
-      r.addEventListener('blur', function () { held = false; run(); });
+      r.addEventListener('mouseenter', function () { hold(k); });
+      r.addEventListener('focusin', function () { hold(k); });
+      r.addEventListener('touchstart', function () { hold(k); }, { passive: true });
+      r.addEventListener('mouseleave', release);
+      r.addEventListener('focusout', function (e) { if (!r.contains(e.relatedTarget)) release(); });
+      r.addEventListener('touchend', release, { passive: true });
     });
-    show(0);
-    if (!reduce) whenLive(list, 0.3, function (v) { live = v; run(); });
+
+    once(sec, 0.3, function () {
+      sec.classList.add('is-in');
+      setTimeout(function () {
+        sec.classList.add('care-ready');
+        started = true;
+        if (held) { activate(current, false); return; }
+        run();
+      }, 2300);
+    });
+    whenLive(sec, 0, function (v) { live = v; run(); });
   }
 
   /* ---------------------------------------------------------------- 2e reviews */
@@ -394,7 +453,7 @@
   intro();
   groups();
   function boot() {
-    [heroSilk, marquee, careCycle, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careMotion, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }

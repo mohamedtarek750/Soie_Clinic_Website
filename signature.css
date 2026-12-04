@@ -748,3 +748,82 @@ html[dir="rtl"] .page-hero--silk::before { background: linear-gradient(270deg, r
 .why .feat__desc { color: var(--ink-soft) !important; }
 .why .feats, .why .feat-grid { gap: 14px !important; background: none !important; border: 0 !important; }
 .cta-band em, .cta-band__title em, .why em { color: inherit !important; }
+
+/* =====================================================================
+   HOME "Find the care you need." (template: tools/build.py care_section,
+   behaviour: motion.js careMotion). Static by default (no JS, reduced
+   motion): every row shows its chips and every line is drawn.
+   ===================================================================== */
+.sig-care { --c-out: cubic-bezier(.25,1,.5,1); --c-io: cubic-bezier(.65,0,.35,1); --chips-h: 46px;
+  position: relative; width: 100%; max-width: none; margin: 0; overflow-x: clip;
+  padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2)); }
+.care-rule, .care-list-rule, .care-rowline { position: absolute; inset-inline: 0; height: 1px; background: var(--rule); transform-origin: left center; }
+html[dir="rtl"] :is(.care-rule, .care-list-rule, .care-rowline, .care-progress) { transform-origin: right center; }
+.care-rule { top: 0; inset-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2)); }
+.care-all { display: inline-flex; flex-direction: column; gap: 3px; margin-top: 22px; color: var(--ink); text-decoration: none !important; font-size: 15px; }
+.care-thread { display: block; width: 100%; height: 9px; overflow: visible; }
+.sig-care .care-list { position: relative; border-top: 0; }
+.care-list-rule { top: 0; }
+.sig-care .care-row { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0 16px; padding: 22px 0; border-bottom: 0; isolation: isolate; }
+.care-rowline { bottom: 0; }
+.care-row__link { grid-column: 1; color: var(--ink); text-decoration: none; display: block; }
+.care-chev { grid-column: 2; grid-row: 1; align-self: center; display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; }
+.care-chev .sig-chevron { margin: 0; }
+.care-chips { grid-column: 1 / -1; }
+.care-chips ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 15px 0 0; list-style: none; }
+@media (max-width: 780px) { .care-chips ul { flex-wrap: nowrap; } }
+.care-chip { display: inline-block; font: 500 11.2px/1.2 var(--f-body); color: #4a413b; border: 1px solid #c9bdb3; border-radius: 999px; padding: 6px 9px; background: rgba(255,255,255,.45); text-decoration: none; white-space: nowrap; }
+.care-chip:hover, .care-chip:focus-visible { border-color: var(--ink); }
+.care-progress { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: #a07f68; transform: scaleX(0); opacity: 0; transform-origin: left center; z-index: 1; }
+.care-sheen { position: absolute; top: 0; bottom: 0; left: var(--bleed-l, 0); width: var(--bleed-w, 100%); overflow: hidden; z-index: -1; opacity: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
+.care-sheen i { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 150%;
+  background: linear-gradient(100deg, transparent 28%, rgba(255,255,255,.55) 46%, rgba(255,252,248,.18) 56%, transparent 72%); transform: translateX(calc(-62% * var(--m-dir))); }
+html[dir="rtl"] .care-sheen i { background: linear-gradient(260deg, transparent 28%, rgba(255,255,255,.55) 46%, rgba(255,252,248,.18) 56%, transparent 72%); }
+
+/* ---- animated mode (JS adds .care-anim only when motion is allowed) ---- */
+.care-anim .care-rule, .care-anim .care-list-rule, .care-anim .care-rowline { transform: scaleX(0); transition: transform .9s var(--c-out); }
+.care-anim .care-rule { transition-delay: .15s; }
+.care-anim .care-list-rule { transition-delay: 1.5s; }
+.care-anim .cw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.care-anim .cw > span { display: inline-block; transform: translateY(112%); transition: transform .95s var(--c-out); transition-delay: calc(.35s + var(--i) * 70ms); }
+.care-anim .care-copy { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--c-out) .95s, transform .8s var(--c-out) .95s; }
+.care-anim .care-all { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--c-out) 1.25s, transform .7s var(--c-out) 1.25s; }
+.care-anim .care-thread path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--c-io) 1.5s; }
+.care-anim .care-row { opacity: 0; transform: translateY(18px); transition: opacity .85s var(--c-out), transform .85s var(--c-out); }
+.care-anim .care-row:nth-child(2) { transition-delay: 1.70s; } .care-anim .care-row:nth-child(2) .care-rowline { transition-delay: 1.80s; }
+.care-anim .care-row:nth-child(3) { transition-delay: 1.84s; } .care-anim .care-row:nth-child(3) .care-rowline { transition-delay: 1.94s; }
+.care-anim .care-row:nth-child(4) { transition-delay: 1.98s; } .care-anim .care-row:nth-child(4) .care-rowline { transition-delay: 2.08s; }
+.care-anim.is-in :is(.care-rule, .care-list-rule, .care-rowline) { transform: scaleX(1); }
+.care-anim.is-in .cw > span, .care-anim.is-in .care-copy, .care-anim.is-in .care-all, .care-anim.is-in .care-row { opacity: 1; transform: none; }
+.care-anim.is-in .care-thread path { stroke-dashoffset: 0; }
+/* chips: one container open at a time, the same reserved height for every row */
+.care-anim .care-chips { height: 0; overflow: hidden; transition: height .6s var(--c-io); }
+.care-anim .care-row.is-open .care-chips { height: var(--chips-h); }
+.care-anim .care-chips li { opacity: 0; transform: translateY(10px); transition: opacity .3s var(--c-out), transform .3s var(--c-out); }
+.care-anim .care-row.is-active .care-chips li { opacity: 1; transform: none; transition: opacity .55s var(--c-out), transform .55s var(--c-out); }
+.care-anim .care-row.is-active .care-chips li:nth-child(1) { transition-delay: .22s; }
+.care-anim .care-row.is-active .care-chips li:nth-child(2) { transition-delay: .29s; }
+.care-anim .care-row.is-active .care-chips li:nth-child(3) { transition-delay: .36s; }
+.care-anim .care-row.is-active .care-chips li:nth-child(4) { transition-delay: .43s; }
+.care-anim .care-row.is-active .care-chips li:nth-child(5) { transition-delay: .50s; }
+/* cycle state: after the entrance the rows switch to quick 0.6s state transitions */
+.care-anim.care-ready .care-row { transition: opacity .6s var(--c-out); transition-delay: 0s; }
+.care-anim.care-ready .care-row:not(.is-active) { opacity: .48; }
+.care-anim .care-chev { transition: transform .6s var(--c-io); }
+.care-anim .care-row.is-active .care-chev { transform: rotate(calc(90deg * var(--m-dir))); }
+.care-anim .care-progress { transition: opacity .6s var(--c-out); }
+.care-anim .care-row.is-timing .care-progress { opacity: 1; animation: care-progress 3.6s linear forwards; }
+@keyframes care-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.care-anim .care-sheen { transition: opacity .6s var(--c-out); }
+.care-anim .care-row.is-timing .care-sheen { opacity: 1; }
+.care-anim .care-row.is-timing .care-sheen i { animation: care-sheen 3.6s linear forwards; }
+@keyframes care-sheen { from { transform: translateX(calc(-62% * var(--m-dir))); } to { transform: translateX(calc(-10% * var(--m-dir))); } }
+@media (prefers-reduced-motion: reduce) { .care-sheen, .care-progress { display: none; } }
+/* 390-420px: the "Laser & body" chips need ~372px at the spec size; tighten slightly so every row fits on one line */
+@media (max-width: 420px) {
+  .sig-care { padding-inline: 16px; }
+  .care-rule { inset-inline: 16px; }
+  .care-chips ul { gap: 5px; }
+  .care-chip { padding-inline: 7px; }
+}

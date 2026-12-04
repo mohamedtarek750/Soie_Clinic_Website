@@ -606,6 +606,45 @@ def home_reviews():
     home_marquee_and_care()
 
 
+CARE_ROWS = [
+    ("/services", "Skin & injectables", "Facials, skin boosters, Botox and fillers",
+     [("Botox", "البوتوكس", "botox"), ("Fillers", "الفيلر", "dermal-filler"), ("Hydrafacial", "هيدرافيشيال", "hydrafacial"),
+      ("Skin boosters", "سكن بوستر", "skin-boosters"), ("Peeling", "التقشير", "peeling")]),
+    ("/services/laser", "Laser & body", "Hair reduction, skin texture and body care",
+     [("Laser hair removal", "إزالة الشعر بالليزر", "laser-hair-removal"), ("Skin laser", "ليزر البشرة", "laser"),
+      ("Body contouring", "نحت الجسم", "body-contouring"), ("Cellulite", "السيلوليت", "cellulite-treatment")]),
+    ("/services/dentistry", "Dental care", "Whitening, veneers and smile design",
+     [("Veneers", "الفينير", "veneers"), ("Whitening", "التبييض", "dentistry"),
+      ("Implants", "زراعة الأسنان", "dental-implants"), ("Orthodontics", "تقويم الأسنان", "orthodontics")]),
+]
+CARE_THREAD = ('<svg class="care-thread" viewBox="0 0 86 9" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+               '<path d="M0 5 C 14 1.5, 26 8, 43 4.6 S 72 1.8, 86 5" fill="none" stroke="currentColor" stroke-width="1.1" '
+               'stroke-linecap="round" pathLength="1" vector-effect="non-scaling-stroke"/></svg>')
+
+
+def care_section():
+    rows = []
+    for href, title, sub, chips in CARE_ROWS:
+        for en_, ar_, _ in chips:
+            pair(en_, ar_)
+        lis = "".join(f'<li><a class="care-chip" href="/services/{slug}">{e(en_)}</a></li>' for en_, _, slug in chips)
+        rows.append(
+            f'<div class="sig-service care-row">'
+            f'<span class="care-sheen" aria-hidden="true"><i></i></span>'
+            f'<a class="care-row__link" href="{href}"><span class="sig-service-title">{e(title)}</span>'
+            f'<span class="sig-service-sub">{e(sub)}</span></a>'
+            f'<span class="care-chev" aria-hidden="true"><span class="sig-chevron"></span></span>'
+            f'<div class="care-chips"><ul>{lis}</ul></div>'
+            f'<span class="care-rowline" aria-hidden="true"></span><span class="care-progress" aria-hidden="true"></span></div>')
+    return ('<span class="care-rule" aria-hidden="true"></span>'
+            '<div class="care-intro"><h2 class="sig-section-title care-title" id="care-title">Find the care you need.</h2>'
+            '<p class="sig-section-copy care-copy">Start with what you would like to improve. We can help you understand the '
+            'options and decide where to begin.</p>'
+            f'<a class="care-all" href="/services"><span>All treatments</span>{CARE_THREAD}</a></div>'
+            '<div class="sig-services-list care-list"><span class="care-list-rule" aria-hidden="true"></span>'
+            + "".join(rows) + "</div>")
+
+
 def visit_branches():
     cards = []
     for b in SITE["branches"]:
@@ -634,6 +673,12 @@ def home_marquee_and_care():
     if "<!--GEN:marquee-->" not in html:
         html = re.sub(r'(<div class="sig-hero-foot[^"]*">.*?</div>)', r'\1\n<!--GEN:marquee--><!--/GEN:marquee-->', html, count=1, flags=re.S)
     html = replace_region(html, "marquee", strip)
+    # the care section is generated so EN and AR share one template (rows, chips, thread)
+    if "<!--GEN:care-->" not in html:
+        html = re.sub(r'(<section class="sig-care[^"]*" id="care" aria-labelledby="care-title">).*?(</section>)',
+                      r'\1<!--GEN:care--><!--/GEN:care-->\2', html, count=1, flags=re.S)
+        html = html.replace('class="sig-care sig-wrap sig-rule"', 'class="sig-care sig-wrap"', 1)
+    html = replace_region(html, "care", care_section())
     # the care section has no image (redesign brief 4.3)
     html = re.sub(r"<!--GEN:care-media-->.*?<!--/GEN:care-media-->", "", html, flags=re.S)
     html = replace_region(html, "visit-branches", visit_branches())
