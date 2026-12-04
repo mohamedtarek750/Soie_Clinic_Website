@@ -1344,3 +1344,7 @@ body.menu-open .nav { position: fixed; top: 0; left: 0; right: 0; }
 
 /* reduced motion: the still frame only (motion.js also pauses the video) */
 @media (prefers-reduced-motion: reduce) { .hero-silk { display: none; } }
+
+/* RTL header: the language link sits next to the menu button, as on the English pages */
+@media (max-width: 1160px) { html[dir="rtl"] .nav__wrap .language-switch { margin-left: 0; margin-right: auto; } }
+html[lang="ar"] .hero-silk__title { font: 500 17px/1.5 "IBM Plex Sans Arabic", Tahoma, sans-serif !important; letter-spacing: 0 !important; text-transform: none; direction: rtl; }
