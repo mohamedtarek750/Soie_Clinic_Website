@@ -1089,6 +1089,7 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "Laser Hair Removal": "إزالة الشعر بالليزر",
 "Dental Implants": "زراعة الأسنان",
 "Orthodontics": "تقويم الأسنان",
+"Laser hair-removal session on a forearm at Soie Clinics": "جلسة إزالة الشعر بالليزر على الساعد في عيادات سواي",
 "Inside Soie": "داخل سواي",
 "Specialties in our team": "التخصصات في فريقنا",
 "Saturday to Thursday 10:00 AM to 11:00 PM": "من السبت إلى الخميس من 10 صباحًا حتى 11 مساءً",

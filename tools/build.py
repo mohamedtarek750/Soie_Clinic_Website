@@ -825,7 +825,7 @@ def reviews_block(lang):
         '<div class="rv2__stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Client reviews">' + "".join(items) + '</div>'
         '<div class="rv2__ctrl"><div class="rv2__meter"><span class="rv2__bar" aria-hidden="true"><span></span></span>'
         '<span class="rv2__count" aria-hidden="true"></span></div>'
-        '<div class="rv2__btns"><button class="rv2__btn rv2__toggle" type="button" aria-pressed="false" aria-label="Pause reviews"></button>'
+        '<div class="rv2__btns">'
         f'<button class="rv2__btn rv2__prev" type="button" aria-label="Previous review">{RV_ARROW}</button>'
         f'<button class="rv2__btn rv2__next" type="button" aria-label="Next review">{RV_ARROW}</button></div></div>'
         '<p class="rv2__live" aria-live="polite"></p>'
@@ -966,8 +966,7 @@ def results_cards():
         '<div class="results__head"><h2 class="sig-section-title results__title" id="results-title">See the results.</h2>'
         '<p class="sig-section-copy results__lead">A few results from our clients. Tap one to see more like it.</p></div>'
         '<div class="results__row" tabindex="0" aria-label="Client results, scroll horizontally">' + "".join(cards) + '</div>'
-        '<div class="results__progress"><div class="results__segs" aria-hidden="true"></div>'
-        '<button class="results__toggle" type="button" aria-pressed="false" aria-label="Pause results"></button></div>'
+        '<div class="results__progress"><div class="results__segs" aria-hidden="true"></div>''</div>'
         '<div class="results__actions"><a class="btn" href="/before-after">See all results</a>'
         '<a class="btn btn--outline" href="/book" data-open-booking>Book appointment</a></div>'
         '<p class="results__note">Results vary from person to person.</p>')

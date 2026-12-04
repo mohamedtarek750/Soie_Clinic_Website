@@ -372,7 +372,6 @@
     if (!row) return;
     var cards = $$('.result-card', row);
     var segsBox = $('.results__segs', sec);
-    var toggle = $('.results__toggle', sec);
     if (!cards.length || !segsBox) return;
 
     var wide = window.matchMedia ? window.matchMedia('(min-width: 781px)') : { matches: false };
@@ -417,7 +416,6 @@
 
     // reduced motion (or no observer): no entrance, no advance; segments only mark the position
     if (reduce || !IO) {
-      if (toggle) toggle.hidden = true;
       row.addEventListener('scroll', function () { mark(nearestStop(), false); }, { passive: true });
       if (wide.addEventListener) wide.addEventListener('change', function () { buildSegs(); mark(nearestStop(), false); });
       return;
@@ -437,15 +435,11 @@
     var btns = $$('.results__actions .btn', sec);
     set(btns[0], 700); set(btns[1], 800);
 
-    var started = false, live = false, held = false, hovering = false, focused = false, userPaused = false, resumeTimer = null;
-    function running() { return started && live && !held && !hovering && !focused && !userPaused; }
-    function sync() {
-      segsBox.classList.toggle('is-paused', !running());
-      if (toggle) {
-        toggle.setAttribute('aria-pressed', String(userPaused));
-        toggle.setAttribute('aria-label', t(userPaused ? 'Play results' : 'Pause results'));
-      }
-    }
+    // runs on its own; a finger on the row holds it, and once a swipe settles the
+    // count starts again from the card the visitor stopped on
+    var started = false, live = false, held = false, touching = false, focused = false, settleT = null;
+    function running() { return started && live && !held && !focused; }
+    function sync() { segsBox.classList.toggle('is-paused', !running()); }
     segsBox.addEventListener('animationend', function (e) {
       if (!running() || !e.target.parentNode.classList.contains('is-active')) return;
       var next = stop + 1;
@@ -453,25 +447,23 @@
       else { scrollToStop(next); mark(next, true); }
       sync();
     });
-    function interacted() {
-      held = true; sync();
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(function () { held = false; mark(nearestStop(), true); sync(); }, 6000);
-    }
-    row.addEventListener('touchstart', interacted, { passive: true });
-    row.addEventListener('pointerdown', interacted, { passive: true });
-    row.addEventListener('wheel', interacted, { passive: true });
+    function restart() { held = false; mark(nearestStop(), started); sync(); }
+    function settleSoon() { held = true; sync(); clearTimeout(settleT); if (!touching) settleT = setTimeout(restart, 220); }
+    function down() { touching = true; held = true; clearTimeout(settleT); sync(); }
+    function up() { if (!touching) return; touching = false; settleSoon(); }
+    row.addEventListener('touchstart', down, { passive: true });
+    row.addEventListener('touchend', up, { passive: true });
+    row.addEventListener('touchcancel', up, { passive: true });
+    row.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') down(); }, { passive: true });
+    window.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') up(); }, { passive: true });
+    row.addEventListener('wheel', settleSoon, { passive: true });
     row.addEventListener('scroll', function () {
       if (Date.now() - programmatic < 900) return;
-      var k = nearestStop();
-      if (k !== stop) mark(k, true);
-      interacted();
+      settleSoon();
     }, { passive: true });
-    row.addEventListener('mouseenter', function () { hovering = true; sync(); });
-    row.addEventListener('mouseleave', function () { hovering = false; sync(); });
-    row.addEventListener('focusin', function () { focused = true; sync(); });
+    // keyboard focus only (a tap leaves focus behind without meaning "stop")
+    row.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) { focused = true; sync(); } });
     row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) { focused = false; sync(); } });
-    if (toggle) toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
     if (wide.addEventListener) wide.addEventListener('change', function () { buildSegs(); mark(nearestStop(), started); sync(); });
 
     var io = new IntersectionObserver(function (es) {
@@ -502,7 +494,7 @@
     var n = items.length;
     if (!n) return;
     var bar = $('.rv2__bar', sec), count = $('.rv2__count', sec), live = $('.rv2__live', sec);
-    var toggle = $('.rv2__toggle', sec), prevB = $('.rv2__prev', sec), nextB = $('.rv2__next', sec);
+    var prevB = $('.rv2__prev', sec), nextB = $('.rv2__next', sec);
     var A = 'cubic-bezier(0.16, 1, 0.3, 1)';
     var canAnim = !reduce && IO && typeof Element.prototype.animate === 'function';
     var cur = 0, busy = false;
@@ -604,9 +596,9 @@
     }
 
     /* ---- auto-advance state */
-    var started = false, onScreen = false, held = false, hovering = false, focused = false, userPaused = false, resumeT = null;
+    var started = false, onScreen = false, held = false, focused = false;
     function anyOpen() { return items.some(function (it) { return it.classList.contains('is-open'); }); }
-    function running() { return canAnim && started && onScreen && !held && !hovering && !focused && !userPaused && !anyOpen(); }
+    function running() { return canAnim && started && onScreen && !held && !focused && !anyOpen(); }
     function restartBar() {
       if (!bar || reduce) return;
       bar.classList.remove('is-run');
@@ -616,10 +608,6 @@
     }
     function sync() {
       if (bar && !reduce) bar.classList.toggle('is-paused', !running());
-      if (toggle) {
-        toggle.setAttribute('aria-pressed', String(userPaused));
-        toggle.setAttribute('aria-label', t(userPaused ? 'Play reviews' : 'Pause reviews'));
-      }
     }
 
     function go(k, byUser) {
@@ -645,16 +633,12 @@
         restartBar();
       }
     }
-    function interacted() {
-      held = true; sync();
-      clearTimeout(resumeT);
-      resumeT = setTimeout(function () { held = false; sync(); }, 6000);
-    }
+    // any manual change starts the count again from the review now shown
+    function interacted() { held = false; restartBar(); sync(); }
 
     if (bar) bar.addEventListener('animationend', function () { if (running()) go(cur + 1, false); });
     if (prevB) prevB.addEventListener('click', function () { interacted(); go(cur - 1, true); });
     if (nextB) nextB.addEventListener('click', function () { interacted(); go(cur + 1, true); });
-    if (toggle) toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
     $$('.rv-item__more', stage).forEach(function (b) {
       b.addEventListener('click', function () {
         var it = b.closest('.rv-item');
@@ -675,17 +659,17 @@
       go(cur + ((e.key === 'ArrowRight') !== rtl ? 1 : -1), true);
     });
     var tx = null, ty = 0;
-    stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; held = true; clearTimeout(resumeT); sync(); }, { passive: true });
+    stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; held = true; sync(); }, { passive: true });
     stage.addEventListener('touchend', function (e) {
       if (tx === null) return;
       var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       tx = null;
-      interacted();
+      held = false;
       if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) go(cur + ((dx < 0) !== rtl ? 1 : -1), true);
+      else interacted();
     }, { passive: true });
-    stage.addEventListener('mouseenter', function () { hovering = true; sync(); });
-    stage.addEventListener('mouseleave', function () { hovering = false; sync(); });
-    stage.addEventListener('focusin', function () { focused = true; sync(); });
+    stage.addEventListener('touchcancel', function () { tx = null; interacted(); }, { passive: true });
+    stage.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) { focused = true; sync(); } });
     stage.addEventListener('focusout', function (e) { if (!stage.contains(e.relatedTarget)) { focused = false; sync(); } });
 
     // lines are measured now, again once fonts are in, and on width changes
@@ -700,7 +684,7 @@
     });
     mark();
 
-    if (!canAnim) { if (toggle) toggle.hidden = true; return; }
+    if (!canAnim) return;
 
     /* ---- entrance, once at 20% */
     sec.classList.add('rv2-anim');
