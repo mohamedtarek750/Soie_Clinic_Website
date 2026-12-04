@@ -332,3 +332,182 @@ a.language-switch:hover { text-decoration: underline; }
 .rv-text blockquote p { margin: 0; }
 .rv-text cite { display: block; font-style: normal; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 html[lang="ar"] .rv-text cite { letter-spacing: 0; }
+
+/* =====================================================================
+   MOTION (one block; behaviour in motion.js + script.js initReveals).
+   Quiet luxury: slow, soft, never bouncy. Transform and opacity only.
+   Hidden start states exist only under html.js; reduced motion at the end.
+   ===================================================================== */
+:root { --m-ease: cubic-bezier(.2,.8,.2,1); --m-in: 800ms; --m-dir: 1; }
+html[dir="rtl"] { --m-dir: -1; }
+
+/* 1c reveals: text rises 16px, groups stagger 70ms (delays set by JS), images settle from .97 */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--m-ease), transform var(--m-in) var(--m-ease); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js .m-img[data-reveal], .js [data-reveal] .m-img { transform: scale(.97); transition: opacity 800ms var(--m-ease), transform 800ms var(--m-ease); }
+.js .m-img[data-reveal].is-in, .js [data-reveal].is-in .m-img { transform: none; }
+
+/* 1a intro: cream veil, the signature wipes in like handwriting, then the veil fades */
+html.m-intro::after {
+  content: ""; position: fixed; inset: 0; z-index: 10000;
+  background: var(--sand) url("/assets/images/logo.png") center / 160px auto no-repeat;
+  animation: m-veil 1.8s var(--m-ease) forwards;
+}
+html.m-intro::before {
+  content: ""; position: fixed; z-index: 10001; top: 50%; left: 50%; width: 180px; height: 180px;
+  transform: translate(-50%, -50%); transform-origin: right center; background: var(--sand);
+  animation: m-write 1.1s cubic-bezier(.45,.05,.35,1) .1s forwards;
+}
+html[dir="rtl"].m-intro::before { transform-origin: left center; }
+html.m-intro-out::after, html.m-intro-out::before { opacity: 0 !important; transition: opacity 450ms var(--m-ease); animation: none; }
+@keyframes m-write { from { transform: translate(-50%, -50%) scaleX(1); } to { transform: translate(-50%, -50%) scaleX(0); } }
+@keyframes m-veil { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+/* 1b silk thread under page titles: draws once, about 1.2s */
+.page-hero__thread { display: block !important; width: min(420px, 70%); height: 20px; margin-top: 1.2rem; overflow: visible; }
+html[dir="rtl"] .page-hero__thread { transform: scaleX(-1); }
+.page-hero__thread path { stroke: var(--line-strong); stroke-width: 1; }
+html.js .page-hero__thread path { stroke-dasharray: 520; stroke-dashoffset: 520; }
+.page-hero__thread.is-in path { animation: m-draw 1.2s var(--m-ease) forwards; }
+@keyframes m-draw { to { stroke-dashoffset: 0; } }
+
+/* 1d arrows slide a few pixels in the reading direction */
+.sig-arrow, .btn__arrow, .text-link svg, .device-card__link svg { transition: transform 450ms var(--m-ease); }
+a:hover > .sig-arrow, a:hover .btn__arrow, a:focus-visible .btn__arrow, .text-link:hover svg, .device-card:hover .device-card__link svg,
+.sig-round-arrow:hover .sig-arrow, a:hover .sig-round-arrow .sig-arrow { transform: translateX(calc(4px * var(--m-dir))); }
+
+/* 2a home hero: lines rise in turn; the portrait zooms very slowly, once */
+html.js .sig-hero .sig-hero-text > * { display: inline-block; opacity: 0; transform: translateY(16px); animation: m-rise 900ms var(--m-ease) forwards; }
+html.js .sig-hero .sig-hero-text > :nth-child(3), html.js .sig-hero .sig-hero-text > em { animation-delay: 160ms; }
+@keyframes m-rise { to { opacity: 1; transform: none; } }
+.sig-portrait img { animation: m-portrait 14s var(--m-ease) both; }
+@keyframes m-portrait { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+/* 2b treatments strip */
+.m-marquee { padding-block: 22px; border-bottom: 1px solid var(--line); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.m-row { display: flex; width: max-content; gap: 0; }
+.m-row + .m-row { margin-top: 10px; }
+.m-track { display: flex; gap: 10px; margin: 0; padding: 0 5px; list-style: none; }
+.m-track a { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 30px; font-size: 13px; color: var(--char); white-space: nowrap; text-decoration: none; transition: border-color 400ms var(--m-ease); }
+.m-track a:hover, .m-track a:focus-visible { border-color: var(--char); }
+.m-marquee .m-row { animation: m-slide 60s linear infinite; animation-play-state: paused; }
+.m-marquee .m-row:nth-child(2) { animation-duration: 70s; animation-direction: reverse; }
+.m-marquee.is-running .m-row { animation-play-state: running; }
+.m-marquee.is-running:hover .m-row, .m-marquee.is-running:focus-within .m-row { animation-play-state: paused; }
+@keyframes m-slide { from { transform: translateX(0); } to { transform: translateX(calc(-50% * var(--m-dir))); } }
+.no-js .m-marquee, .m-marquee.is-static { -webkit-mask-image: none; mask-image: none; }
+.no-js .m-row, .m-marquee.is-static .m-row { width: auto; flex-wrap: wrap; animation: none; }
+.no-js .m-track, .m-marquee.is-static .m-track { flex-wrap: wrap; }
+
+/* 2c care: rows highlight in turn with a thin 5s progress line; image cross-fades */
+.sig-service { position: relative; transition: opacity 600ms var(--m-ease); }
+.sig-services-list:has(.is-current) .sig-service:not(.is-current) { opacity: .55; }
+.sig-service::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: var(--char); transform: scaleX(0); transform-origin: left; }
+html[dir="rtl"] .sig-service::after { transform-origin: right; }
+.sig-service.is-timing::after { animation: m-fill 5s linear forwards; }
+@keyframes m-fill { to { transform: scaleX(1); } }
+.m-care-media { position: relative; aspect-ratio: 4 / 3; margin-top: 28px; border-radius: 18px; overflow: hidden; background: var(--sand-deep); }
+.m-care-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 900ms var(--m-ease); }
+.m-care-media img.is-current, .no-js .m-care-media img:first-child { opacity: 1; }
+
+/* 2d + 5 device cards: lift 6px with a slow image zoom */
+.device-card { transition: transform 600ms var(--m-ease); }
+.device-card__image { overflow: hidden; }
+.device-card__image img { transition: transform 1400ms var(--m-ease); }
+@media (hover: hover) {
+  .device-card:hover { transform: translateY(-6px); }
+  .device-card:hover .device-card__image img { transform: scale(1.04); }
+}
+
+/* 2e reviews: equal-height text cards, progress line, pause button */
+.sig-reviews .rv__strip { align-items: stretch; scroll-snap-type: x mandatory; }
+.rv-card { flex: 0 0 300px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; margin: 0; }
+.rv-card__stars { color: var(--char); letter-spacing: 2px; font-size: 13px; margin: 0; }
+.rv-card__date { font-size: 12px; margin: 0; opacity: .75; }
+.rv-card blockquote { margin: 0; flex: 1; }
+.rv-card blockquote p { margin: 0 0 .5em; font-size: .95rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.rv-card__source { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+html[lang="ar"] .rv-card__source { letter-spacing: 0; }
+.rv-card__shot { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 12px; color: var(--char); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
+.rv-progress { flex: 1; height: 1px; background: var(--line); margin-inline: 18px; overflow: hidden; max-width: 220px; }
+.rv-progress span { display: block; height: 100%; background: var(--char); transform: scaleX(0); transform-origin: left; }
+html[dir="rtl"] .rv-progress span { transform-origin: right; }
+.rv-progress.is-running span { animation: m-fill 5s linear forwards; }
+.rv-toggle { position: relative; }
+.rv-toggle::before, .rv-toggle::after { content: ""; position: absolute; top: 50%; width: 2px; height: 12px; background: currentColor; transform: translateY(-50%); }
+.rv-toggle::before { left: calc(50% - 4px); }
+.rv-toggle::after { left: calc(50% + 2px); }
+.rv-toggle[aria-pressed="true"]::before { left: calc(50% - 3px); width: 0; height: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.rv-toggle[aria-pressed="true"]::after { display: none; }
+html[dir="rtl"] .rv-toggle[aria-pressed="true"]::before { border-width: 6px 10px 6px 0; border-color: transparent currentColor transparent transparent; }
+.rv-lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 560px); }
+.rv-lightbox::backdrop { background: rgba(41,38,33,.75); }
+.rv-lightbox img { display: block; max-width: 100%; max-height: 85vh; border-radius: 12px; }
+.rv-lightbox__close { position: absolute; top: 8px; inset-inline-end: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sand); font-size: 22px; cursor: pointer; }
+@media (max-width: 760px) { .sig-reviews { padding-bottom: 110px; } .rv-card { flex-basis: 82vw; } }
+
+/* 3 services index: hairline draws under a treatment name, arrow slides */
+.cat-chip { position: relative; }
+a.cat-chip { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 0 1px; background-position: 0 100%; transition: background-size 500ms var(--m-ease); }
+html[dir="rtl"] a.cat-chip { background-position: 100% 100%; }
+a.cat-chip::before { content: "→"; display: inline-block; margin-inline-end: 4px; opacity: 0; transform: translateX(calc(-4px * var(--m-dir))); transition: opacity 400ms var(--m-ease), transform 450ms var(--m-ease); }
+html[dir="rtl"] a.cat-chip::before { content: "←"; }
+a.cat-chip:hover, a.cat-chip:focus-visible { background-size: 100% 1px; }
+a.cat-chip:hover::before, a.cat-chip:focus-visible::before { opacity: 1; transform: none; }
+
+/* 4 service pages: thread through the steps, ticks draw, smooth FAQ */
+.mini-steps { position: relative; }
+.mini-steps::before { content: ""; position: absolute; inset-inline-start: 15px; top: 8px; bottom: 8px; width: 1px; background: var(--char); transform: scaleY(0); transform-origin: top; }
+.mini-steps.is-lit::before { transform: scaleY(1); transition: transform 1.6s var(--m-ease); }
+html.js .mini-steps li::before { opacity: .35; transition: opacity 600ms var(--m-ease); }
+.mini-steps.is-lit li::before { opacity: 1; }
+.mini-steps.is-lit li:nth-child(2)::before { transition-delay: 400ms; }
+.mini-steps.is-lit li:nth-child(3)::before { transition-delay: 800ms; }
+.mini-steps.is-lit li:nth-child(4)::before { transition-delay: 1200ms; }
+html.js .ticks:not(.is-static) li[data-reveal] .tick::after { transform: scale(0); transition: transform 500ms var(--m-ease) 250ms; }
+html.js .ticks:not(.is-static) li[data-reveal].is-in .tick::after { transform: none; }
+.acc__a { overflow: hidden; }
+
+/* 6 before/after: one small nudge of the handle; filtering cross-fades */
+.cmp.is-hint .cmp__grip { animation: m-nudge 1.4s var(--m-ease); }
+@keyframes m-nudge { 0%, 100% { transform: translate(-50%, -50%); } 30% { transform: translate(calc(-50% - 14px), -50%); } 65% { transform: translate(calc(-50% + 10px), -50%); } }
+#galleryGrid.is-fading { animation: m-fade 600ms var(--m-ease); }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 8 contact + branches: soft pulse while open and on screen, today highlighted, map fades in */
+.hours__status.m-live.is-open .hours__dot { animation: m-pulse 2.4s ease-in-out infinite; }
+@keyframes m-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.35); } }
+.hours__row.is-today { background: var(--sand-deep); }
+html.js .branch-map iframe { opacity: 0; transition: opacity 900ms var(--m-ease); }
+html.js .branch-map iframe.is-loaded { opacity: 1; }
+
+/* 9 booking: progress line and clear selected states, nothing decorative */
+.bk-progress { height: 2px; background: var(--line); margin-bottom: 1.6rem; overflow: hidden; border-radius: 2px; }
+.bk-progress span { display: block; height: 100%; background: var(--char); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 500ms var(--m-ease); }
+html[dir="rtl"] .bk-progress span { transform-origin: right; }
+.opt, .slot { transition: background-color 350ms var(--m-ease), box-shadow 350ms var(--m-ease), color 350ms var(--m-ease); }
+.bk__form [data-reveal] { opacity: 1 !important; transform: none !important; }
+
+/* 10 blog reading progress */
+.read-progress { position: fixed; top: 0; inset-inline: 0; height: 2px; background: var(--char); transform: scaleX(0); transform-origin: left; z-index: 1200; pointer-events: none; }
+html[dir="rtl"] .read-progress { transform-origin: right; }
+
+/* keep static beyond the basic reveal */
+.is-static .tick::after { transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.m-intro::before, html.m-intro::after { display: none; }
+  .js [data-reveal], .js .m-img, html.js .sig-hero .sig-hero-text > * { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .sig-portrait img, .m-marquee .m-row, .sig-service::after, .rv-progress span, .hours__dot, .cmp__grip, #galleryGrid { animation: none !important; }
+  .m-marquee { -webkit-mask-image: none; mask-image: none; }
+  .m-marquee .m-row { width: auto; flex-wrap: wrap; }
+  .m-track { flex-wrap: wrap; }
+  .page-hero__thread path { stroke-dashoffset: 0 !important; animation: none !important; }
+  .mini-steps::before { transform: none; }
+  html.js .ticks li .tick::after { transform: none !important; }
+  .device-card, .device-card__image img, .sig-arrow, .btn__arrow { transition: none !important; }
+  .rv-toggle, .rv-progress { display: none; }
+}

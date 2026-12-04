@@ -153,16 +153,19 @@ def faq_block(en_faqs, ar_faqs, title="Frequently asked questions"):
 
 def sections_html(en, ar):
     out = []
-    for s, sa in zip(en["sections"], ar["sections"]):
+    static_idx = (2, 6) if len(en["sections"]) == 7 else ()
+    for n, (s, sa) in enumerate(zip(en["sections"], ar["sections"])):
         pair(s["h2"], sa["h2"])
         out.append(f'<h2>{e(s["h2"])}</h2>')
+        cls = ' class="is-static"' if n in static_idx else ""
         for p, pa in zip(s.get("paras", []), sa.get("paras", [])):
             pair(p, pa)
-            out.append(f"<p data-reveal>{e(p)}</p>")
+            out.append(f"<p{cls} data-reveal>{e(p)}</p>")
         if s.get("list"):
             for i, ia in zip(s["list"], sa["list"]):
                 pair(i, ia)
-            out.append(tick_list(s["list"]))
+            lst = tick_list(s["list"])
+            out.append(lst.replace('<ul class="ticks">', '<ul class="ticks is-static">', 1) if n in static_idx else lst)
     return "\n".join(out)
 
 
@@ -208,6 +211,25 @@ def related_links(slug, kind):
     return '<h2>Related pages</h2><div class="device-related__links">' + "".join(links) + "</div>"
 
 
+STEPS = [
+    ("Consultation and assessment.", "We check your concerns, medical history and goals before suggesting treatment.",
+     "الاستشارة والتقييم.", "نراجع ما ترغب في تحسينه وتاريخك الصحي وأهدافك قبل اقتراح العلاج."),
+    ("A personal plan.", "We explain the treatment options, likely results, possible side effects and cost before you decide.", None, None),
+    ("The treatment itself.", "We talk you through the session and check how you feel as we go.", None, None),
+    ("Aftercare and follow up.", "We explain how to care for the treated area and when to contact us or return for a review.", None, None),
+]
+
+
+def steps_html():
+    pair("The treatment process", BASE_DICT.get("The treatment process", "خطوات العلاج"))
+    items = []
+    for a, b, a_ar, b_ar in STEPS:
+        if a_ar:
+            pair(a, a_ar); pair(b, b_ar)
+        items.append(f"<li><strong>{e(a)}</strong> {e(b)}</li>")
+    return '<h2>The treatment process</h2>\n<ol class="mini-steps">' + "".join(items) + "</ol>"
+
+
 def content_body(slug):
     c = CONTENT[slug]
     en, ar = c["en"], c["ar"]
@@ -215,6 +237,7 @@ def content_body(slug):
     return "\n".join([
         f'<p class="svc__answer" data-reveal>{e(en["answer"])}</p>',
         reviewed_line(),
+        steps_html() if c["kind"] == "service" else "",
         sections_html(en, ar),
         related_links(slug, c["kind"]),
         faq_block(en["faqs"], ar["faqs"]),
@@ -279,9 +302,13 @@ def page_hero(crumbs, eyebrow, h1, lede, image):
         <p class="eyebrow" data-reveal style="margin-top:1.6rem"><span class="eyebrow__dot"></span> {e(eyebrow)}</p>
         <h1 class="page-hero__title page-hero__title--long" data-reveal data-reveal-delay="1">{e(h1)}</h1>
         <p class="page-hero__lede" data-reveal data-reveal-delay="2">{e(lede)}</p>
+        {THREAD}
       </div>
     </section>'''
 
+
+THREAD = ('<svg class="page-hero__thread" viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true">'
+          '<path d="M4 12 C 120 -4, 300 22, 416 8" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>')
 
 EYEBROWS = {"Treatment": "العلاج", "Branch": "الفرع", "Soie Clinics journal": "مدونة عيادات سواي",
             "Article": "مقال", "Pending medical review": "بانتظار المراجعة الطبية"}
@@ -543,24 +570,77 @@ def home_reviews():
     reviews = json.loads((ROOT / "content" / "reviews.json").read_text())
     pair("Google review", "تقييم على جوجل")
     pair("WhatsApp message", "رسالة على واتساب")
-    by_img = {}
+    pair("View screenshot", "عرض لقطة الشاشة")
+    pair("5 out of 5 stars", "خمس نجوم من خمس")
+    pair("Pause reviews", "إيقاف التقييمات مؤقتًا")
+    pair("Play reviews", "تشغيل التقييمات")
+    pair("Close", BASE_DICT.get("Close", "إغلاق"))
+    dates = {"a year ago": "منذ عام", "11 months ago": "منذ 11 شهرًا", "5 months ago": "منذ 5 أشهر",
+             "3 months ago": "منذ 3 أشهر", "2 months ago": "منذ شهرين", "a month ago": "منذ شهر", "3 weeks ago": "منذ 3 أسابيع"}
+    for k, v in dates.items():
+        pair(k, v)
+    old = dict(re.findall(r'data-shot="(/assets/images/reviews/[^"]+)" data-alt="([^"]*)"', html))
+    old.update(dict(re.findall(r'<img src="(/assets/images/reviews/[^"]+)" alt="([^"]*)"', html)))
+    cards = []
     for r in reviews:
-        by_img.setdefault(r["image"], []).append(r)
-    figs = []
-    old = dict(re.findall(r'<img src="(/assets/images/reviews/[^"]+)" alt="([^"]*)"', html))
-    for img, rs in by_img.items():
-        src = "/" + img.lstrip("/")
+        if not r["text"]:
+            continue
+        src = "/" + r["image"].lstrip("/")
         alt = old.get(src, "Client review of Soie Clinics")
-        quotes = "".join(
-            f'<blockquote lang="{r["lang"]}" data-i18n-ignore><p>{e(r["text"])}</p></blockquote>' for r in rs if r["text"])
-        label = "Google review" if rs[0]["source"] == "Google" else "WhatsApp message"
-        figs.append(f'<figure class="rv-shot"><img src="{src}" alt="{e(alt)}" loading="lazy" decoding="async" />'
-                    f'<figcaption class="rv-text">{quotes}<cite>{label}</cite></figcaption></figure>')
-    inner = "\n".join(figs)
+        label = "Google review" if r["source"] == "Google" else "WhatsApp message"
+        stars = (f'<p class="rv-card__stars" aria-label="5 out of 5 stars">★★★★★</p>' if r.get("rating") == 5 else "")
+        date_ = f'<p class="rv-card__date">{e(r["relative_date"])}</p>' if r.get("relative_date") else ""
+        paras = "".join(f"<p>{e(x)}</p>" for x in [r["text"]])
+        cards.append(f'<article class="rv-card">{stars}{date_}<blockquote lang="{r["lang"]}" data-i18n-ignore>{paras}</blockquote>'
+                     f'<div class="rv-card__foot"><span class="rv-card__source">{label}</span>'
+                     f'<button type="button" class="rv-card__shot" data-shot="{src}" data-alt="{e(alt)}">View screenshot</button></div></article>')
     if "<!--GEN:reviews-->" not in html:
         html = re.sub(r'(<div class="rv__strip"[^>]*>).*?(</div>\s*<div class="tst__nav">)',
                       r'\1<!--GEN:reviews--><!--/GEN:reviews-->\2', html, count=1, flags=re.S)
-    p.write_text(replace_region(html, "reviews", inner), encoding="utf-8")
+    html = replace_region(html, "reviews", "\n".join(cards))
+    if "rv-toggle" not in html:
+        html = html.replace('<button class="tst__arrow" id="rvNext" aria-label="Scroll reviews forward">→</button>',
+                            '<button class="tst__arrow" id="rvNext" aria-label="Scroll reviews forward">→</button>'
+                            '<span class="rv-progress" aria-hidden="true"><span></span></span>'
+                            '<button class="tst__arrow rv-toggle" type="button" aria-pressed="false" aria-label="Pause reviews"></button>')
+    html = html.replace('aria-label="Client review screenshots, scroll horizontally"', 'aria-label="Client reviews, scroll horizontally"')
+    pair("Client reviews, scroll horizontally", "تقييمات العملاء، مرّر أفقيًا")
+    pair("Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.",
+         "رسائل من عملائنا عن زياراتهم لعيادات سواي. اضغط على التقييم لعرض لقطة الشاشة الأصلية.")
+    html = html.replace("Messages from clients about their visits to Soie Clinics. Tap a review to read it in full.",
+                        "Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.")
+    p.write_text(html, encoding="utf-8")
+    home_marquee_and_care()
+
+
+def home_marquee_and_care():
+    p = ROOT / "index.html"
+    html = p.read_text(encoding="utf-8")
+    pair("Treatments", BASE_DICT.get("Treatments", "العلاجات"))
+    services = [s for s, c in CONTENT.items() if c["kind"] == "service"]
+    half = (len(services) + 1) // 2
+    rows = []
+    for chunk in (services[:half], services[half:]):
+        lis = "".join(f'<li><a href="/services/{s}">{e(service_name(s))}</a></li>' for s in chunk)
+        rows.append(f'<div class="m-row"><ul class="m-track">{lis}</ul></div>')
+    strip = '<nav class="m-marquee" aria-label="Treatments">' + "".join(rows) + "</nav>"
+    if "<!--GEN:marquee-->" not in html:
+        html = re.sub(r'(<div class="sig-hero-foot[^"]*">.*?</div>)', r'\1\n<!--GEN:marquee--><!--/GEN:marquee-->', html, count=1, flags=re.S)
+    html = replace_region(html, "marquee", strip)
+    imgs = [("/assets/images/cat-derma-900.webp", "Skin treatment at Soie Clinics"),
+            ("/assets/images/bg/laser-960.webp", "Laser treatment at Soie Clinics"),
+            ("/assets/images/cat-dentistry-900.webp", "Dental care at Soie Clinics")]
+    pair("Skin treatment at Soie Clinics", "علاج البشرة في عيادات سواي")
+    pair("Laser treatment at Soie Clinics", "علاج بالليزر في عيادات سواي")
+    pair("Dental care at Soie Clinics", "العناية بالأسنان في عيادات سواي")
+    fig = ('<figure class="m-care-media">' + "".join(
+        f'<img src="{src}" alt="{e(alt)}" loading="lazy" decoding="async" width="900" height="675" />' for src, alt in imgs) + "</figure>")
+    if "<!--GEN:care-media-->" not in html:
+        html = html.replace('<span>All treatments</span>', '<span>All treatments</span>', 1)
+        html = re.sub(r'(<a class="sig-text-link" href="/services"><span>All treatments</span>.*?</a>)',
+                      r'\1<!--GEN:care-media--><!--/GEN:care-media-->', html, count=1, flags=re.S)
+    html = replace_region(html, "care-media", fig)
+    p.write_text(html, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- page list
@@ -904,9 +984,18 @@ def to_arabic(html, d, where):
 
 
 # ---------------------------------------------------------------- assemble
+HEAD_JS = ('<script>(function(r){r.className=r.className.replace("no-js","js");try{'
+           'if(!sessionStorage.getItem("soie-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)'
+           'r.classList.add("m-intro")}catch(e){}})(document.documentElement);</script>')
+
+
 def finalize(url, info, src_html, lang):
     meta = page_meta(url, info)
     d = dictionary()
+    src_html = re.sub(r'<script>(?:document\.documentElement\.className = [^<]*|\(function\(r\)\{r\.className[^<]*)</script>',
+                      lambda _: HEAD_JS, src_html, count=1)
+    if "/motion.js" not in src_html:
+        src_html = src_html.replace('<script src="/script.js"></script>', '<script src="/script.js"></script>\n  <script src="/motion.js"></script>')
     if lang == "en":
         html = src_html
         if "<!--GEN:footer-branches-->" in html:

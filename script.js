@@ -185,7 +185,7 @@
      ===================================================================== */
   function initReveals() {
     var revealEls = $$('[data-reveal]');
-    var threads   = $$('.thread-divider, .hero__thread');
+    var threads   = $$('.thread-divider, .hero__thread, .page-hero__thread');
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
       revealEls.forEach(function (el) { el.classList.add('is-in'); });
@@ -213,7 +213,7 @@
           : parseInt(el.dataset._autodelay || 0, 10);
         // a short cap: a section should read as one thing arriving, not as
         // eight queueing, so the whole group lands inside about 200ms
-        el.style.transitionDelay = (Math.min(step, 4) * 0.045) + 's';
+        el.style.transitionDelay = (Math.min(step, 8) * 0.07) + 's';  // 70ms stagger (motion tokens)
         el.classList.add('is-in');
         obs.unobserve(el);
       });
@@ -1487,7 +1487,7 @@
         var s = stateOf(en.target);
         if (!s) return;
         var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-        var seen = !s.video.closest('[hidden]') && en.isIntersecting && (en.intersectionRatio >= 0.35 ||
+        var seen = !s.video.closest('[hidden]') && en.isIntersecting && (en.intersectionRatio >= 0.5 ||
           (vh > 0 && en.intersectionRect && en.intersectionRect.height >= vh * 0.5));
         s.inView = !!seen;
         if (s.inView) play(s); else pause(s);
@@ -1636,7 +1636,6 @@
     safe(initGalleryFilter, 'gallery filter');
     safe(initLightbox, 'lightbox');
     safe(initTestimonials, 'testimonials');
-    safe(initReviewStrip, 'review strip');
     safe(initCompare, 'compare slider');
     safe(initToTop, 'to-top');
     safe(initYear, 'year');

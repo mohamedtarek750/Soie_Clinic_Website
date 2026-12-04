@@ -1,0 +1,369 @@
+/* Soie Clinics motion layer: quiet, slow, never bouncy.
+   Extends the existing script.js contract ([data-reveal] -> .is-in, threads,
+   films) rather than adding a second system. Loaded after script.js; its top
+   level runs before script.js boots (DOMContentLoaded), so the reveal markers
+   set here are picked up by initReveals.
+   Rules: transform/opacity only, hidden start states only under html.js,
+   loops run only on screen in a visible tab, reduced motion = no loops,
+   no auto-advance, no intro. RTL mirrors every horizontal movement. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var mq = function (q) { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
+  var reduce = mq('(prefers-reduced-motion: reduce)');
+  var rtl = root.dir === 'rtl';
+  var IO = 'IntersectionObserver' in window;
+  var t = function (s) { return window.SoieI18n ? window.SoieI18n.t(s) : s; };
+  var STAGGER = 70;
+
+  /* Run fn(true/false) as an element becomes live: on screen AND tab visible. */
+  function whenLive(el, threshold, fn) {
+    var inView = false;
+    function sync() { fn(inView && !document.hidden); }
+    if (!IO) { inView = true; sync(); return; }
+    new IntersectionObserver(function (es) { inView = es[es.length - 1].intersectionRatio >= threshold && es[es.length - 1].isIntersecting; sync(); },
+      { threshold: [0, threshold] }).observe(el);
+    document.addEventListener('visibilitychange', sync);
+  }
+  function once(el, threshold, fn) {
+    if (!IO || reduce) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); fn(); }
+    }, { threshold: threshold });
+    io.observe(el);
+  }
+  function onHold(el, pause, resume) {
+    ['mouseenter', 'focusin', 'touchstart', 'pointerdown'].forEach(function (e) { el.addEventListener(e, pause, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { el.addEventListener(e, resume); });
+  }
+
+  /* ---------------------------------------------------------------- 1a intro */
+  function intro() {
+    if (!root.classList.contains('m-intro')) return;
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem('soie-intro', '1'); } catch (e) { /* private mode */ }
+      root.classList.add('m-intro-out');
+      setTimeout(function () { root.classList.remove('m-intro', 'm-intro-out'); }, 500);
+    }
+    setTimeout(finish, 1300);
+    ['click', 'keydown', 'touchstart', 'wheel'].forEach(function (e) {
+      window.addEventListener(e, finish, { once: true, passive: true });
+    });
+  }
+
+  /* ---------------------------------------------------------------- 1c groups + images */
+  var GROUPS = '.ticks, .device-grid, .blog-list, .feat-grid, .cat-grid, .services__grid, .mini-steps, .branches, .svc__aside';
+  function groups() {
+    $$(GROUPS).forEach(function (g) {
+      var kids = Array.prototype.filter.call(g.children, function (c) { return c.nodeType === 1; });
+      kids.forEach(function (c, i) {
+        if (!c.hasAttribute('data-reveal')) c.setAttribute('data-reveal', '');
+        c.setAttribute('data-reveal-delay', String(Math.min(i, 8)));
+      });
+      g.classList.add('m-group');
+    });
+    $$('.feat, .cat-card').forEach(function (c, i, all) {
+      if (!c.hasAttribute('data-reveal-delay')) c.setAttribute('data-reveal-delay', String(Array.prototype.indexOf.call(c.parentNode.children, c) % 8));
+    });
+    $$('.device-card__image, .about__media, .branch-map, .m-care-media').forEach(function (el) {
+      el.classList.add('m-img');
+      if (!el.hasAttribute('data-reveal') && !el.closest('[data-reveal]')) el.setAttribute('data-reveal', '');
+    });
+  }
+
+  /* ---------------------------------------------------------------- 2b treatments strip */
+  function marquee() {
+    $$('.m-marquee').forEach(function (box) {
+      if (reduce) { box.classList.add('is-static'); return; }
+      $$('.m-track', box).forEach(function (track) {
+        var clone = track.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        $$('a', clone).forEach(function (a) { a.tabIndex = -1; });
+        track.parentNode.appendChild(clone);
+      });
+      whenLive(box, 0, function (live) { box.classList.toggle('is-running', live); });
+    });
+  }
+
+  /* ---------------------------------------------------------------- 2c care cycle */
+  function careCycle() {
+    var list = $('.sig-services-list');
+    var media = $('.m-care-media');
+    if (!list || !media) return;
+    var rows = $$('.sig-service', list), imgs = $$('img', media);
+    var i = 0, timer = null, live = false, held = false;
+    function show(n) {
+      i = n;
+      rows.forEach(function (r, k) {
+        r.classList.toggle('is-current', k === n);
+        r.classList.remove('is-timing');
+      });
+      imgs.forEach(function (im, k) { im.classList.toggle('is-current', k === n); });
+      if (live && !held && !reduce) { void rows[n].offsetWidth; rows[n].classList.add('is-timing'); }
+    }
+    function tick() { show((i + 1) % rows.length); }
+    function run() {
+      clearInterval(timer);
+      rows.forEach(function (r) { r.classList.remove('is-timing'); });
+      if (live && !held && !reduce) { show(i); timer = setInterval(tick, 5000); }
+    }
+    rows.forEach(function (r, k) {
+      r.addEventListener('mouseenter', function () { held = true; show(k); run(); });
+      r.addEventListener('focus', function () { held = true; show(k); run(); });
+      r.addEventListener('mouseleave', function () { held = false; run(); });
+      r.addEventListener('blur', function () { held = false; run(); });
+    });
+    show(0);
+    if (!reduce) whenLive(list, 0.3, function (v) { live = v; run(); });
+  }
+
+  /* ---------------------------------------------------------------- 2e reviews */
+  function reviews() {
+    var strip = $('#rvStrip');
+    if (!strip) return;
+    var cards = $$('.rv-card', strip);
+    var bar = $('.rv-progress');
+    var toggle = $('.rv-toggle');
+    if (!cards.length) return;
+    var timer = null, resumeTimer = null, live = false, userPaused = false, held = false, started = false, programmatic = 0;
+
+    function startEdge(el) { var r = el.getBoundingClientRect(); return rtl ? r.right : r.left; }
+    function current() {
+      var edge = startEdge(strip), best = 0, dist = Infinity;
+      cards.forEach(function (c, k) { var d = Math.abs(startEdge(c) - edge); if (d < dist) { dist = d; best = k; } });
+      return best;
+    }
+    function go(k, instant) {
+      var delta = startEdge(cards[k]) - startEdge(strip);
+      programmatic = Date.now();
+      strip.scrollBy({ left: delta, behavior: instant || reduce ? 'auto' : 'smooth' });
+    }
+    function restartBar() {
+      if (!bar) return;
+      bar.classList.remove('is-running');
+      void bar.offsetWidth;
+      if (running()) bar.classList.add('is-running');
+    }
+    function running() { return live && !userPaused && !held && !reduce; }
+    function schedule() {
+      clearTimeout(timer);
+      restartBar();
+      if (!running()) return;
+      timer = setTimeout(function () {
+        var k = current();
+        var atEnd = Math.abs(strip.scrollWidth - strip.clientWidth - Math.abs(strip.scrollLeft)) < 4;
+        go(atEnd || k >= cards.length - 1 ? 0 : k + 1);
+        schedule();
+      }, 5000);
+    }
+    function interact() {
+      held = true;
+      clearTimeout(resumeTimer);
+      schedule();
+      resumeTimer = setTimeout(function () { if (!hovering && !focused) { held = false; schedule(); } }, 6000);
+    }
+    function sync() {
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(userPaused));
+        toggle.setAttribute('aria-label', t(userPaused ? 'Play reviews' : 'Pause reviews'));
+      }
+      schedule();
+    }
+
+    var rv = strip.closest('.rv') || strip;
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (e) {
+      rv.addEventListener(e, interact, { passive: true });
+    });
+    var hovering = false, focused = false;
+    rv.addEventListener('mouseenter', function () { hovering = true; held = true; clearTimeout(resumeTimer); schedule(); });
+    rv.addEventListener('focusin', function () { focused = true; held = true; clearTimeout(resumeTimer); schedule(); });
+    rv.addEventListener('focusout', function (e) {
+      if (rv.contains(e.relatedTarget)) return;
+      focused = false; clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { if (!hovering) { held = false; schedule(); } }, 6000);
+    });
+    strip.addEventListener('scroll', function () { if (Date.now() - programmatic > 900) interact(); }, { passive: true });
+    rv.addEventListener('mouseleave', function () {
+      hovering = false; clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { if (!focused) { held = false; schedule(); } }, 6000);
+    });
+
+    function step(dir) { interact(); var k = current() + dir; go(Math.max(0, Math.min(cards.length - 1, k))); }
+    var prev = $('#rvPrev'), next = $('#rvNext');
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+    if (toggle) {
+      if (reduce) toggle.hidden = true;
+      toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+    }
+
+    /* the screenshot lives only in the lightbox */
+    var dlg = null, img = null;
+    function lightbox(src, alt) {
+      if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.className = 'rv-lightbox';
+        dlg.innerHTML = '<button type="button" class="rv-lightbox__close"></button><img alt="" />';
+        img = $('img', dlg);
+        var close = $('button', dlg);
+        close.textContent = '×';
+        close.setAttribute('aria-label', t('Close'));
+        close.addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+        dlg.addEventListener('close', function () { held = false; schedule(); });
+        document.body.appendChild(dlg);
+      }
+      img.src = src; img.alt = alt;
+      held = true; clearTimeout(resumeTimer); schedule();
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    $$('.rv-card__shot', strip).forEach(function (b) {
+      b.addEventListener('click', function () { lightbox(b.getAttribute('data-shot'), b.getAttribute('data-alt') || ''); });
+    });
+
+    if (!IO) return;
+    var io = new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      live = e.isIntersecting && e.intersectionRatio >= 0.4 && !document.hidden;
+      if (live && !started) { started = true; go(0, true); }
+      schedule();
+    }, { threshold: [0, 0.4] });
+    io.observe(strip);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { live = false; schedule(); } });
+    sync();
+  }
+
+  /* ---------------------------------------------------------------- 4 service pages */
+  function steps() {
+    $$('.mini-steps').forEach(function (ol) {
+      once(ol, 0.35, function () { ol.classList.add('is-lit'); });
+    });
+  }
+  function infoCounts() {
+    $$('.info-card__value').forEach(function (el) {
+      var m = /^(\d+)(\D*)$/.exec(el.textContent.trim());
+      if (!m || /\bto\b|-|–|إلى/.test(el.textContent)) return;
+      var n = parseInt(m[1], 10), suffix = m[2];
+      if (reduce || n < 2) return;
+      once(el, 0.6, function () {
+        var t0 = null;
+        function f(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 900);
+          el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(f);
+        }
+        requestAnimationFrame(f);
+      });
+    });
+  }
+  function accordion() {
+    if (reduce || !Element.prototype.animate) return;
+    $$('.acc details').forEach(function (d) {
+      var sum = $('summary', d), body = $('.acc__a', d);
+      if (!sum || !body) return;
+      sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (d.dataset.anim) return;
+        d.dataset.anim = '1';
+        if (!d.open) {
+          d.open = true;
+          var h = body.offsetHeight;
+          body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' })
+            .onfinish = function () { delete d.dataset.anim; };
+          d.dispatchEvent(new Event('toggle'));
+        } else {
+          var h2 = body.offsetHeight;
+          body.animate([{ height: h2 + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' })
+            .onfinish = function () { d.open = false; delete d.dataset.anim; };
+        }
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- 6 before/after */
+  function compareHint() {
+    var cmp = $('.cmp');
+    if (!cmp || reduce) return;
+    once(cmp, 0.5, function () { cmp.classList.add('is-hint'); setTimeout(function () { cmp.classList.remove('is-hint'); }, 1600); });
+  }
+  function filterFade() {
+    var grid = $('#galleryGrid');
+    if (!grid || reduce) return;
+    $$('.filter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        grid.classList.remove('is-fading');
+        void grid.offsetWidth;
+        grid.classList.add('is-fading');
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- 8 contact + branch */
+  function live() {
+    $$('.hours__status, .m-marquee').forEach(function (el) {
+      if (reduce) return;
+      whenLive(el, 0, function (v) { el.classList.toggle('m-live', v); });
+    });
+    $$('.branch-map iframe').forEach(function (f) {
+      f.addEventListener('load', function () { f.classList.add('is-loaded'); });
+      setTimeout(function () { f.classList.add('is-loaded'); }, 4000);
+    });
+  }
+
+  /* ---------------------------------------------------------------- 9 booking progress */
+  function booking() {
+    var form = $('#bkForm');
+    if (!form) return;
+    var line = document.createElement('div');
+    line.className = 'bk-progress';
+    line.setAttribute('aria-hidden', 'true');
+    line.innerHTML = '<span></span>';
+    form.insertBefore(line, form.firstChild);
+    function update() {
+      var done = 0;
+      if ($('input[name="bkBranch"]:checked', form)) done++;
+      if (($('#bkName') || {}).value) done++;
+      if (($('#bkPhone') || {}).value) done++;
+      if (($('#bkDate') || {}).value) done++;
+      if ($('.slot.is-selected, .slot[aria-pressed="true"]', form)) done++;
+      line.style.setProperty('--p', (done / 5).toFixed(2));
+    }
+    ['input', 'change', 'click'].forEach(function (e) { form.addEventListener(e, function () { setTimeout(update, 0); }); });
+    update();
+  }
+
+  /* ---------------------------------------------------------------- 10 reading progress */
+  function reading() {
+    var art = $('.article');
+    if (!art) return;
+    var line = document.createElement('div');
+    line.className = 'read-progress';
+    line.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(line);
+    var pending = false;
+    function update() {
+      pending = false;
+      var r = art.getBoundingClientRect(), h = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (h - r.top) / (r.height + h * 0.2)));
+      line.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    }
+    window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* ---------------------------------------------------------------- boot */
+  intro();
+  groups();
+  function boot() {
+    [marquee, careCycle, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+      try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+}());
