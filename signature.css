@@ -741,3 +741,10 @@ html[dir="rtl"] .page-hero--silk::before { background: linear-gradient(270deg, r
 @media (min-width: 1161px) { .nav .nav__menu-book { display: none !important; } }
 .svc__aside .info-card:last-child { background: var(--pearl-deep) !important; color: var(--ink) !important; border: 0; border-top: 2px solid var(--bronze); }
 .svc__aside .info-card:last-child :is(p, a:not(.btn), .info-card__text) { color: var(--ink) !important; }
+/* /about "What you can expect": light cards so the copy is readable (dark-on-dark fix) */
+.why .feat { background: var(--card) !important; border: 1px solid var(--card-line) !important; border-top: 2px solid var(--bronze) !important; border-radius: var(--r-card); color: var(--ink); }
+.why .feat:hover { background: var(--card) !important; }
+.why .feat__ico { color: var(--bronze-deep) !important; }
+.why .feat__desc { color: var(--ink-soft) !important; }
+.why .feats, .why .feat-grid { gap: 14px !important; background: none !important; border: 0 !important; }
+.cta-band em, .cta-band__title em, .why em { color: inherit !important; }
