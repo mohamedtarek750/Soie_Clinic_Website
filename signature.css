@@ -564,7 +564,7 @@ small, .reviewed, .info-card__text, .crumbs, .footer__bottom { font-size: 13.5px
 .hero-silk-section { position: relative; min-height: 640px; height: 100vh; height: 100svh; overflow: hidden;
   background: #cfc6bd url("/assets/images/silk/silk-hero-mobile.jpg") center / cover no-repeat; color: var(--ink); isolation: isolate; }
 @media (min-width: 781px) { .hero-silk-section { background-image: url("/assets/images/silk/silk-hero-desktop.jpg"); } }
-.hero-silk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0; transition: opacity 900ms var(--m-ease); }
+.hero-silk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0; } /* no fade: the still behind it is the loop's first frame */
 .hero-silk-section.is-playing .hero-silk { opacity: 1; }
 .hero-silk__inner { position: absolute; inset-inline: 0; top: 23%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 24px; }
 .hero-silk__logo { width: 65vw; max-width: 420px; height: auto; }
@@ -728,8 +728,10 @@ a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
 .bk__form > .bk-progress { height: 2px !important; min-height: 0; padding: 0 !important; margin: 0 0 1.6rem !important; border: 0 !important; background: var(--card-line) !important; }
 /* contrast: noir stays on the reviews; a soft pearl veil keeps text on silk at 4.5:1 or better */
 main > section.section.sig-reviews { background: var(--noir) !important; }
-.hero-silk-section { background-image: radial-gradient(ellipse 75% 42% at 50% 46%, rgba(244,238,233,.62), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-hero-mobile.jpg"); }
-@media (min-width: 781px) { .hero-silk-section { background-image: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(244,238,233,.86), rgba(244,238,233,0) 100%), url("/assets/images/silk/silk-hero-desktop.jpg"); } }
+/* the veil sits above both the still frame and the video, so nothing changes when playback starts */
+.hero-silk-section::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 42% at 50% 46%, rgba(244,238,233,.62), rgba(244,238,233,0) 100%); }
+@media (min-width: 781px) { .hero-silk-section::before { background: radial-gradient(ellipse 50% 50% at 50% 46%, rgba(244,238,233,.86), rgba(244,238,233,0) 100%); } }
 .hero-silk-veil { display: none; }
 .hero-silk__inner, .hero-silk__panel { z-index: 1; }
 .page-hero--silk { position: relative; isolation: isolate; }
