@@ -1108,6 +1108,7 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "3 weeks ago": "منذ 3 أسابيع",
 "Client reviews, scroll horizontally": "تقييمات العملاء، مرّر أفقيًا",
 "Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.": "رسائل من عملائنا عن زياراتهم لعيادات سواي. اضغط على التقييم لعرض لقطة الشاشة الأصلية.",
+"What our clients say about their visits to Soie Clinics.": "ما يقوله عملاؤنا عن زياراتهم لعيادات سواي.",
 "Treatments": "العلاجات",
 "Skin treatment at Soie Clinics": "علاج البشرة في عيادات سواي",
 "Laser treatment at Soie Clinics": "علاج بالليزر في عيادات سواي",

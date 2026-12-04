@@ -583,17 +583,13 @@ def home_reviews():
     old.update(dict(re.findall(r'<img src="(/assets/images/reviews/[^"]+)" alt="([^"]*)"', html)))
     cards = []
     for r in reviews:
-        if not r["text"]:
+        if not r["text"] or r["source"] != "Google":
             continue
         src = "/" + r["image"].lstrip("/")
         alt = old.get(src, "Client review of Soie Clinics")
         label = "Google review" if r["source"] == "Google" else "WhatsApp message"
-        stars = (f'<p class="rv-card__stars" aria-label="5 out of 5 stars">★★★★★</p>' if r.get("rating") == 5 else "")
-        date_ = f'<p class="rv-card__date">{e(r["relative_date"])}</p>' if r.get("relative_date") else ""
         paras = "".join(f"<p>{e(x)}</p>" for x in [r["text"]])
-        cards.append(f'<article class="rv-card">{stars}{date_}<blockquote lang="{r["lang"]}" data-i18n-ignore>{paras}</blockquote>'
-                     f'<div class="rv-card__foot"><span class="rv-card__source">{label}</span>'
-                     f'<button type="button" class="rv-card__shot" data-shot="{src}" data-alt="{e(alt)}">View screenshot</button></div></article>')
+        cards.append(f'<article class="rv-card"><blockquote lang="{r["lang"]}" data-i18n-ignore>{paras}</blockquote></article>')
     if "<!--GEN:reviews-->" not in html:
         html = re.sub(r'(<div class="rv__strip"[^>]*>).*?(</div>\s*<div class="tst__nav">)',
                       r'\1<!--GEN:reviews--><!--/GEN:reviews-->\2', html, count=1, flags=re.S)
@@ -607,8 +603,10 @@ def home_reviews():
     pair("Client reviews, scroll horizontally", "تقييمات العملاء، مرّر أفقيًا")
     pair("Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.",
          "رسائل من عملائنا عن زياراتهم لعيادات سواي. اضغط على التقييم لعرض لقطة الشاشة الأصلية.")
-    html = html.replace("Messages from clients about their visits to Soie Clinics. Tap a review to read it in full.",
-                        "Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.")
+    for old_sub in ("Messages from clients about their visits to Soie Clinics. Tap a review to read it in full.",
+                    "Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot."):
+        html = html.replace(old_sub, "What our clients say about their visits to Soie Clinics.")
+    pair("What our clients say about their visits to Soie Clinics.", "ما يقوله عملاؤنا عن زياراتهم لعيادات سواي.")
     p.write_text(html, encoding="utf-8")
     home_marquee_and_care()
 
