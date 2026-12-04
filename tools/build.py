@@ -591,11 +591,9 @@ def home_reviews():
         html = re.sub(r'(<div class="rv__strip"[^>]*>).*?(</div>\s*<div class="tst__nav">)',
                       r'\1<!--GEN:reviews--><!--/GEN:reviews-->\2', html, count=1, flags=re.S)
     html = replace_region(html, "reviews", "\n".join(cards))
-    if "rv-toggle" not in html:
-        html = html.replace('<button class="tst__arrow" id="rvNext" aria-label="Scroll reviews forward">→</button>',
-                            '<button class="tst__arrow" id="rvNext" aria-label="Scroll reviews forward">→</button>'
-                            '<span class="rv-progress" aria-hidden="true"><span></span></span>'
-                            '<button class="tst__arrow rv-toggle" type="button" aria-pressed="false" aria-label="Pause reviews"></button>')
+    # reviews are browsed by hand only: no auto-advance, pause button or counter
+    html = re.sub(r'<span class="rv-progress"[^>]*><span></span></span>', "", html)
+    html = re.sub(r'<button class="tst__arrow rv-toggle"[^>]*></button>', "", html)
     html = html.replace('aria-label="Client review screenshots, scroll horizontally"', 'aria-label="Client reviews, scroll horizontally"')
     pair("Client reviews, scroll horizontally", "تقييمات العملاء، مرّر أفقيًا")
     pair("Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.",
@@ -641,8 +639,7 @@ def home_marquee_and_care():
     html = replace_region(html, "visit-branches", visit_branches())
     reviews = [r for r in json.loads((ROOT / "content" / "reviews.json").read_text()) if r["text"] and r["source"] == "Google"]
     pair(f"of {len(reviews)}", f"من {len(reviews)}")
-    html = replace_region(html, "rv-count",
-                          f'<p class="rv-count" aria-live="polite"><span class="rv-count__n">1</span> <span>of {len(reviews)}</span></p>')
+    html = re.sub(r"<!--GEN:rv-count-->.*?<!--/GEN:rv-count-->", "", html, flags=re.S)
     for en_, ar_ in [("Skin, laser, body and dental care in New Cairo and Mohandessin.",
                       "عناية بالبشرة والليزر والجسم والأسنان في القاهرة الجديدة والمهندسين."),
                      ("UMC 216, Fifth Settlement", "عيادة 216، التجمع الخامس"), ("Mohandessin", "المهندسين"),

@@ -175,7 +175,7 @@
       void bar.offsetWidth;
       if (running()) bar.classList.add('is-running');
     }
-    function running() { return live && !userPaused && !held && !reduce; }
+    function running() { return !!toggle && live && !userPaused && !held && !reduce; }  // no toggle in the markup = browse by hand only
     function schedule() {
       clearTimeout(timer);
       restartBar();
