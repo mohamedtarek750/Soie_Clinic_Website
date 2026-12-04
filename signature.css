@@ -340,6 +340,7 @@ html.m-intro::before {
   animation: m-write 1.1s cubic-bezier(.45,.05,.35,1) .1s forwards;
 }
 html[dir="rtl"].m-intro::before { transform-origin: left center; }
+html.m-intro:not(.m-logo)::after, html.m-intro:not(.m-logo)::before { animation-play-state: paused; }
 html.m-intro-out::after, html.m-intro-out::before { opacity: 0 !important; transition: opacity 450ms var(--m-ease); animation: none; }
 @keyframes m-write { from { transform: translate(-50%, -50%) scaleX(1); } to { transform: translate(-50%, -50%) scaleX(0); } }
 @keyframes m-veil { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }

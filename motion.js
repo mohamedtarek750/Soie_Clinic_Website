@@ -48,9 +48,23 @@
       done = true;
       try { sessionStorage.setItem('soie-intro', '1'); } catch (e) { /* private mode */ }
       root.classList.add('m-intro-out');
-      setTimeout(function () { root.classList.remove('m-intro', 'm-intro-out'); }, 500);
+      document.dispatchEvent(new Event('soie:intro-done'));
+      setTimeout(function () { root.classList.remove('m-intro', 'm-intro-out', 'm-logo'); }, 500);
     }
-    setTimeout(finish, 1300);
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      root.classList.add('m-logo');
+      setTimeout(finish, 1300);
+    }
+    if (root.classList.contains('m-logo')) start();
+    else {
+      var img = new Image();
+      img.onload = img.onerror = start;
+      img.src = '/assets/images/logo.png';
+      setTimeout(start, 2500);
+    }
     ['click', 'keydown', 'touchstart', 'wheel'].forEach(function (e) {
       window.addEventListener(e, finish, { once: true, passive: true });
     });
@@ -99,7 +113,12 @@
     function playing() { hero.classList.add('is-playing'); }
     v.addEventListener('playing', playing);
     if (!v.paused && v.readyState > 2) playing();
-    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the still frame stays */ }); }
+    var held = root.classList.contains('m-intro');
+    function play() { if (held) return; var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the still frame stays */ }); }
+    if (held) {
+      // the intro covers the hero: start the video as it lifts
+      document.addEventListener('soie:intro-done', function () { held = false; v.preload = 'auto'; if (onScreen) play(); }, { once: true });
+    }
     play();
     // back/forward navigation restores the page from memory with the video paused
     var onScreen = true;
