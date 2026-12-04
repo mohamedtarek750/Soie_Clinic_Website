@@ -101,7 +101,7 @@ class DeviceSEOTests(unittest.TestCase):
             cards = [a for a in doc.find("a") if "device-card" in a.get("class", "").split()]
             self.assertEqual({a["href"] for a in cards}, expected)
             self.assertEqual(len(cards), 3)
-            self.assertFalse(doc.find("video"))
+            self.assertFalse([v for v in doc.find("video") if "hero-silk" not in v.get("class", "")])
             self.assertNotIn('role="tab"', doc.source)
         listing = next(n for n in doc.graph if n["@type"] == "ItemList")
         self.assertEqual({n["url"] for n in listing["itemListElement"]}, {ORIGIN + p for p in expected})

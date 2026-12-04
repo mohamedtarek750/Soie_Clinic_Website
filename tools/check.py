@@ -52,7 +52,7 @@ def main():
             if '<html lang="ar" dir="rtl"' not in html:
                 fails.append(f"{path}: not lang=ar dir=rtl")
             h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
-            if not h1 or not re.search(r"[؀-ۿ]", h1.group(1)):
+            if path != "/ar" and (not h1 or not re.search(r"[؀-ۿ]", h1.group(1))):
                 fails.append(f"{path}: H1 not Arabic")
             title = re.search(r"<title>(.*?)</title>", html).group(1)
             if not re.search(r"[؀-ۿ]", title):

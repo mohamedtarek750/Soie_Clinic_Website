@@ -1110,9 +1110,11 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "Messages from clients about their visits to Soie Clinics. Tap a review to see the original screenshot.": "رسائل من عملائنا عن زياراتهم لعيادات سواي. اضغط على التقييم لعرض لقطة الشاشة الأصلية.",
 "What our clients say about their visits to Soie Clinics.": "ما يقوله عملاؤنا عن زياراتهم لعيادات سواي.",
 "Treatments": "العلاجات",
-"Skin treatment at Soie Clinics": "علاج البشرة في عيادات سواي",
-"Laser treatment at Soie Clinics": "علاج بالليزر في عيادات سواي",
-"Dental care at Soie Clinics": "العناية بالأسنان في عيادات سواي",
-"Call": "اتصال",
-"Mohandessin": "المهندسين"
+"of 13": "من 13",
+"Skin, laser, body and dental care in New Cairo and Mohandessin.": "عناية بالبشرة والليزر والجسم والأسنان في القاهرة الجديدة والمهندسين.",
+"UMC 216, Fifth Settlement": "عيادة 216، التجمع الخامس",
+"Mohandessin": "المهندسين",
+"Book on WhatsApp": "احجز عبر واتساب",
+"Open map": "افتح الخريطة",
+"Call": "اتصال"
 });

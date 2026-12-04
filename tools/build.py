@@ -611,6 +611,20 @@ def home_reviews():
     home_marquee_and_care()
 
 
+def visit_branches():
+    cards = []
+    for b in SITE["branches"]:
+        name = b.get("name_short_en", b["name_en"])
+        addr = f"{b['street_en']}, {b['locality_en']}"
+        maps = b["maps_url"] or "https://www.google.com/maps/search/?api=1&query=" + H.escape(addr.replace(" ", "+")) + "+Egypt"
+        phone = "+20 " + b["phone"][3:6] + " " + b["phone"][6:9] + " " + b["phone"][9:]
+        cards.append(f'<article class="visit-card" data-reveal><h3>{e(name)}</h3><p>{e(b["street_en"])}</p>'
+                     f'<p><a href="tel:{b["phone"]}" dir="ltr">{phone}</a></p><div class="visit-card__actions">'
+                     f'<a class="btn" href="https://wa.me/{b["whatsapp"]}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>'
+                     f'<a class="btn btn--outline" href="{maps}" target="_blank" rel="noopener noreferrer">Open map</a></div></article>')
+    return '<div class="visit-cards">' + "".join(cards) + "</div>"
+
+
 def home_marquee_and_care():
     p = ROOT / "index.html"
     html = p.read_text(encoding="utf-8")
@@ -625,19 +639,18 @@ def home_marquee_and_care():
     if "<!--GEN:marquee-->" not in html:
         html = re.sub(r'(<div class="sig-hero-foot[^"]*">.*?</div>)', r'\1\n<!--GEN:marquee--><!--/GEN:marquee-->', html, count=1, flags=re.S)
     html = replace_region(html, "marquee", strip)
-    imgs = [("/assets/images/cat-derma-900.webp", "Skin treatment at Soie Clinics"),
-            ("/assets/images/bg/laser-960.webp", "Laser treatment at Soie Clinics"),
-            ("/assets/images/cat-dentistry-900.webp", "Dental care at Soie Clinics")]
-    pair("Skin treatment at Soie Clinics", "علاج البشرة في عيادات سواي")
-    pair("Laser treatment at Soie Clinics", "علاج بالليزر في عيادات سواي")
-    pair("Dental care at Soie Clinics", "العناية بالأسنان في عيادات سواي")
-    fig = ('<figure class="m-care-media">' + "".join(
-        f'<img src="{src}" alt="{e(alt)}" loading="lazy" decoding="async" width="900" height="675" />' for src, alt in imgs) + "</figure>")
-    if "<!--GEN:care-media-->" not in html:
-        html = html.replace('<span>All treatments</span>', '<span>All treatments</span>', 1)
-        html = re.sub(r'(<a class="sig-text-link" href="/services"><span>All treatments</span>.*?</a>)',
-                      r'\1<!--GEN:care-media--><!--/GEN:care-media-->', html, count=1, flags=re.S)
-    html = replace_region(html, "care-media", fig)
+    # the care section has no image (redesign brief 4.3)
+    html = re.sub(r"<!--GEN:care-media-->.*?<!--/GEN:care-media-->", "", html, flags=re.S)
+    html = replace_region(html, "visit-branches", visit_branches())
+    reviews = [r for r in json.loads((ROOT / "content" / "reviews.json").read_text()) if r["text"] and r["source"] == "Google"]
+    pair(f"of {len(reviews)}", f"من {len(reviews)}")
+    html = replace_region(html, "rv-count",
+                          f'<p class="rv-count" aria-live="polite"><span class="rv-count__n">1</span> <span>of {len(reviews)}</span></p>')
+    for en_, ar_ in [("Skin, laser, body and dental care in New Cairo and Mohandessin.",
+                      "عناية بالبشرة والليزر والجسم والأسنان في القاهرة الجديدة والمهندسين."),
+                     ("UMC 216, Fifth Settlement", "عيادة 216، التجمع الخامس"), ("Mohandessin", "المهندسين"),
+                     ("Book on WhatsApp", "احجز عبر واتساب"), ("Open map", "افتح الخريطة")]:
+        pair(en_, ar_)
     p.write_text(html, encoding="utf-8")
 
 
@@ -992,6 +1005,7 @@ def finalize(url, info, src_html, lang):
     d = dictionary()
     src_html = re.sub(r'<script>(?:document\.documentElement\.className = [^<]*|\(function\(r\)\{r\.className[^<]*)</script>',
                       lambda _: HEAD_JS, src_html, count=1)
+    src_html = re.sub(r'\s*<p class="footer__made">.*?</p>', "", src_html, flags=re.S)
     if "/motion.js" not in src_html:
         src_html = src_html.replace('<script src="/script.js"></script>', '<script src="/script.js"></script>\n  <script src="/motion.js"></script>')
     if lang == "en":

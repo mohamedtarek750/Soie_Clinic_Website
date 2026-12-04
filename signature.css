@@ -556,3 +556,120 @@ small, .reviewed, .info-card__text, .crumbs, .footer__bottom { font-size: 13.5px
 /* radius: 26px panels, 20-22px cards, 24px photos; no shadows outside the hero panel */
 .info-card, .branch, .device-card, .cat-card, .blog-card, .rv-card, .acc details, .opt-grid, .bk__card { border-radius: var(--r-card); box-shadow: none; }
 .modal__panel { border-radius: var(--r-panel); }
+
+/* =====================================================================
+   REDESIGN (b): homepage (brief section 4)
+   ===================================================================== */
+/* 4.1 hero: silk poster is a CSS background (LCP), video on top once playing */
+.hero-silk-section { position: relative; min-height: 640px; height: 100vh; height: 100svh; overflow: hidden;
+  background: #cfc6bd url("/assets/images/silk/silk-poster-mobile.jpg") center / cover no-repeat; color: var(--ink); isolation: isolate; }
+@media (min-width: 781px) { .hero-silk-section { background-image: url("/assets/images/silk/silk-poster-desktop.jpg"); } }
+.hero-silk { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0; transition: opacity 900ms var(--m-ease); }
+.hero-silk-section.is-playing .hero-silk { opacity: 1; }
+.hero-silk__inner { position: absolute; inset-inline: 0; top: 23%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 24px; }
+.hero-silk__logo { width: 65vw; max-width: 420px; height: auto; }
+.hero-silk__title { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; font: 500 13px/1.3 'Cormorant Garamond', Georgia, serif !important; letter-spacing: .26em !important; text-transform: uppercase; color: var(--ink); direction: ltr; }
+.hero-silk__title::before, .hero-silk__title::after { content: ""; width: 26px; height: 1px; background: currentColor; flex: none; }
+.hero-silk__lead { margin: 20px 0 0; max-width: 300px; font-size: 15.5px; line-height: 1.5; color: #463F3A; }
+.hero-silk__panel { position: absolute; inset-inline: 16px; bottom: 16px; padding: 16px; border-radius: var(--r-panel);
+  background: rgba(247,242,238,.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(30,22,16,.28); }
+.hero-silk__book { width: 100%; }
+.hero-silk__branches { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; padding-inline: 6px; }
+.hero-silk__branches a { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35; }
+.hero-silk__branches a + a { text-align: end; }
+.hero-silk__branches strong { font-weight: 500; font-size: 15px; }
+.hero-silk__branches span { color: var(--ink-soft); }
+@media (min-width: 781px) {
+  .hero-silk__panel { inset-inline: 0; margin-inline: auto; width: 520px; bottom: 32px; }
+  .hero-silk__lead { max-width: 360px; }
+}
+/* header over the hero: transparent, only language + menu; logo and pearl bar return once the hero has passed */
+.js .has-silk-hero .nav, html.js.has-silk-hero .nav { position: fixed; inset-inline: 0; top: 0; z-index: 1000; background: transparent; transition: background-color 450ms var(--m-ease), box-shadow 450ms var(--m-ease); }
+html.js.has-silk-hero .nav__wrap { border-bottom-color: transparent; }
+html.js.has-silk-hero:not(.past-hero) .nav__logo { opacity: 0; visibility: hidden; transition: opacity 450ms var(--m-ease), visibility 0s 450ms; }
+html.js.has-silk-hero .nav__logo { transition: opacity 450ms var(--m-ease); }
+html.js.has-silk-hero:not(.past-hero) .nav .nav__cta { display: none !important; }
+html.js.has-silk-hero.past-hero .nav { background: var(--pearl); box-shadow: 0 1px 0 var(--rule); }
+html.js.has-silk-hero .language-switch, html.js.has-silk-hero .nav__burger span { color: var(--ink); }
+body.menu-open .nav { background: var(--pearl) !important; }
+
+/* 4.2 treatments marquee */
+.m-marquee { background: var(--pearl); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.m-track a { border: 0; padding: 4px 14px; font: 400 22px/1.3 var(--f-display); color: var(--ink-soft); }
+html[lang="ar"] .m-track a { font-size: 18px; }
+.m-track li + li a::before { content: "·"; margin-inline-end: 22px; color: var(--bronze); }
+
+/* 4.3 care list */
+.sig-care { background: var(--pearl); border-top: 0; }
+.sig-services-list { border-top: 1px solid var(--rule); }
+.sig-service { display: flex; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.sig-service > span:first-child { flex: 1; }
+.sig-service-no { display: none; }
+.sig-service-title { font: 400 27px/1.15 var(--f-display); letter-spacing: 0; }
+html[lang="ar"] .sig-service-title { font-size: 22px; font-weight: 500; }
+.sig-service-sub { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+.sig-service::after { display: none; }
+.sig-chevron { width: 9px; height: 9px; border-top: 1.5px solid var(--bronze-deep); border-inline-end: 1.5px solid var(--bronze-deep); transform: rotate(45deg); flex: none; }
+html[dir="rtl"] .sig-chevron { transform: rotate(-45deg); }
+.sig-services-list:has(.is-current) .sig-service:not(.is-current) { opacity: 1; }
+
+/* 4.4 devices */
+.sig-technology { background: var(--pearl-deep); max-width: none; width: 100%; padding: 64px max(var(--gutter), calc((100% - var(--maxw)) / 2)); }
+.device-card { background: var(--pearl); border: 0; border-top: 2px solid var(--bronze); border-radius: 20px; overflow: hidden; color: var(--ink); text-decoration: none; }
+.device-card__image { aspect-ratio: 4 / 5; overflow: hidden; background: #fff; border-radius: 0; }
+.device-card__image img { width: 100%; height: 100%; object-fit: cover; }
+.device-card[href*="indiba"] .device-card__image img { object-fit: contain; background: #fff; }
+.device-card__body { padding: 18px 20px 22px; }
+.device-card__body h3 { font: 400 25px/1.15 var(--f-display); margin: 0 0 6px; }
+html[lang="ar"] .device-card__body h3 { font-size: 21px; font-weight: 500; }
+.device-card__link { display: none; }
+@media (max-width: 780px) {
+  .device-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .device-grid::-webkit-scrollbar { display: none; }
+  .device-grid > .device-card { flex: 0 0 78vw; scroll-snap-align: start; }
+}
+@media (min-width: 781px) { .device-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+
+/* 4.5 reviews on noir */
+.sig-reviews { background: var(--noir); color: var(--on-noir); padding-block: 72px; }
+.sig-reviews .section__title, .sig-reviews .section__sub { color: var(--on-noir); text-align: start; }
+.sig-reviews .section__head { text-align: start; }
+.sig-reviews .rv__strip { gap: 0; }
+.sig-reviews .rv-card { flex: 0 0 100%; background: transparent; border: 0; padding: 0; color: var(--on-noir); }
+.sig-reviews .rv-card blockquote p { font: italic 300 31px/1.22 var(--f-display); color: var(--on-noir); -webkit-line-clamp: 8; }
+.sig-reviews .rv-card blockquote[lang="ar"] p { font: 400 21px/1.7 'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+@media (min-width: 781px) { .sig-reviews .rv-card { flex-basis: 70%; padding-inline-end: 8%; } .sig-reviews .rv-card blockquote p { font-size: 38px; } }
+.sig-reviews .tst__nav { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+.rv-count { margin: 0; margin-inline-end: auto; font-size: 14px; color: var(--on-noir); }
+.sig-reviews .tst__arrow { width: 40px; height: 40px; min-height: 40px; border-radius: 50%; border: 1px solid rgba(244,239,229,.4); background: transparent; color: var(--on-noir); margin: 0 !important; }
+.sig-reviews .tst__arrow:hover { background: var(--on-noir); color: var(--noir); }
+.sig-reviews .rv-progress { display: none; }
+html[dir="rtl"] #rvPrev, html[dir="rtl"] #rvNext { transform: scaleX(-1); }
+
+/* 4.6 visit */
+.sig-visit { background: var(--pearl); display: block; }
+.sig-visit-photo { margin: 28px 0; border-radius: var(--r-photo); overflow: hidden; aspect-ratio: 4 / 5; }
+.sig-visit-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 781px) { .sig-visit-photo { aspect-ratio: 16 / 9; } }
+.visit-cards { display: grid; gap: 16px; }
+@media (min-width: 781px) { .visit-cards { grid-template-columns: 1fr 1fr; } }
+.visit-card { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r-card); padding: 22px; }
+.visit-card h3 { font: 500 26px/1.2 var(--f-display); margin: 0 0 6px; }
+html[lang="ar"] .visit-card h3 { font-size: 22px; }
+.visit-card p { margin: 0 0 4px; color: var(--ink-soft); }
+.visit-card p a { color: var(--ink-soft); }
+.visit-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.visit-card__actions .btn { padding: 0 12px; font-size: 15px; }
+
+/* 4.7 closing call to action (every page) on the static silk poster */
+.footer { border-radius: 0; padding-top: 0; background: var(--noir); color: var(--on-noir); }
+.signature-footer-cta { width: auto; max-width: none; margin: 0 0 48px; min-height: 380px; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; border: 0;
+  background: #cfc6bd url("/assets/images/silk/silk-poster-mobile.jpg") center / cover no-repeat; }
+@media (min-width: 781px) { .signature-footer-cta { background-image: url("/assets/images/silk/silk-poster-desktop.jpg"); } }
+.signature-footer-cta h2 { color: var(--ink); font: 400 42px/1.05 var(--f-display); letter-spacing: 0; max-width: 12ch; }
+html[lang="ar"] .signature-footer-cta h2 { font: 500 32px/1.35 var(--f-display); }
+@media (min-width: 781px) { .signature-footer-cta h2 { font-size: 58px; } }
+/* 4.8 footer on noir */
+.footer h4 { color: var(--bronze); }
+.footer__nav a, .footer__contact, .footer__contact a, .footer__tag, .footer__bottom { color: var(--on-noir); }
+.footer__bottom { border-top: 1px solid rgba(244,239,229,.15); }

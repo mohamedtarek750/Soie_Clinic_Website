@@ -76,6 +76,32 @@
     });
   }
 
+  /* ---------------------------------------------------------------- hero silk (redesign 4.1)
+     The poster is a CSS background (preloaded, LCP). The video is attached
+     only when motion is allowed and Save-Data is off, and plays only while
+     the hero is on screen. The header sits over the hero until it passes. */
+  function heroSilk() {
+    var hero = $('.hero-silk-section');
+    if (!hero) return;
+    root.classList.add('has-silk-hero');
+    if (IO) {
+      new IntersectionObserver(function (es) {
+        root.classList.toggle('past-hero', !es[0].isIntersecting);
+      }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+    }
+    var v = $('video.hero-silk', hero);
+    var conn = navigator.connection || {};
+    if (!v || reduce || conn.saveData) return;
+    var wide = mq('(min-width: 781px)');
+    v.poster = v.getAttribute(wide ? 'data-poster-desktop' : 'data-poster-mobile');
+    v.muted = true;
+    v.src = v.getAttribute(wide ? 'data-src-desktop' : 'data-src-mobile');
+    v.addEventListener('playing', function () { hero.classList.add('is-playing'); });
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: poster stays */ }); }
+    if (!IO) { play(); return; }
+    whenLive(hero, 0.05, function (on) { if (on) play(); else v.pause(); });
+  }
+
   /* ---------------------------------------------------------------- 2b treatments strip */
   function marquee() {
     $$('.m-marquee').forEach(function (box) {
@@ -193,6 +219,13 @@
       resumeTimer = setTimeout(function () { if (!focused) { held = false; schedule(); } }, 6000);
     });
 
+    var countN = $('.rv-count__n');
+    var countTick = false;
+    strip.addEventListener('scroll', function () {
+      if (!countN || countTick) return;
+      countTick = true;
+      requestAnimationFrame(function () { countTick = false; countN.textContent = String(current() + 1); });
+    }, { passive: true });
     function step(dir) { interact(); var k = current() + dir; go(Math.max(0, Math.min(cards.length - 1, k))); }
     var prev = $('#rvPrev'), next = $('#rvNext');
     if (prev) prev.addEventListener('click', function () { step(-1); });
@@ -361,7 +394,7 @@
   intro();
   groups();
   function boot() {
-    [marquee, careCycle, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
+    [heroSilk, marquee, careCycle, reviews, steps, infoCounts, accordion, compareHint, filterFade, live, booking, reading].forEach(function (fn) {
       try { fn(); } catch (e) { if (window.console) console.warn('Soie motion:', e); }
     });
   }
