@@ -1018,7 +1018,19 @@ def finalize(url, info, src_html, lang):
         rest = re.sub(r'<a class="language-switch"[^>]*>[^<]*</a>',
                       f'<a class="language-switch" data-lang-switch href="{url_ar(url)}" hreflang="ar" lang="ar">العربية</a>', rest)
     head = re.sub(r"<!--SEO:start-->.*?<!--SEO:end-->", lambda _: head_block(url, info, lang, rest, meta), head, flags=re.S)
+    head = re.sub(r"\n  <!--PRELOAD:start-->.*?<!--PRELOAD:end-->", "", head, flags=re.S)
+    head = head.replace("<!--SEO:end-->", "<!--SEO:end-->\n  <!--PRELOAD:start-->" + preloads(url, lang) + "<!--PRELOAD:end-->", 1)
     return head + rest
+
+
+def preloads(url, lang):
+    font = ("/assets/fonts/ibm-plex-sans-arabic-500-arabic.woff2" if lang == "ar"
+            else "/assets/fonts/cormorant-garamond-latin.woff2")
+    out = f'<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin />'
+    if url == "/":
+        out += ('<link rel="preload" as="image" href="/assets/images/silk/silk-poster-mobile.jpg" media="(max-width: 780px)" fetchpriority="high" />'
+                '<link rel="preload" as="image" href="/assets/images/silk/silk-poster-desktop.jpg" media="(min-width: 781px)" fetchpriority="high" />')
+    return out
 
 
 def build_dictionary_file():

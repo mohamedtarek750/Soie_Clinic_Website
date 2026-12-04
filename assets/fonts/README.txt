@@ -1,1 +1,1 @@
-Fonts load from Google Fonts (see <head>). To self-host, add .woff2 files here plus @font-face rules in style.css.
+Self-hosted woff2 (latin + arabic subsets): Cormorant Garamond (variable, normal + italic), Instrument Sans (variable), IBM Plex Sans Arabic 400/500. @font-face rules live in signature.css.
