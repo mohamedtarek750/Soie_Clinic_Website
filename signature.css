@@ -1333,3 +1333,6 @@ html:not(.js) .vu-cover, html:not(.js) .vu-map__cover { display: none; }
 .vu-map iframe.is-loaded { opacity: 1; }
 .visit-card .vu-map { margin: -8px -8px 18px; }
 @media (prefers-reduced-motion: reduce) { .vu-map iframe { transition: none; } }
+
+/* the page already ends with its own closing band */
+.footer--plain .signature-footer-cta { display: none; }

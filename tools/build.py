@@ -1596,6 +1596,10 @@ def finalize(url, info, src_html, lang):
                       lambda _: HEAD_JS, src_html, count=1)
     src_html = re.sub(r'\s*<p class="footer__made">.*?</p>', "", src_html, flags=re.S)
     if lang == "en":
+        # one closing band per page: when the page ends with its own band, the footer's band is hidden
+        own_band = re.search(r'class="(?:section cta-band[^"]*|svc-close)"', src_html) is not None
+        src_html = re.sub(r'<footer class="footer(?: footer--plain)?">',
+                          '<footer class="footer footer--plain">' if own_band else '<footer class="footer">', src_html, count=1)
         src_html = apply_header(src_html, url)
         if url == "/services":
             src_html = re.sub(r'\s*<span class="cat-card__img"[^>]*></span>', "", src_html)
