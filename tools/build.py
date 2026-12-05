@@ -1586,7 +1586,7 @@ def about_reception(html):
 
 HEAD_JS = ('<script>(function(r){r.className=r.className.replace("no-js","js");try{'
            'if(!sessionStorage.getItem("soie-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)'
-           '{r.classList.add("m-intro");var i=new Image();i.onload=i.onerror=function(){r.classList.add("m-logo")};'
+           '{r.classList.add("m-intro");if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual";var i=new Image();i.onload=i.onerror=function(){r.classList.add("m-logo")};'
            'i.fetchPriority="high";i.src="/assets/images/logo.png"}}catch(e){}})(document.documentElement);</script>')
 
 

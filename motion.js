@@ -42,11 +42,18 @@
   /* ---------------------------------------------------------------- 1a intro */
   function intro() {
     if (!root.classList.contains('m-intro')) return;
+    // a fresh visit opens at the top, even where the browser would put back an old scroll position
+    var top = !location.hash;
     var done = false;
-    function finish() {
+    function toTop() { if (top && !done) window.scrollTo(0, 0); }
+    toTop();
+    window.addEventListener('load', function () { toTop(); setTimeout(toTop, 50); });
+    function finish(e) {
       if (done) return;
+      if (!e) toTop();
       done = true;
       try { sessionStorage.setItem('soie-intro', '1'); } catch (e) { /* private mode */ }
+      if (top && 'scrollRestoration' in history) history.scrollRestoration = 'auto';
       root.classList.add('m-intro-out');
       document.dispatchEvent(new Event('soie:intro-done'));
       setTimeout(function () { root.classList.remove('m-intro', 'm-intro-out', 'm-logo'); }, 500);
