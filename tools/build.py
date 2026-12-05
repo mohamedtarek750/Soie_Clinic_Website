@@ -1619,7 +1619,7 @@ def finalize(url, info, src_html, lang):
             html = replace_region(html, "rv-block", reviews_block("ar"))
         # home hero line: Arabic on the Arabic page
         html = html.replace('<h1 id="hero-title" class="hero-silk__title" data-i18n-ignore lang="en">Unleash your beauty</h1>',
-                            '<h1 id="hero-title" class="hero-silk__title">أطلق العنان لجمالك</h1>', 1)
+                            '<h1 id="hero-title" class="hero-silk__title">أطلقي جمالك</h1>', 1)
     mb = re.search(r"<body[^>]*>", html)
     head, rest = html[:mb.end()], html[mb.end():]
     body = rest
