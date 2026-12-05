@@ -2,6 +2,7 @@
   "slug": "facial",
   "kind": "service",
   "procedureType": "NoninvasiveProcedure",
+  "last_reviewed": "2026-11-30",
   "en": {
     "title": "Medical Facials in New Cairo & Mohandessin | Soie Clinics",
     "description": "Medical facials at Soie Clinics in New Cairo and Mohandessin: cleansing, exfoliation, extraction and hydration, with steps chosen after a skin assessment.",
@@ -102,7 +103,7 @@
     ]
   },
   "ar": {
-    "title": "جلسات العناية الطبية بالبشرة بالقاهرة الجديدة والمهندسين | عيادات سواي",
+    "title": "الفيشيال الطبي في القاهرة الجديدة والمهندسين | عيادات سواي",
     "description": "جلسات العناية الطبية بالبشرة في عيادات سواي بالقاهرة الجديدة والمهندسين: تنظيف وتقشير واستخراج للشوائب وترطيب، مع اختيار الخطوات بعد تقييم البشرة.",
     "h1": "جلسات العناية الطبية بالبشرة في القاهرة الجديدة والمهندسين",
     "tagline": "تنظيف وتقشير وترطيب يناسب حالة بشرتك يوم الجلسة.",

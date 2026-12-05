@@ -2,6 +2,12 @@
   "slug": "fractional-co2-laser-recovery",
   "date": "2026-11-30",
   "relatedService": "/devices/finexel-fractional-co2",
+  "relatedReading": [
+    "/services/laser",
+    "/devices/finexel-fractional-co2"
+  ],
+  "medical_review_done": false,
+  "reviewed_date": null,
   "en": {
     "title": "Fractional CO2 Laser Recovery: Day by Day",
     "description": "What a typical fractional CO2 laser recovery looks like, from redness in the first days to peeling and new skin, plus aftercare tips and when to seek advice.",

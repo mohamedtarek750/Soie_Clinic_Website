@@ -2,6 +2,12 @@
   "slug": "how-many-laser-hair-removal-sessions",
   "date": "2026-11-30",
   "relatedService": "/services/laser-hair-removal",
+  "relatedReading": [
+    "/services/laser-hair-removal",
+    "/devices/cutera-excel-hr"
+  ],
+  "medical_review_done": false,
+  "reviewed_date": null,
   "en": {
     "title": "How Many Laser Hair Removal Sessions Do You Need?",
     "description": "Most people need several laser hair removal sessions spaced weeks apart. Learn why, what affects the number, and how your plan is set after assessment.",

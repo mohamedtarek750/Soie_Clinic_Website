@@ -1,5 +1,43 @@
 {
-  "_note": "Before/after caption data. sessions and time_between_photos are unknown (TODO). tools can render them under each photo once filled.",
+  "_note": "Before/after gallery on /before-after (tools/build.py ba_gallery). Per case: treatment, sessions (number), interval (time between the two photos, English text, with interval_ar for Arabic), branch (new-cairo | mohandessin). Unknown values stay null and are listed in site-data.json TODO; a caption line shows only the filled fields. A category appears in the filter only once at least one case uses it.",
+  "categories": [
+    {
+      "id": "dental",
+      "label": "Dental"
+    },
+    {
+      "id": "lips",
+      "label": "Lips"
+    },
+    {
+      "id": "eyes",
+      "label": "Under the eyes"
+    },
+    {
+      "id": "botox",
+      "label": "Botox"
+    },
+    {
+      "id": "contour",
+      "label": "Contour"
+    },
+    {
+      "id": "facial",
+      "label": "Facial"
+    },
+    {
+      "id": "hair",
+      "label": "Hair"
+    },
+    {
+      "id": "laser-hair-removal",
+      "label": "Laser hair removal"
+    },
+    {
+      "id": "nutrition",
+      "label": "Nutrition"
+    }
+  ],
   "items": [
     {
       "image": "/assets/images/ba-dental-veneers.jpg",
@@ -7,8 +45,11 @@
       "label": "Before & After",
       "treatment": "Hollywood Smile",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Dental veneers before and after result at Soie Clinics, discoloured crowded teeth to a bright even smile",
+      "width": 1000,
+      "height": 1446
     },
     {
       "image": "/assets/images/ba-dental-smile.jpg",
@@ -16,8 +57,11 @@
       "label": "Result",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers smile result at Soie Clinics",
+      "width": 1000,
+      "height": 1467
     },
     {
       "image": "/assets/images/ba-veneers-card.jpg",
@@ -25,8 +69,11 @@
       "label": "Before & After",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers before and after side view at Soie Clinics, uneven stained teeth to a smooth even smile",
+      "width": 1000,
+      "height": 1093
     },
     {
       "image": "/assets/images/ba-veneers-front.jpg",
@@ -34,8 +81,11 @@
       "label": "Before & After",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Custom veneers before and after at Soie Clinics, yellow uneven teeth to a bright balanced smile",
+      "width": 921,
+      "height": 1630
     },
     {
       "image": "/assets/images/ba-veneers-closeup.jpg",
@@ -43,8 +93,11 @@
       "label": "Before & After",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers before and after close-up at Soie Clinics, natural-looking result",
+      "width": 1000,
+      "height": 1770
     },
     {
       "image": "/assets/images/ba-veneers-smile.jpg",
@@ -52,8 +105,11 @@
       "label": "Result",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers smile result from several angles at Soie Clinics",
+      "width": 1000,
+      "height": 1773
     },
     {
       "image": "/assets/images/ba-veneers-touch.jpg",
@@ -61,8 +117,11 @@
       "label": "Before & After",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers before and after at Soie Clinics, yellow crooked teeth to a white even smile",
+      "width": 1000,
+      "height": 1768
     },
     {
       "image": "/assets/images/ba-veneers-designed.jpg",
@@ -70,8 +129,11 @@
       "label": "Before & After",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers before and after at Soie Clinics, chipped yellow teeth to a bright even smile",
+      "width": 1000,
+      "height": 1244
     },
     {
       "image": "/assets/images/ba-veneers-makeover.jpg",
@@ -79,8 +141,11 @@
       "label": "Before & After",
       "treatment": "Veneers",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Veneers smile makeover before and after at Soie Clinics, yellow teeth to white veneers",
+      "width": 1000,
+      "height": 1103
     },
     {
       "image": "/assets/images/ba-botox-forehead.jpg",
@@ -88,8 +153,11 @@
       "label": "Before & After",
       "treatment": "Botox",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Botox before and after result at Soie Clinics, deep forehead lines smoothed",
+      "width": 1000,
+      "height": 1466
     },
     {
       "image": "/assets/images/ba-lip-filler.jpg",
@@ -97,8 +165,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip Filler before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-botox.jpg",
@@ -106,8 +177,11 @@
       "label": "Before & After",
       "treatment": "Botox",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Botox before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-botox-forehead-2.jpg",
@@ -115,8 +189,11 @@
       "label": "Before & After",
       "treatment": "Botox",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Botox before and after at Soie Clinics, forehead lines smoothed",
+      "width": 1000,
+      "height": 1254
     },
     {
       "image": "/assets/images/ba-botox-gummy-smile.jpg",
@@ -124,8 +201,11 @@
       "label": "Before & After",
       "treatment": "Gummy Smile Correction",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Gummy smile correction with Botox before and after at Soie Clinics",
+      "width": 1000,
+      "height": 1747
     },
     {
       "image": "/assets/images/ba-botox-forehead-3.jpg",
@@ -133,8 +213,11 @@
       "label": "Before & After",
       "treatment": "Botox",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Botox before and after at Soie Clinics, forehead wrinkles softened",
+      "width": 1000,
+      "height": 1257
     },
     {
       "image": "/assets/images/ba-botox-forehead-4.jpg",
@@ -142,8 +225,11 @@
       "label": "Before & After",
       "treatment": "Botox",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Botox before and after at Soie Clinics, softer forehead lines",
+      "width": 1000,
+      "height": 1515
     },
     {
       "image": "/assets/images/ba-botox-forehead-5.jpg",
@@ -151,8 +237,11 @@
       "label": "Before & After",
       "treatment": "Botox",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Botox before and after at Soie Clinics, deep forehead line smoothed",
+      "width": 1000,
+      "height": 1127
     },
     {
       "image": "/assets/images/ba-nose-filler.jpg",
@@ -160,8 +249,11 @@
       "label": "Before & After",
       "treatment": "Nose Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Nose Filler before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-jawline-filler.jpg",
@@ -169,8 +261,11 @@
       "label": "Before & After",
       "treatment": "Jawline Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Jawline Filler before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-lip-filler-2.jpg",
@@ -178,8 +273,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip Filler before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-nasolabial-folds.jpg",
@@ -187,8 +285,11 @@
       "label": "Before & After",
       "treatment": "Nasolabial Folds",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Nasolabial Folds before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-hair-facial.jpg",
@@ -196,8 +297,11 @@
       "label": "Before & After",
       "treatment": "Hair Facial",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Hair Facial before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-exosomes-hair.jpg",
@@ -205,8 +309,11 @@
       "label": "Before & After",
       "treatment": "Exosomes",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Exosome hair treatment before and after at Soie Clinics, denser hair along the parting",
+      "width": 1000,
+      "height": 1143
     },
     {
       "image": "/assets/images/ba-exosomes-hair-2.jpg",
@@ -214,8 +321,11 @@
       "label": "Before & After",
       "treatment": "Exosomes",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Exosome hair treatment before and after at Soie Clinics, thicker hair at the crown",
+      "width": 1000,
+      "height": 1095
     },
     {
       "image": "/assets/images/ba-jawline-enhancement.jpg",
@@ -223,8 +333,11 @@
       "label": "Before & After",
       "treatment": "Jawline Enhancement",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Jawline Enhancement before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-body-contouring.jpg",
@@ -232,8 +345,11 @@
       "label": "Before & After",
       "treatment": "Body Contouring",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Body contouring with INDIBA before and after at Soie Clinics, firmer skin above the knee",
+      "width": 1000,
+      "height": 1137
     },
     {
       "image": "/assets/images/ba-lip-filler-3.jpg",
@@ -241,8 +357,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip Filler before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-lip-filler-4.jpg",
@@ -250,8 +369,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip Filler before and after result at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-lip-filler-5.jpg",
@@ -259,8 +381,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip filler before and after at Soie Clinics, fuller and more defined lips",
+      "width": 1000,
+      "height": 1782
     },
     {
       "image": "/assets/images/ba-lip-filler-6.jpg",
@@ -268,8 +393,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip filler before and after at Soie Clinics, smoother lips with more volume",
+      "width": 1000,
+      "height": 1771
     },
     {
       "image": "/assets/images/ba-lip-filler-7.jpg",
@@ -277,8 +405,11 @@
       "label": "Result",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip filler result at Soie Clinics, side view of fuller lips",
+      "width": 1000,
+      "height": 1768
     },
     {
       "image": "/assets/images/ba-lip-filler-8.jpg",
@@ -286,8 +417,11 @@
       "label": "Result",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip filler result at Soie Clinics, close-up of fuller lips",
+      "width": 1000,
+      "height": 1134
     },
     {
       "image": "/assets/images/ba-lip-filler-9.jpg",
@@ -295,8 +429,11 @@
       "label": "Before & After",
       "treatment": "Lip Filler",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Lip filler before and after at Soie Clinics, plumper and more defined lips",
+      "width": 1000,
+      "height": 1132
     },
     {
       "image": "/assets/images/ba-glass-skin.jpg",
@@ -304,8 +441,11 @@
       "label": "Before & After",
       "treatment": "Glass Skin Facial",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Glass skin facial before and after at Soie Clinics, brighter and more hydrated skin",
+      "width": 1000,
+      "height": 1773
     },
     {
       "image": "/assets/images/ba-glass-skin-2.jpg",
@@ -313,8 +453,11 @@
       "label": "Before & After",
       "treatment": "Glass Skin Facial",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Glass skin facial before and after at Soie Clinics, smoother and more radiant skin",
+      "width": 1000,
+      "height": 1771
     },
     {
       "image": "/assets/images/ba-peeling.jpg",
@@ -322,8 +465,11 @@
       "label": "Before & After",
       "treatment": "Peeling",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Chemical peel before and after at Soie Clinics, calmer skin with fewer marks",
+      "width": 1000,
+      "height": 1136
     },
     {
       "image": "/assets/images/ba-facial-hydration.jpg",
@@ -331,8 +477,11 @@
       "label": "Before & After",
       "treatment": "Facial",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Hydrating facial before and after at Soie Clinics, more radiant skin",
+      "width": 1000,
+      "height": 1109
     },
     {
       "image": "/assets/images/ba-facial-hydration-2.jpg",
@@ -340,8 +489,11 @@
       "label": "Before & After",
       "treatment": "Facial",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Hydrating facial before and after at Soie Clinics, glowing hydrated skin",
+      "width": 1000,
+      "height": 1108
     },
     {
       "image": "/assets/images/ba-undereye-filler-2.jpg",
@@ -349,8 +501,11 @@
       "label": "Before & After",
       "treatment": "Filler Under the Eyes",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Filler under the eyes before and after at Soie Clinics",
+      "width": 880,
+      "height": 1450
     },
     {
       "image": "/assets/images/ba-undereye-treatment.jpg",
@@ -358,8 +513,11 @@
       "label": "Before & After",
       "treatment": "Treatment Under the Eyes",
       "sessions": null,
-      "time_between_photos": null,
-      "todo": "Confirm number of sessions and time between photos with the clinic."
+      "interval": null,
+      "branch": null,
+      "alt": "Treatment under the eyes before and after at Soie Clinics",
+      "width": 880,
+      "height": 1450
     }
   ]
 }

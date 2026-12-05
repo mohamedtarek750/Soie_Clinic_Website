@@ -22,6 +22,7 @@ import json
 import re
 import subprocess
 import sys
+import datetime
 from datetime import date
 from pathlib import Path
 
@@ -117,6 +118,50 @@ NEW_SERVICE_HERO = {
 CONTENT = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "content" / "pages").glob("*.json"))}
 BLOG = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "content" / "blog").glob("*.json"))}
 META = json.loads((ROOT / "content" / "meta.json").read_text())
+REVIEWS = json.loads((ROOT / "content" / "reviews.json").read_text())
+CASES = json.loads((ROOT / "content" / "before-after.json").read_text())
+
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+             "October", "November", "December"]
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
+             "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def date_text(iso):
+    """'2026-11-30' -> '30 November 2026' (and its Arabic pair)."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    en = f"{d} {MONTHS_EN[m - 1]} {y}"
+    pair(en, f"{d} {MONTHS_AR[m - 1]} {y}")
+    return en
+
+
+# A displayed review must never name a doctor. English: "Dr"/"Doctor" followed by a capitalised
+# word. Arabic: "دكتور"/"دكتورة" (with or without "ال") followed by a word that is not one of the
+# ordinary words reviews put after it ("الدكتور متعاون" is fine, "دكتور عمر" is not).
+DOCTOR_EN = re.compile(r"\b(?:Dr|Doctor)\.?\s+[A-Z][\w'’-]+")
+DOCTOR_AR = re.compile(r"(?<![\u0600-\u06FF])(?:[وبلف]?ال)?دكتور[ةه]?\s+([\u0600-\u06FF]+)")
+DOCTOR_AR_WORDS = {"متعاون", "متعاونة", "محترف", "محترفة", "ممتاز", "ممتازة", "كان", "كانت", "جدا", "جدًا",
+                   "شاطر", "شاطرة", "لطيف", "لطيفة", "و", "في", "على", "من"}
+
+
+def names_doctor(text):
+    if DOCTOR_EN.search(text or ""):
+        return True
+    return any(m.group(1) not in DOCTOR_AR_WORDS for m in DOCTOR_AR.finditer(text or ""))
+
+
+def displayed_reviews():
+    """Reviews that may appear on the site: Google reviews with text, not withheld, naming no doctor.
+    The build stops if one that would be shown names a doctor."""
+    out = []
+    for r in REVIEWS:
+        if not r["text"] or r["source"] != "Google" or r.get("names_doctor") or r.get("display") is False:
+            continue
+        for k in ("text", "text_en", "text_ar"):
+            if names_doctor(r.get(k)):
+                raise SystemExit(f"review {r['image']} names a doctor in {k}; set names_doctor to true to withhold it")
+        out.append(r)
+    return out
 
 
 def service_name(slug, lang="en"):
@@ -130,12 +175,14 @@ def tick_list(items):
         f'<li data-reveal><span class="tick" aria-hidden="true"></span> <span>{e(i)}</span></li>' for i in items) + "</ul>"
 
 
-def reviewed_line():
+def reviewed_line(date=None):
+    """'Reviewed by ... · Last updated <date>'. The date is the review date stored in the data
+    (content/pages/*.json last_reviewed, content/blog/*.json reviewed_date), never the build date."""
     pair("Reviewed by the Soie Clinics medical team", "راجعه الفريق الطبي في عيادات سواي")
     pair("Last updated", "آخر تحديث")
-    pair(TODAY_EN, TODAY_AR)
-    return (f'<p class="reviewed"><span>Reviewed by the Soie Clinics medical team</span> '
-            f'<span aria-hidden="true">·</span> <span>Last updated</span> <time datetime="{TODAY}">{TODAY_EN}</time></p>')
+    when = (f' <span aria-hidden="true">·</span> <span>Last updated</span> <time datetime="{date}">{date_text(date)}</time>'
+            if date else "")
+    return f'<p class="reviewed"><span>Reviewed by the Soie Clinics medical team</span>{when}</p>'
 
 
 def faq_block(en_faqs, ar_faqs, title="Frequently asked questions"):
@@ -187,19 +234,11 @@ def related_links(slug, kind):
         if slug == "laser-hair-removal":
             links.append(link_arrow("/services/laser", "Laser treatments for skin"))
             pair("Laser treatments for skin", "علاجات الليزر للبشرة")
-        for b in BLOG.values():
-            if b["relatedService"] in (f"/services/{slug}",):
-                pair(b["en"]["title"], b["ar"]["title"])
-                links.append(link_arrow(f"/blog/{b['slug']}", b["en"]["title"]))
     else:
         for s in DEVICE_SERVICES.get(slug, []):
             name = CONTENT[s]["en"]["procedureName"]
             pair(name, CONTENT[s]["ar"]["procedureName"])
             links.append(link_arrow(f"/services/{s}", name))
-        for b in BLOG.values():
-            if b["relatedService"] == f"/devices/{slug}":
-                pair(b["en"]["title"], b["ar"]["title"])
-                links.append(link_arrow(f"/blog/{b['slug']}", b["en"]["title"]))
     for br in SITE["branches"]:
         if kind == "device" or slug in br["services"]:
             label = f"Soie Clinics {br.get('name_short_en', br['name_en'])} branch"
@@ -227,15 +266,63 @@ def steps_html():
     return '<h2>The treatment process</h2>\n<ol class="mini-steps">' + "".join(items) + "</ol>"
 
 
+def related_reading(url):
+    """Articles that list this page in their relatedReading (content/blog/*.json)."""
+    arts = [b for b in BLOG.values() if url in b.get("relatedReading", [])]
+    if not arts:
+        return ""
+    pair("Related reading", "مقالات ذات صلة")
+    links = []
+    for b in arts:
+        pair(b["en"]["title"], b["ar"]["title"])
+        links.append(link_arrow(f"/blog/{b['slug']}", b["en"]["title"]))
+    return '<h2>Related reading</h2><div class="device-related__links">' + "".join(links) + "</div>"
+
+
+RV_TAGGED_TEXT = [("What clients say", "ما يقوله عملاؤنا"), ("Google review", "تقييم على جوجل"),
+                  ("WhatsApp message", "رسالة على واتساب")]
+RV_LIMIT = {"branch": 6, "service": 4}
+
+
+def tagged_reviews(kind, key, lang="en"):
+    """Reviews tagged in content/reviews.json for one branch (branch) or one service (services).
+    Text in the HTML, a source label, no review schema and no auto-advance. Nothing when none is tagged.
+    The Arabic page re-renders the region so reviews in Arabic come first there."""
+    for en_, ar_ in RV_TAGGED_TEXT:
+        pair(en_, ar_)
+    if kind == "branch":
+        rs = [r for r in displayed_reviews() if r.get("branch") == key]
+    else:
+        rs = [r for r in displayed_reviews() if key in (r.get("services") or [])]
+    rs = sorted(rs, key=lambda r: (r["lang"] != lang, len(r["text"])))[:RV_LIMIT[kind]]
+    inner = ""
+    if rs:
+        items = []
+        for r in rs:
+            src = "Google review" if r["source"] == "Google" else "WhatsApp message"
+            items.append(f'<article class="rv-item" dir="{"rtl" if r["lang"] == "ar" else "ltr"}" data-lang="{r["lang"]}">'
+                         f'<blockquote class="rv-item__quote" lang="{r["lang"]}" data-i18n-ignore><p>{e(r["text"])}</p></blockquote>'
+                         f'<p class="rv-item__src">{src}</p></article>')
+        inner = ('<h2>What clients say</h2>'
+                 f'<div class="rv-tagged" data-rv-kind="{kind}" data-rv-key="{key}">' + "".join(items) + "</div>")
+    return f'<!--GEN:rv-tagged {kind}={key}-->{inner}<!--/GEN:rv-tagged-->'
+
+
+RV_TAGGED_REGION = re.compile(r"<!--GEN:rv-tagged (\w+)=([\w-]+)-->.*?<!--/GEN:rv-tagged-->", re.S)
+
+
 def content_body(slug):
     c = CONTENT[slug]
     en, ar = c["en"], c["ar"]
     pair(en["answer"], ar["answer"])
+    url = f"/services/{slug}" if c["kind"] == "service" else f"/devices/{slug}"
     return "\n".join([
         f'<p class="svc__answer" data-reveal>{e(en["answer"])}</p>',
-        reviewed_line(),
+        reviewed_line(c["last_reviewed"]),
         steps_html() if c["kind"] == "service" else "",
         sections_html(en, ar),
+        tagged_reviews("service", slug) if c["kind"] == "service" else "",
+        related_reading(url),
         related_links(slug, c["kind"]),
         faq_block(en["faqs"], ar["faqs"]),
     ])
@@ -414,6 +501,7 @@ def build_branch(b):
           <div class="branch-map" data-reveal><iframe title="Map" src="https://www.google.com/maps?q={embed_q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
           <h2>Treatments at this branch</h2>
           <ul class="ticks">{services}</ul>
+          {tagged_reviews("branch", b["id"])}
         </div>
         <aside class="svc__aside">
           <div class="info-card" data-reveal style="text-align:center">
@@ -425,6 +513,16 @@ def build_branch(b):
     </section>
     {cta_band(title, sub)}'''
     write_page(f"/branches/{b['id']}", main)
+
+
+def article_status(b, card=False):
+    """While medical_review_done is false: the 'Pending medical review' label with the article date.
+    Once the clinic sets it to true: the reviewed line, dated by reviewed_date when given."""
+    if b.get("medical_review_done"):
+        return reviewed_line(b.get("reviewed_date"))
+    last = "" if card else ' <span>Last updated</span>'
+    return (f'<p class="reviewed"><span>Pending medical review</span> <span aria-hidden="true">·</span>{last} '
+            f'<time datetime="{b["date"]}">{date_text(b["date"])}</time></p>')
 
 
 def build_blog():
@@ -439,8 +537,7 @@ def build_blog():
         en, ar = b["en"], b["ar"]
         pair(en["title"], ar["title"]); pair(en["description"], ar["description"])
         cards.append(f'<article class="blog-card" data-reveal><h2><a href="/blog/{b["slug"]}">{e(en["title"])}</a></h2>'
-                     f'<p>{e(en["description"])}</p><p class="reviewed"><span>Pending medical review</span> '
-                     f'<span aria-hidden="true">·</span> <time datetime="{b["date"]}">{TODAY_EN}</time></p></article>')
+                     f'<p>{e(en["description"])}</p>{article_status(b, card=True)}</article>')
     main = page_hero([(None, "Blog")], "Soie Clinics journal", "Soie Clinics journal", intro, None)
     main += f'''
     <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
@@ -452,16 +549,20 @@ def build_blog():
         pair(en["h1"], ar["h1"]); pair(en["intro"], ar["intro"])
         pair("This article is general information and is pending review by the Soie Clinics medical team. It is not a diagnosis or a treatment plan.",
              "هذا المقال معلومات عامة، وهو بانتظار مراجعة الفريق الطبي في عيادات سواي، وليس تشخيصًا أو خطة علاج.")
+        pair("This article is general information reviewed by the Soie Clinics medical team. It is not a diagnosis or a treatment plan.",
+             "هذا المقال معلومات عامة راجعها الفريق الطبي في عيادات سواي، وليس تشخيصًا أو خطة علاج.")
+        note = ("This article is general information reviewed by the Soie Clinics medical team. It is not a diagnosis or a treatment plan."
+                if b.get("medical_review_done") else
+                "This article is general information and is pending review by the Soie Clinics medical team. It is not a diagnosis or a treatment plan.")
         pair("Book an assessment", "احجز تقييمًا")
         rel = b["relatedService"]
         relname = CONTENT[rel.rsplit("/", 1)[1]]["en"]["procedureName"] if rel.rsplit("/", 1)[1] in CONTENT else "Related treatment"
         body = [f'<p class="svc__answer" data-reveal>{e(en["intro"])}</p>',
-                f'<p class="reviewed"><span>Pending medical review</span> <span aria-hidden="true">·</span> '
-                f'<span>Last updated</span> <time datetime="{b["date"]}">{TODAY_EN}</time></p>',
+                article_status(b),
                 sections_html(en, ar),
                 '<h2>Related pages</h2><div class="device-related__links">' + link_arrow(rel, relname) + link_arrow("/blog", "Blog") + "</div>",
                 faq_block(en["faqs"], ar["faqs"]),
-                '<p class="article-note" data-reveal>This article is general information and is pending review by the Soie Clinics medical team. It is not a diagnosis or a treatment plan.</p>']
+                f'<p class="article-note" data-reveal>{note}</p>']
         pair("Related pages", "صفحات ذات صلة")
         main = page_hero([("/blog", "Blog"), (None, en["h1"])], "Article", en["h1"], en["description"], None)
         pair(en["description"], ar["description"])
@@ -498,7 +599,89 @@ def edit_existing():
     services_page()
     about_page()
     contact_page()
+    before_after_page()
     home_reviews()
+
+
+# ---------------------------------------------------------------- /before-after gallery
+BA_TEXT = [("Filter results", "تصفية النتائج"), ("All", "الكل")]
+
+
+def ba_sessions(n):
+    en = "1 session" if n == 1 else f"{n} sessions"
+    ar = {1: "جلسة واحدة", 2: "جلستان"}.get(n, f"{n} جلسات" if 3 <= n <= 10 else f"{n} جلسة")
+    return pair(en, ar)
+
+
+def ba_alt(it):
+    """The case's own description, led by the treatment when the description does not name it."""
+    d = dictionary()
+    alt, tr = it["alt"], it["treatment"]
+    if tr.lower() in alt.lower():
+        return alt
+    out = f"{tr}: {alt[0].lower() + alt[1:]}"
+    if d.get(tr) and d.get(alt):
+        pair(out, f"{d[tr]}: {d[alt]}")
+    return out
+
+
+def ba_caption(it):
+    """Label, treatment, then one line with only the details that are filled in the data."""
+    meta = []
+    if it.get("sessions"):
+        meta.append(ba_sessions(int(it["sessions"])))
+    if it.get("interval"):
+        en = f"{it['interval']} between photos"
+        if it.get("interval_ar"):
+            pair(en, f"{it['interval_ar']} بين الصورتين")
+        meta.append(en)
+    if it.get("branch"):
+        b = next(x for x in SITE["branches"] if x["id"] == it["branch"])
+        meta.append(pair(f"{b.get('name_short_en', b['name_en'])} branch", f"فرع {b['name_ar']}"))
+    line = f'<span class="ba__meta">{" · ".join(e(m) for m in meta)}</span>' if meta else ""
+    return (f'<figcaption class="ba__cap"><span class="ba__tag">{e(it["label"])}</span>'
+            f'<span class="ba__name">{e(it["treatment"])}</span>{line}</figcaption>')
+
+
+def ba_gallery():
+    """/before-after filters and cases from content/before-after.json. A category shows in the
+    filter only once a case uses it (so Laser hair removal and Nutrition wait for their first case)."""
+    for en_, ar_ in BA_TEXT:
+        pair(en_, ar_)
+    pair("Laser hair removal", CONTENT["laser-hair-removal"]["ar"]["procedureName"])
+    pair("Nutrition", "التغذية")
+    items = CASES["items"]
+    used = {it["category"] for it in items}
+    buttons = ['<button class="filter is-active" data-filter="all" aria-pressed="true">All</button>']
+    for c in CASES["categories"]:
+        if c["id"] in used:
+            buttons.append(f'<button class="filter" data-filter="{c["id"]}" aria-pressed="false">{e(c["label"])}</button>')
+    figs = []
+    for it in items:
+        src = it["image"]
+        base, ext = src.rsplit(".", 1)
+        w, h = it["width"], it["height"]
+        figs.append(f'          <figure class="ba" data-cat="{it["category"]}">\n'
+                    f'            <img src="{src}" alt="{e(ba_alt(it))}" loading="lazy" decoding="async" width="{w}" height="{h}" '
+                    f'srcset="{base}-320.{ext} 320w, {base}-560.{ext} 560w, {src} {w}w" sizes="(min-width: 981px) 275px, 40vw" />\n'
+                    f'            {ba_caption(it)}\n          </figure>')
+    filters = ('\n        <div class="filters" data-reveal role="group" aria-label="Filter results">\n          '
+               + "\n          ".join(buttons) + "\n        </div>\n")
+    grid = '\n        <div class="gallery__grid" id="galleryGrid">\n' + "\n".join(figs) + "\n        </div>\n        "
+    return filters, grid
+
+
+def before_after_page():
+    p = ROOT / "before-after.html"
+    html = p.read_text(encoding="utf-8")
+    if "<!--GEN:ba-filters-->" not in html:
+        html = re.sub(r'\n\s*<div class="filters"[^>]*>.*?</div>\n', "<!--GEN:ba-filters--><!--/GEN:ba-filters-->", html, count=1, flags=re.S)
+        html = re.sub(r'\n\s*<div class="gallery__grid" id="galleryGrid">.*?</figure>\s*</div>\s*',
+                      "<!--GEN:ba-grid--><!--/GEN:ba-grid-->", html, count=1, flags=re.S)
+    filters, grid = ba_gallery()
+    html = replace_region(html, "ba-filters", filters)
+    html = replace_region(html, "ba-grid", grid)
+    p.write_text(html, encoding="utf-8")
 
 
 SVC_TEXT = [
@@ -893,7 +1076,7 @@ def about_page():
 <ul class="ab-tiles">{tiles}</ul>
 <h3 class="ab-h3" data-a="rise">Safety standards</h3>
 <ul class="ab-checks">{checks}</ul>
-{reviewed_line()}
+{reviewed_line(META["/about"]["last_reviewed"])}
 </div></section>"""
     html = replace_region(html, "about-body", body.replace("<!--GEN:trust--><!--/GEN:trust-->", "<!--GEN:trust-->" + trust + "<!--/GEN:trust-->"))
     path.write_text(html, encoding="utf-8")
@@ -932,7 +1115,7 @@ def about_trust():
         {tick_list([t["en"] for t in BRAND["team_specialties"]])}
         <h3>Safety standards</h3>
         {tick_list([s[0] for s in safety])}
-        {reviewed_line()}
+        {reviewed_line(META["/about"]["last_reviewed"])}
       </div></div>
     </section>'''
     p.write_text(replace_region(html, "trust", block), encoding="utf-8")
@@ -952,9 +1135,8 @@ RV_MAPS = "https://maps.app.goo.gl/N7cUNHKMz3ZwnkaB7"
 
 
 def reviews_order(lang):
-    """Page language first, shorter before longer; reviews that name a doctor go last."""
-    data = [r for r in json.loads((ROOT / "content" / "reviews.json").read_text()) if r["text"] and r["source"] == "Google"]
-    return sorted(data, key=lambda r: (bool(r.get("names_doctor")), r["lang"] != lang, len(r["text"])))
+    """Page language first, shorter before longer. Reviews naming a doctor are never shown."""
+    return sorted(displayed_reviews(), key=lambda r: (r["lang"] != lang, len(r["text"])))
 
 
 def reviews_block(lang):
@@ -990,7 +1172,7 @@ def reviews_block(lang):
 def home_reviews():
     p = ROOT / "index.html"
     html = p.read_text(encoding="utf-8")
-    reviews = json.loads((ROOT / "content" / "reviews.json").read_text())
+    reviews = displayed_reviews()
     pair("Google review", "تقييم على جوجل")
     pair("WhatsApp message", "رسالة على واتساب")
     pair("View screenshot", "عرض لقطة الشاشة")
@@ -1202,8 +1384,12 @@ def page_meta(url, info):
         return {l: {"title": c[l]["title"], "description": c[l]["description"]} for l in ("en", "ar")}
     if t == "article":
         b = BLOG[info["slug"]]
-        return {l: {"title": b[l]["title"] + (" | Soie Clinics" if l == "en" else " | عيادات سواي"),
-                    "description": b[l]["description"]} for l in ("en", "ar")}
+        out = {}
+        for l, brand in (("en", " | Soie Clinics"), ("ar", " | عيادات سواي")):
+            title = b[l]["title"]
+            # the brand goes on only while the title stays within 60 characters
+            out[l] = {"title": title + brand if len(title + brand) <= 60 else title, "description": b[l]["description"]}
+        return out
     if t == "branch":
         b = info["branch"]
         name = b.get("name_short_en", b["name_en"])
@@ -1212,11 +1398,12 @@ def page_meta(url, info):
                 "ar": {"title": f"عيادات سواي {b['name_ar']} | العنوان والمواعيد والخريطة",
                        "description": f"فرع عيادات سواي في {b['name_ar']}: {b['street_ar']}، {b['locality_ar']}. مواعيد العمل والهاتف وواتساب والاتجاهات والعلاجات المتاحة."}}
     if t == "blog-index":
-        return {"en": {"title": "Blog | Soie Clinics", "description": "Articles from Soie Clinics on laser hair removal, Botox and fillers, fractional CO2, INDIBA and cosmetic dentistry, written to help you prepare for a consultation."},
+        return {"en": {"title": "Blog | Soie Clinics", "description": "Articles from Soie Clinics on laser hair removal, Botox and fillers, fractional CO2, INDIBA and cosmetic dentistry, to help you prepare for a consultation."},
                 "ar": {"title": "المدونة | عيادات سواي", "description": "مقالات من عيادات سواي عن إزالة الشعر بالليزر والبوتوكس والفيلر والليزر الجزئي وإنديبا وتجميل الأسنان، لتساعدك على الاستعداد للاستشارة."}}
     en = {k: en_text_rules(v) for k, v in META[url]["en"].items()}
     d = dictionary()
-    ar = {k: d.get(v, d.get(META[url]["en"][k], "")) for k, v in en.items()}
+    given = META[url].get("ar", {})
+    ar = {k: given.get(k) or d.get(v, d.get(META[url]["en"][k], "")) for k, v in en.items()}
     for k in ar:
         if not ar[k]:
             ar[k] = en[k]
@@ -1329,11 +1516,15 @@ def schema_for(url, info, lang, body, meta):
         wp = {"@type": "MedicalWebPage" if t in ("service", "device", "article") else "WebPage",
               "@id": page_url + "#page", "url": page_url, "name": meta[lang]["title"],
               "description": meta[lang]["description"], "inLanguage": lang,
-              "isPartOf": {"@id": ORIGIN + "/#website"}, "publisher": {"@id": ORG_ID}, "dateModified": TODAY}
+              "isPartOf": {"@id": ORIGIN + "/#website"}, "publisher": {"@id": ORG_ID}, "dateModified": LASTMOD_MARK}
         if t in ("service", "device"):
             wp["mainEntity"] = {"@id": page_url + "#procedure"}
-            wp["lastReviewed"] = TODAY
+            wp["lastReviewed"] = CONTENT[info["slug"]]["last_reviewed"]
             wp["reviewedBy"] = {"@id": ORG_ID}
+        if t == "article" and BLOG[info["slug"]].get("medical_review_done"):
+            wp["reviewedBy"] = {"@id": ORG_ID}
+            if BLOG[info["slug"]].get("reviewed_date"):
+                wp["lastReviewed"] = BLOG[info["slug"]]["reviewed_date"]
         nodes.insert(0, wp)
     if t == "device":
         c = CONTENT[info["slug"]]
@@ -1361,7 +1552,7 @@ def schema_for(url, info, lang, body, meta):
     if t == "article":
         b = BLOG[info["slug"]][lang]
         nodes.append({"@type": "Article", "headline": b["h1"], "description": b["description"],
-                      "datePublished": BLOG[info["slug"]]["date"], "dateModified": TODAY, "inLanguage": lang,
+                      "datePublished": BLOG[info["slug"]]["date"], "dateModified": LASTMOD_MARK, "inLanguage": lang,
                       "mainEntityOfPage": page_url, "image": abs_url(og_image(url, info)),
                       "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
     faq = faq_from_body(body)
@@ -1596,6 +1787,15 @@ def finalize(url, info, src_html, lang):
     src_html = re.sub(r'<script>(?:document\.documentElement\.className = [^<]*|\(function\(r\)\{r\.className[^<]*)</script>',
                       lambda _: HEAD_JS, src_html, count=1)
     src_html = re.sub(r'\s*<p class="footer__made">.*?</p>', "", src_html, flags=re.S)
+    if lang == "en" and "data-footer-blog" not in src_html:
+        pair("Blog", "المدونة")
+        nav = re.search(r'<nav class="footer__nav"[^>]*>.*?</nav>', src_html, re.S)
+        if nav:
+            block = nav.group(0)
+            link = '<a href="/blog" data-footer-blog>Blog</a>'
+            faq = re.search(r'(\n?[ \t]*)<a href="/faq">[^<]*</a>', block)
+            block = (block[:faq.end()] + faq.group(1) + link + block[faq.end():]) if faq else block.replace("</nav>", link + "</nav>")
+            src_html = src_html[:nav.start()] + block + src_html[nav.end():]
     if lang == "en":
         # one closing band per page: when the page ends with its own band, the footer's band is hidden
         own_band = re.search(r'class="(?:section cta-band[^"]*|svc-close)"', src_html) is not None
@@ -1617,6 +1817,7 @@ def finalize(url, info, src_html, lang):
         html = src_html
         if "<!--GEN:rv-block-->" in html:
             html = replace_region(html, "rv-block", reviews_block("ar"))
+        html = RV_TAGGED_REGION.sub(lambda m: tagged_reviews(m.group(1), m.group(2), "ar"), html)
         # home hero line: Arabic on the Arabic page
         html = html.replace('<h1 id="hero-title" class="hero-silk__title" data-i18n-ignore lang="en">Unleash your beauty</h1>',
                             '<h1 id="hero-title" class="hero-silk__title">أطلقي جمالك</h1>', 1)
@@ -1629,6 +1830,8 @@ def finalize(url, info, src_html, lang):
             re.search(r'<a class="language-switch"[^>]*>[^<]*</a>', rest).group(0),
             f'<a class="language-switch" data-lang-switch href="{url}" hreflang="en" lang="en">English</a>')
         rest = rest.replace("<!--I18N-->", '<!--I18N--><script src="/i18n-ar.js"></script><script src="/i18n-ar-content.js"></script>')
+        # footer link reads "المقالات" (the blog itself is "المدونة" elsewhere)
+        rest = re.sub(r'(<a href="/ar/blog" data-footer-blog>)[^<]*(</a>)', r"\1المقالات\2", rest)
         head = head.replace('<html lang="en"', '<html lang="ar" dir="rtl"')
         body = rest
     else:
@@ -1670,12 +1873,97 @@ def build_dictionary_file():
     (ROOT / "i18n-ar-content.js").write_text(js, encoding="utf-8")
 
 
+LASTMOD_MARK = "@@LASTMOD@@"
+LASTMOD = {}
+
+
+def page_fingerprint(html):
+    """What a visitor or search engine reads on the page: title, description and the content of <main>.
+    Header/footer chrome, asset version hashes and generator markers are left out, so a
+    site-wide footer link or a CSS change does not move every page's lastmod."""
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    main = re.search(r"<main\b.*?</main>", html, re.S)
+    main = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", main.group(0) if main else "", flags=re.S)
+    # content only: visible text, image sources and alt text, link targets; class names and
+    # wrappers (a restyle) do not count
+    media = re.findall(r'<img\b[^>]*?\ssrc="([^"]*)"[^>]*?\salt="([^"]*)"', main)
+    links = re.findall(r'<a\b[^>]*?\shref="([^"]*)"', main)
+    text = H.unescape(re.sub(r"<[^>]+>", " ", main))
+    s = " | ".join([title.group(1) if title else "", desc.group(1) if desc else "", text,
+                    repr(media), repr(links)])
+    s = re.sub(r"\?v=[0-9a-f]{6,}", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+class GitHistory:
+    """Dates of the commits that changed each built page, read once per build."""
+
+    def __init__(self):
+        r = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
+        self.ok = r.returncode == 0 and r.stdout.strip() == "false"
+        self.cat = None
+
+    def blob(self, sha):
+        if self.cat is None:
+            self.cat = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.cat.stdin.write(sha.encode() + b"\n")
+        self.cat.stdin.flush()
+        head = self.cat.stdout.readline().split()
+        if len(head) < 3:
+            return ""
+        data = self.cat.stdout.read(int(head[2]))
+        self.cat.stdout.read(1)
+        return data.decode("utf-8", "replace")
+
+    def lastmod(self, rel, html):
+        """Date of the newest commit whose version of `rel` looks different from the one before it,
+        counting this build's output as the version to come. Pages whose fingerprint changed in this
+        build (not committed yet) get today's date, which is the date of the commit that will carry it."""
+        log = subprocess.run(["git", "log", "--format=@%cI", "--raw", "--no-abbrev", "--no-renames", "--", rel],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        commits, date = [], None
+        for line in log.splitlines():
+            if line.startswith("@"):
+                date = line[1:11]
+            elif line.startswith(":") and date:
+                commits.append((date, line.split()[3]))
+                date = None
+        cur_fp, cur_date = page_fingerprint(html), None
+        for when, sha in commits:
+            if set(sha) == {"0"} or page_fingerprint(self.blob(sha)) != cur_fp:
+                break
+            cur_date = when
+        return cur_date or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
+HISTORY = None
+
+
+def stamp_lastmod(url, lang, html):
+    """Fill the page's lastmod (sitemap) and JSON-LD dateModified with the same date."""
+    global HISTORY
+    if HISTORY is None:
+        HISTORY = GitHistory()
+        if not HISTORY.ok:
+            print("warning: shallow or missing git history; keeping the lastmod values already in sitemap.xml")
+    rel = out_path(url, lang).relative_to(ROOT).as_posix()
+    if HISTORY.ok:
+        when = HISTORY.lastmod(rel, html)
+    else:
+        old = re.search(rf"<loc>{re.escape(abs_url(url if lang == 'en' else url_ar(url)))}</loc><lastmod>([\d-]+)</lastmod>",
+                        (ROOT / "sitemap.xml").read_text())
+        when = old.group(1) if old else TODAY
+    LASTMOD[(url, lang)] = when
+    return html.replace(LASTMOD_MARK, when)
+
+
 def sitemap(pages):
     rows = []
     for url in sorted(pages):
         for lang in ("en", "ar"):
             u = abs_url(url if lang == "en" else url_ar(url))
-            rows.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod>"
+            rows.append(f"  <url><loc>{u}</loc><lastmod>{LASTMOD[(url, lang)]}</lastmod>"
                         f'<xhtml:link rel="alternate" hreflang="en" href="{abs_url(url)}"/>'
                         f'<xhtml:link rel="alternate" hreflang="ar" href="{abs_url(url_ar(url))}"/>'
                         f'<xhtml:link rel="alternate" hreflang="x-default" href="{abs_url(url)}"/></url>')
@@ -1704,7 +1992,8 @@ def llms(pages):
         lines.append(f"- [{c['en']['procedureName']}]({abs_url(u)}): {c['en']['answer']}")
     lines += ["", "## Articles"]
     for b in BLOG.values():
-        lines.append(f"- [{b['en']['title']}]({abs_url('/blog/' + b['slug'])}) (pending medical review)")
+        status = "reviewed by the Soie Clinics medical team" if b.get("medical_review_done") else "pending medical review"
+        lines.append(f"- [{b['en']['title']}]({abs_url('/blog/' + b['slug'])}) ({status})")
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -1755,11 +2044,11 @@ def main():
             else:
                 make_og(key, src_img)
             made.add(key)
-        en_html = finalize(url, info, html, "en")
+        en_html = stamp_lastmod(url, "en", finalize(url, info, html, "en"))
         src.write_text(en_html, encoding="utf-8")
         ar = out_path(url, "ar")
         ar.parent.mkdir(parents=True, exist_ok=True)
-        ar.write_text(finalize(url, info, en_html, "ar"), encoding="utf-8")
+        ar.write_text(stamp_lastmod(url, "ar", finalize(url, info, en_html, "ar")), encoding="utf-8")
     build_dictionary_file()
     version_assets()
     sitemap(pages)

@@ -2,6 +2,12 @@
   "slug": "botox-vs-filler",
   "date": "2026-11-30",
   "relatedService": "/services/botox",
+  "relatedReading": [
+    "/services/botox",
+    "/services/dermal-filler"
+  ],
+  "medical_review_done": false,
+  "reviewed_date": null,
   "en": {
     "title": "Botox vs Filler: What Is the Difference?",
     "description": "Botox relaxes the muscles that cause expression lines, while fillers add volume. Learn how each works, what they treat and how long results usually last.",

@@ -129,7 +129,25 @@ Treatment pages deep-link with `book.html?service=<slug>`.
 
 The homepage shows selected original client feedback about the Soie experience
 (`assets/images/reviews/`). Only screenshots without individual practitioner
-names are included in the public assets.
+names are included in the public assets. Reviews that name a doctor are kept in
+`content/reviews.json` with `names_doctor: true`, never shown, and their
+screenshots sit in `docs/` (not deployed). The build stops if a shown review
+names a doctor.
+
+- **Review tags** — each review in `content/reviews.json` has `branch`
+  (`new-cairo`, `mohandessin` or null) and `services` (service ids or null).
+  Branch pages show up to six reviews tagged for the branch, service pages up to
+  four tagged for the service; with none tagged, nothing is shown.
+- **Before and after details** — each case in `content/before-after.json` has
+  `treatment`, `sessions`, `interval` (with `interval_ar`) and `branch`. Filled
+  fields appear under the photo. A filter category appears once a case uses it.
+- **Article review** — set `medical_review_done` to true and `reviewed_date` in
+  `content/blog/<slug>.json` once the medical team has reviewed an article; the
+  pending label then gives way to the reviewed line.
+- **Review dates** — the "Last updated" date on treatment and device pages is
+  `last_reviewed` in `content/pages/<slug>.json`; it changes only when edited.
+  Sitemap `lastmod` and JSON-LD `dateModified` come from the git history of each
+  page's content, so build with the full history (`git fetch --unshallow`).
 
 ## Editing notes
 

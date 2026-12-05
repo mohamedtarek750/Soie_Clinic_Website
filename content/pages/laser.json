@@ -2,6 +2,7 @@
   "slug": "laser",
   "kind": "service",
   "procedureType": "TherapeuticProcedure",
+  "last_reviewed": "2026-11-30",
   "en": {
     "title": "Skin Laser in New Cairo & Mohandessin | Soie Clinics",
     "description": "Laser skin treatments at Soie Clinics in New Cairo and Mohandessin for pigmentation, texture and scars, including fractional CO2 resurfacing after assessment.",
@@ -102,7 +103,7 @@
     ]
   },
   "ar": {
-    "title": "علاج البشرة بالليزر في القاهرة الجديدة والمهندسين | عيادات سواي",
+    "title": "ليزر البشرة في القاهرة الجديدة والمهندسين | عيادات سواي",
     "description": "علاجات البشرة بالليزر في عيادات سواي بالقاهرة الجديدة والمهندسين للتصبغات وملمس البشرة والندبات، ومنها التقشير بليزر ثاني أكسيد الكربون الجزئي بعد التقييم.",
     "h1": "علاج البشرة بالليزر في القاهرة الجديدة والمهندسين",
     "tagline": "علاجات بالليزر لبعض مشكلات البشرة مثل التصبغات والملمس، بعد تقييم حالتك.",

@@ -2,6 +2,12 @@
   "slug": "veneers-vs-teeth-whitening",
   "date": "2026-11-30",
   "relatedService": "/services/veneers",
+  "relatedReading": [
+    "/services/veneers",
+    "/services/dentistry"
+  ],
+  "medical_review_done": false,
+  "reviewed_date": null,
   "en": {
     "title": "Veneers vs Teeth Whitening: Which Is Right for You?",
     "description": "Teeth whitening lightens natural teeth, while veneers cover them to change colour, shape and size. Compare how each works, how long it lasts and who it suits.",

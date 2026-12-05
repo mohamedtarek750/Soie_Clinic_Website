@@ -1,11 +1,16 @@
 {
   "/": {
     "en": {
-      "title": "Soie Clinic | Aesthetic Care in New Cairo & Mohandseen",
-      "description": "Visit Soie Clinic in New Cairo and Mohandseen for skin, laser, injectable and body treatments. Explore our services and devices, or book a consultation."
+      "title": "Soie Clinics | Aesthetic Clinic in New Cairo & Mohandessin",
+      "description": "Visit Soie Clinics in New Cairo and Mohandessin for skin, laser, injectable and body treatments. Explore our services and devices, or book a consultation."
+    },
+    "ar": {
+      "title": "عيادات سواي | عيادة تجميل في القاهرة الجديدة والمهندسين",
+      "description": "زر عيادات سواي في القاهرة الجديدة والمهندسين لعلاجات البشرة والليزر والحقن والجسم. تعرّف على الخدمات والأجهزة أو احجز استشارة."
     }
   },
   "/about": {
+    "last_reviewed": "2026-11-30",
     "en": {
       "title": "About Soie Clinic | Our Care & Cairo Branches",
       "description": "Get to know Soie Clinic, our approach to aesthetic care and our branches in New Cairo and Mohandseen."
@@ -37,8 +42,12 @@
   },
   "/book": {
     "en": {
-      "title": "Book an Appointment | Soie Clinic · New Cairo & Mohandseen",
-      "description": "Request an appointment at Soie Clinic in New Cairo or Mohandseen. Choose your treatment, date and time, and our reception team will confirm availability."
+      "title": "Book an Appointment | Soie Clinics New Cairo & Mohandessin",
+      "description": "Request an appointment at Soie Clinics in New Cairo or Mohandessin. Choose your treatment, date and time, and our reception team will confirm availability."
+    },
+    "ar": {
+      "title": "احجز موعدًا | عيادات سواي · القاهرة الجديدة والمهندسين",
+      "description": "اطلب موعدًا في عيادات سواي بالقاهرة الجديدة أو المهندسين. اختر العلاج والتاريخ والوقت، وسيؤكد فريق الاستقبال توفر الموعد."
     }
   },
   "/products": {
@@ -116,7 +125,11 @@
   "/devices": {
     "en": {
       "title": "Aesthetic Devices in Cairo | Soie Clinic",
-      "description": "Explore INDIBA Deep Care, Cutera excel HR and FineXel fractional CO2 laser at Soie Clinic in Cairo. Open each device page for treatment details, videos and booking."
+      "description": "Explore INDIBA Deep Care, Cutera excel HR and FineXel fractional CO2 laser at Soie Clinics in Cairo. Each device page has treatment details, videos and booking."
+    },
+    "ar": {
+      "title": "أجهزة التجميل في القاهرة | عيادات سواي",
+      "description": "تعرّف على أجهزة إنديبا ديب كير وكيوتيرا إكسل إتش آر وليزر فاينكسل فراكشنال CO2 في عيادات سواي بالقاهرة. في صفحة كل جهاز التفاصيل والفيديو والحجز."
     }
   },
   "/devices/cutera-excel-hr": {

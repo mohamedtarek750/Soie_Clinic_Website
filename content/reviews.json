@@ -11,7 +11,10 @@
     "relative_date": "",
     "todo": "Four consecutive bubbles from one client merged into one review",
     "names_doctor": false,
-    "rating_source": "no stars in the screenshot"
+    "rating_source": "no stars in the screenshot",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/review-03.jpg",
@@ -25,7 +28,10 @@
     "relative_date": "",
     "todo": "Two consecutive bubbles from one client merged",
     "names_doctor": false,
-    "rating_source": "no stars in the screenshot"
+    "rating_source": "no stars in the screenshot",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/review-08.jpg",
@@ -39,7 +45,10 @@
     "relative_date": "",
     "todo": "Screenshot looks like Instagram DM rather than WhatsApp",
     "names_doctor": false,
-    "rating_source": "no stars in the screenshot"
+    "rating_source": "no stars in the screenshot",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/review-08.jpg",
@@ -53,7 +62,10 @@
     "relative_date": "",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "no stars in the screenshot"
+    "rating_source": "no stars in the screenshot",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-01.jpg",
@@ -67,7 +79,12 @@
     "relative_date": "3 weeks ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-01.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-01.jpg",
+    "display": true,
+    "branch": null,
+    "services": [
+      "hydrafacial"
+    ]
   },
   {
     "image": "assets/images/reviews/google-02.jpg",
@@ -81,10 +98,13 @@
     "relative_date": "5 months ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-02.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-02.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
-    "image": "assets/images/reviews/google-03.jpg",
+    "image": "docs/withheld-review-screenshots/google-03.jpg",
     "source": "Google",
     "author": "",
     "lang": "ar",
@@ -95,7 +115,10 @@
     "relative_date": "5 months ago",
     "todo": "",
     "names_doctor": true,
-    "rating_source": "five stars visible in assets/images/reviews/google-03.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-03.jpg",
+    "display": false,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-04.jpg",
@@ -109,10 +132,13 @@
     "relative_date": "a month ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-04.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-04.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
-    "image": "assets/images/reviews/google-05.jpg",
+    "image": "docs/withheld-review-screenshots/google-05.jpg",
     "source": "Google",
     "author": "",
     "lang": "ar",
@@ -123,7 +149,10 @@
     "relative_date": "5 months ago",
     "todo": "",
     "names_doctor": true,
-    "rating_source": "five stars visible in assets/images/reviews/google-05.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-05.jpg",
+    "display": false,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-06.jpg",
@@ -137,7 +166,12 @@
     "relative_date": "a year ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-06.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-06.jpg",
+    "display": true,
+    "branch": null,
+    "services": [
+      "dentistry"
+    ]
   },
   {
     "image": "assets/images/reviews/google-07.jpg",
@@ -151,7 +185,10 @@
     "relative_date": "a year ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-07.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-07.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-08.jpg",
@@ -165,7 +202,12 @@
     "relative_date": "11 months ago",
     "todo": "Mixed Egyptian Arabic (Latin script) and English",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-08.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-08.jpg",
+    "display": true,
+    "branch": null,
+    "services": [
+      "facial"
+    ]
   },
   {
     "image": "assets/images/reviews/google-09.jpg",
@@ -179,7 +221,10 @@
     "relative_date": "a year ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-09.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-09.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-10.jpg",
@@ -193,7 +238,12 @@
     "relative_date": "11 months ago",
     "todo": "Shown text is Google's translation; original is Spanish (not visible)",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-10.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-10.jpg",
+    "display": true,
+    "branch": null,
+    "services": [
+      "facial"
+    ]
   },
   {
     "image": "assets/images/reviews/google-11.jpg",
@@ -207,7 +257,10 @@
     "relative_date": "2 months ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-11.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-11.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-12.jpg",
@@ -221,7 +274,10 @@
     "relative_date": "2 months ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-12.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-12.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   },
   {
     "image": "assets/images/reviews/google-13.jpg",
@@ -235,6 +291,9 @@
     "relative_date": "3 months ago",
     "todo": "",
     "names_doctor": false,
-    "rating_source": "five stars visible in assets/images/reviews/google-13.jpg"
+    "rating_source": "five stars visible in assets/images/reviews/google-13.jpg",
+    "display": true,
+    "branch": null,
+    "services": null
   }
 ]
