@@ -1181,6 +1181,7 @@ window.SoieArabic = Object.assign(window.SoieArabic || {}, {
 "Veneers": "الفينير",
 "Whitening": "التبييض",
 "Implants": "زراعة الأسنان",
+"The lit Soie logo wall above the reception desk at Soie Clinics": "جدار شعار سواي المضاء فوق مكتب الاستقبال في عيادات سواي",
 "of 13": "من 13",
 "Skin, laser, body and dental care in New Cairo and Mohandessin.": "عناية بالبشرة والليزر والجسم والأسنان في القاهرة الجديدة والمهندسين.",
 "UMC 216, Fifth Settlement": "عيادة 216، التجمع الخامس",

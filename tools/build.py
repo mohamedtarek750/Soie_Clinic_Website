@@ -1308,6 +1308,24 @@ def results_cards():
         '<p class="results__note">Results vary from person to person.</p>')
 
 
+VISIT_PHOTO = ("contact", 960, 600,
+               "The lit Soie logo wall above the reception desk at Soie Clinics",
+               "جدار شعار سواي المضاء فوق مكتب الاستقبال في عيادات سواي")
+
+
+def visit_photo():
+    """Home #visit photo: the lit logo wall at reception (assets/images/bg/contact-*), avif/webp/jpg."""
+    name, w, h, alt, alt_ar = VISIT_PHOTO
+    pair(alt, alt_ar)
+    sizes = "(max-width: 780px) calc(100vw - 42px), 1200px"
+    srcs = lambda ext: f"/assets/images/bg/{name}-960.{ext} 960w, /assets/images/bg/{name}-1920.{ext} 1920w"
+    return (f'<div class="sig-visit-photo" data-reveal><picture>'
+            f'<source type="image/avif" srcset="{srcs("avif")}" sizes="{sizes}" />'
+            f'<source type="image/webp" srcset="{srcs("webp")}" sizes="{sizes}" />'
+            f'<img src="/assets/images/bg/{name}-960.jpg" srcset="{srcs("jpg")}" sizes="{sizes}" alt="{e(alt)}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async" /></picture></div>')
+
+
 def visit_branches():
     cards = []
     for b in SITE["branches"]:
@@ -1350,6 +1368,10 @@ def home_marquee_and_care():
     html = replace_region(html, "care", care_section())
     # the care section has no image (redesign brief 4.3)
     html = re.sub(r"<!--GEN:care-media-->.*?<!--/GEN:care-media-->", "", html, flags=re.S)
+    if "<!--GEN:visit-photo-->" not in html:
+        html = re.sub(r'<div class="sig-visit-photo" data-reveal>.*?</div>', "<!--GEN:visit-photo--><!--/GEN:visit-photo-->",
+                      html, count=1, flags=re.S)
+    html = replace_region(html, "visit-photo", visit_photo())
     html = replace_region(html, "visit-branches", visit_branches())
     reviews = [r for r in json.loads((ROOT / "content" / "reviews.json").read_text()) if r["text"] and r["source"] == "Google"]
     pair(f"of {len(reviews)}", f"من {len(reviews)}")
